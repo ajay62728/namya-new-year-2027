@@ -1716,3 +1716,17 @@ main { background: transparent; }
   .flower-option { background: linear-gradient(155deg, rgba(68,91,72,.7), rgba(28,56,46,.92)); }
   .record-player { background: linear-gradient(145deg, rgba(52,83,65,.82), rgba(27,57,46,.95)); }
 }
+
+/* Clean editorial flower treatment — dimensional through form, not heavy effects */
+.hero-flower svg, .flower-art svg { filter: none !important; overflow: visible; }
+.flower-art { width: 88px; height: 100px; display: grid; place-items: center; }
+.flower-option { border: 1px solid rgba(225,211,183,.18); background: linear-gradient(150deg,rgba(255,250,240,.055),rgba(15,35,27,.2)); }
+.flower-option:hover { transform: translateY(-3px); border-color: rgba(218,164,165,.48); }
+.flower-option .flower-art { transition: transform .35s ease; }
+.flower-option:hover .flower-art { transform: translateY(-3px) scale(1.045); }
+.hero-flower { filter: none !important; }
+.hero-flower svg { width: 100%; height: 100%; }
+@media (max-width:600px) {
+  .flower-art { width: 68px; height: 82px; }
+  .flower-option { min-width: 0; }
+}
