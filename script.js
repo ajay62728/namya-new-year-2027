@@ -76,33 +76,73 @@
   updateCountdown();
   window.setInterval(updateCountdown, 1000);
 
-  // Real botanical artwork atlas: five separate plants, all rooted inside the vase.
+  // Self-contained botanical SVGs: no external flower image files required.
   const selected=[];
-  const flowerColumn={rose:0,lily:384,tulip:768};
   const bouquetPositions={
-    1:[{base:360,angle:0}],
-    2:[{base:326,angle:-11},{base:394,angle:11}],
-    3:[{base:308,angle:-17},{base:360,angle:0},{base:412,angle:17}],
-    4:[{base:286,angle:-22},{base:336,angle:-7},{base:384,angle:7},{base:434,angle:22}],
-    5:[{base:272,angle:-24},{base:318,angle:-12},{base:360,angle:0},{base:402,angle:12},{base:448,angle:24}]
+    1:[{x:360,y:112,a:0}],
+    2:[{x:320,y:132,a:-9},{x:400,y:132,a:9}],
+    3:[{x:292,y:148,a:-13},{x:360,y:104,a:0},{x:428,y:148,a:13}],
+    4:[{x:278,y:154,a:-17},{x:330,y:126,a:-7},{x:390,y:126,a:7},{x:442,y:154,a:17}],
+    5:[{x:266,y:162,a:-19},{x:312,y:132,a:-10},{x:360,y:105,a:0},{x:408,y:132,a:10},{x:454,y:162,a:19}]
   };
-
+  const palette={
+    rose:{petal:'#bd7892',light:'#e4a9bd',shade:'#8f526c',center:'#e6c18a'},
+    lily:{petal:'#d8c4bd',light:'#f4e4d9',shade:'#9d817f',center:'#d9b875'},
+    tulip:{petal:'#c77996',light:'#e7a9bf',shade:'#95536e',center:'#e9c7a0'}
+  };
+  function flowerHead(name,cx,cy,scale=1){
+    const c=palette[name]||palette.rose;
+    if(name==='tulip'){
+      return '<g transform="translate('+cx+' '+cy+') scale('+scale+')"><path d="M0 34C-7 19-31 2-27-25C-24-43-10-48 0-25C10-48 24-43 27-25C31 2 7 19 0 34Z" fill="'+c.petal+'" stroke="'+c.light+'" stroke-width="2.2"/><path d="M0 30C-2 8-2-14 0-37" fill="none" stroke="'+c.light+'" stroke-width="2" opacity=".8"/><path d="M-18-22Q-11-35-5-20M18-22Q11-35 5-20" fill="none" stroke="'+c.shade+'" stroke-width="2" opacity=".65"/></g>';
+    }
+    if(name==='lily'){
+      let petals='';
+      for(let i=0;i<6;i++) petals+='<path d="M0 3C-17-12-19-37 0-52C19-37 17-12 0 3Z" transform="rotate('+(i*60)+')" fill="'+(i%2?c.petal:c.light)+'" stroke="'+c.shade+'" stroke-opacity=".65" stroke-width="1.5"/>';
+      return '<g transform="translate('+cx+' '+cy+') scale('+scale+')">'+petals+'<circle r="7" fill="'+c.center+'"/><g stroke="#b78e5d" stroke-width="1.7" stroke-linecap="round"><path d="M0 0L-2-27M2 1L13-23M-2 1L-14-22"/><circle cx="-2" cy="-28" r="2.6" fill="#d8b477" stroke="none"/><circle cx="13" cy="-24" r="2.6" fill="#d8b477" stroke="none"/><circle cx="-14" cy="-23" r="2.6" fill="#d8b477" stroke="none"/></g></g>';
+    }
+    let petals='';
+    for(let i=0;i<8;i++) petals+='<ellipse cx="0" cy="-27" rx="13" ry="24" transform="rotate('+(i*45)+')" fill="'+(i%2?c.petal:c.light)+'" stroke="'+c.shade+'" stroke-opacity=".55" stroke-width="1.5"/>';
+    return '<g transform="translate('+cx+' '+cy+') scale('+scale+')">'+petals+'<circle r="17" fill="'+c.center+'" stroke="#f4d9a8" stroke-width="1.5"/><path d="M-9 4C-17-7-3-18 7-10C15-3 7 7-1 7C-8 7-11 1-7-4C-3-8 2-5 1-2" fill="none" stroke="'+c.shade+'" stroke-width="3" stroke-linecap="round"/></g>';
+  }
+  function flowerIcon(name){
+    return '<svg viewBox="0 0 100 112" aria-hidden="true"><g transform="translate(50 52)">'+flowerHead(name,0,0,.78).replace('<g transform="translate(0 0) scale(0.78)">','<g transform="scale(.78)">')+'</g></svg>';
+  }
+  // Populate all flower artwork with inline SVG so it works even if assets fail to load.
+  $$('[data-flower-art]').forEach(el=>{el.innerHTML=flowerIcon(el.dataset.flowerArt);});
+  $$('.hero-flower').forEach(el=>{
+    const name=['flower-rose','flower-lily','flower-tulip'].find(v=>el.classList.contains(v))?.replace('flower-','')||'rose';
+    el.innerHTML=flowerIcon(name);
+  });
   function renderBouquet(){
     const svg=$('#bouquetArtwork');
     if(!svg)return;
     const total=selected.length,positions=bouquetPositions[total]||[];
     let plants='';
     selected.forEach((name,index)=>{
-      const pos=positions[index],col=flowerColumn[name];
-      const x=pos.base-95;
-      plants+='<svg class="plant-art" x="'+x+'" y="80" width="190" height="268" viewBox="'+col+' 0 384 520" preserveAspectRatio="none" transform="rotate('+pos.angle+' '+pos.base+' 348)"><image href="assets/namya-flower-atlas.webp" x="0" y="0" width="1152" height="520" preserveAspectRatio="none"/></svg>';
+      const p=positions[index],x=p.x,y=p.y;
+      const stemTop=y+28;
+      plants+='<g class="plant-art" transform="rotate('+p.a+' '+x+' 332)"><path class="stem-line" d="M'+x+' 350 Q'+(x-5)+' 260 '+x+' '+stemTop+'" fill="none" stroke="#82977b" stroke-width="5" stroke-linecap="round"/><path class="leaf" d="M'+x+' 278 Q'+(x-48)+' 246 '+(x-42)+' 286 Q'+(x-24)+' 300 '+x+' 278Z" fill="#8fa58a" stroke="#b6c5a7" stroke-opacity=".4"/><path class="leaf" d="M'+x+' 238 Q'+(x+44)+' 205 '+(x+38)+' 247 Q'+(x+20)+' 260 '+x+' 238Z" fill="#81977d" stroke="#b6c5a7" stroke-opacity=".4"/>'+flowerHead(name,x,y,0.78)+'</g>';
     });
-    const vase='<g class="vase-illustration" filter="url(#jarShadow)"><path d="M238 316C240 298 286 287 360 287C434 287 480 298 482 316L469 401C465 432 418 448 360 451C302 448 255 432 251 401Z" fill="url(#jarGlass)" stroke="#efcfb6" stroke-opacity=".76" stroke-width="2"/><path d="M250 319C267 329 301 336 360 337C419 336 453 329 470 319" fill="none" stroke="#ffe9d8" stroke-opacity=".7" stroke-width="2.4"/><path d="M262 330C266 375 271 407 292 427" fill="none" stroke="#fff0e2" stroke-opacity=".58" stroke-width="6" stroke-linecap="round"/><path d="M457 332C452 378 445 408 428 428" fill="none" stroke="#f4d7c3" stroke-opacity=".42" stroke-width="3.4" stroke-linecap="round"/><path d="M285 433C321 447 399 447 435 433" fill="none" stroke="#ffe8d7" stroke-opacity=".55" stroke-width="2"/><path d="M268 342C300 352 420 352 452 342" fill="none" stroke="#e8c4ae" stroke-opacity=".12" stroke-width="1.5"/><ellipse cx="360" cy="315" rx="123" ry="17" fill="#352721" fill-opacity=".78" stroke="#f5dece" stroke-opacity=".86" stroke-width="3"/><ellipse cx="360" cy="315" rx="113" ry="10" fill="#a88a75" fill-opacity=".24" stroke="#d9b9a5" stroke-opacity=".58" stroke-width="1"/></g>';
-    const ribbon='<g class="jar-ribbon"><path d="M264 345C309 358 411 358 456 345" fill="none" stroke="url(#satinRibbon)" stroke-width="12" stroke-linecap="round"/><path d="M264 342C309 355 411 355 456 342" fill="none" stroke="#f1d0b0" stroke-opacity=".48" stroke-width="1.8"/><path d="M358 348C331 320 300 328 315 351C327 367 346 360 360 350C376 362 395 367 407 351C421 328 388 320 362 348Z" fill="url(#satinRibbon)" stroke="#ead0b4" stroke-width="1.4"/><path d="M356 351L335 395L354 388L365 353M366 351L389 395L370 389L359 353" fill="url(#satinRibbon)" stroke="#ead0b4" stroke-width="1.2"/><circle cx="360" cy="350" r="7" fill="#e7c6a2" stroke="#fff0dc" stroke-width="1.2"/></g>';
-    svg.innerHTML='<defs><linearGradient id="jarGlass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fce7d7" stop-opacity=".4"/><stop offset=".13" stop-color="#9c7763" stop-opacity=".16"/><stop offset=".46" stop-color="#ead1be" stop-opacity=".22"/><stop offset=".82" stop-color="#775547" stop-opacity=".24"/><stop offset="1" stop-color="#f7ddc9" stop-opacity=".38"/></linearGradient><linearGradient id="satinRibbon" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f3d5b3"/><stop offset=".42" stop-color="#b88965"/><stop offset=".72" stop-color="#e5bd98"/><stop offset="1" stop-color="#93684f"/></linearGradient><filter id="jarShadow" x="-30%" y="-25%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/><feOffset dy="8" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".25"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g class="plant-layer">'+plants+'</g>'+vase+ribbon+'<path d="M238 316C240 298 286 287 360 287C434 287 480 298 482 316" fill="none" stroke="#fff0df" stroke-opacity=".82" stroke-width="2.6"/>';
+    const vase='<g class="vase-illustration" filter="url(#jarShadow)"><path d="M238 316C240 298 286 287 360 287C434 287 480 298 482 316L469 401C465 432 418 448 360 451C302 448 255 432 251 401Z" fill="url(#jarGlass)" stroke="#efcfb6" stroke-opacity=".76" stroke-width="2"/><path d="M250 319C267 329 301 336 360 337C419 336 453 329 470 319" fill="none" stroke="#ffe9d8" stroke-opacity=".7" stroke-width="2.4"/><path d="M262 330C266 375 271 407 292 427" fill="none" stroke="#fff0e2" stroke-opacity=".58" stroke-width="6" stroke-linecap="round"/><path d="M457 332C452 378 445 408 428 428" fill="none" stroke="#f4d7c3" stroke-opacity=".42" stroke-width="3.4" stroke-linecap="round"/><path d="M285 433C321 447 399 447 435 433" fill="none" stroke="#ffe8d7" stroke-opacity=".55" stroke-width="2"/><ellipse cx="360" cy="315" rx="123" ry="17" fill="#352721" fill-opacity=".78" stroke="#f5dece" stroke-opacity=".86" stroke-width="3"/><ellipse cx="360" cy="315" rx="113" ry="10" fill="#a88a75" fill-opacity=".24" stroke="#d9b9a5" stroke-opacity=".58" stroke-width="1"/></g>';
+    const ribbon='<g class="jar-ribbon"><path d="M264 345C309 358 411 358 456 345" fill="none" stroke="url(#satinRibbon)" stroke-width="12" stroke-linecap="round"/><path d="M264 342C309 355 411 355 456 342" fill="none" stroke="#f1d0b0" stroke-opacity=".48" stroke-width="1.8"/><path d="M358 348C331 320 300 328 315 351C327 367 346 360 360 350C376 362 395 367 407 351C421 328 388 320 362 348Z" fill="url(#satinRibbon)" stroke="#ead0b4" stroke-width="1.4"/><circle cx="360" cy="350" r="7" fill="#e7c6a2" stroke="#fff0dc" stroke-width="1.2"/></g>';
+    svg.innerHTML='<defs><linearGradient id="jarGlass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fce7d7" stop-opacity=".4"/><stop offset=".13" stop-color="#9c7763" stop-opacity=".16"/><stop offset=".46" stop-color="#ead1be" stop-opacity=".22"/><stop offset=".82" stop-color="#775547" stop-opacity=".24"/><stop offset="1" stop-color="#f7ddc9" stop-opacity=".38"/></linearGradient><linearGradient id="satinRibbon" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f3d5b3"/><stop offset=".42" stop-color="#b88965"/><stop offset=".72" stop-color="#e5bd98"/><stop offset="1" stop-color="#93684f"/></linearGradient><filter id="jarShadow" x="-30%" y="-25%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/><feOffset dy="8" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".25"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+plants+vase+ribbon+'<path d="M238 316C240 298 286 287 360 287C434 287 480 298 482 316" fill="none" stroke="#fff0df" stroke-opacity=".82" stroke-width="2.6"/>';
     const count=$('#flowerCount');
     if(count)count.textContent=String(total).padStart(2,'0')+' / 05 BLOOMS';
     $$('.flower-option').forEach(button=>{
+      const amount=selected.filter(name=>name===button.dataset.flower).length;
+      button.classList.toggle('is-selected',amount>0);
+      button.setAttribute('aria-pressed',String(amount>0));
+      button.disabled=total>=5;
+      const action=$('.option-action',button);
+      if(action)action.textContent=total>=5?'VASE IS FULL':amount?'ADD ANOTHER · '+amount:'ADD +';
+    });
+    const foot=$('#pickerFoot');
+    if(foot)foot.textContent=total===5?'Your little bouquet is complete.':(5-total)+' more bloom'+(5-total===1?'':'s')+' to arrange';
+    const empty=$('#canvasEmpty');
+    if(empty)empty.hidden=total>0;
+  }
+
+  $$('.flower-option').forEach(button=>{
       const amount=selected.filter(name=>name===button.dataset.flower).length;
       button.classList.toggle('is-selected',amount>0);
       button.setAttribute('aria-pressed',String(amount>0));
