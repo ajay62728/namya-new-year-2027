@@ -149,6 +149,7 @@
     el.innerHTML=flowerIcon(name);
   });
   function renderBouquet(){
+    window.dispatchEvent(new CustomEvent('namya:bouquet-change',{detail:{flowers:[...selected]}}));
     const svg=$('#bouquetArtwork');
     if(!svg)return;
     const total=selected.length,positions=bouquetPositions[total]||[];
