@@ -1,0 +1,1 @@
+Add Namya's own photos, video and song here when ready. Suggested filenames: namya-01.webp, namya-02.webp, namya-03.webp, namya-04.webp, namya-new-year-film.mp4, namya-new-year-song.mp3. Only use media you have permission to share.
