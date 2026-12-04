@@ -148,7 +148,6 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       root.add(flower);
     }
     targets.push({el,scene,camera,root,kind,type});
-    el.classList.add('three-flower-target');
   }
   document.querySelectorAll('.hero-flower').forEach(el=>{
     const type=['rose','lily','tulip'].find(t=>el.classList.contains('flower-'+t))||'rose';
@@ -158,7 +157,6 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   const bouquetSvg=document.querySelector('#bouquetArtwork');
   const bouquetStage=document.querySelector('#bouquet3d');
   if(bouquetSvg&&bouquetStage){
-    bouquetSvg.classList.add('three-fallback-art');
     bouquetStage.hidden=false;
     const scene=makeScene(),root=new THREE.Group();
     scene.add(root);
@@ -204,7 +202,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   }
 
   const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.2));
   renderer.setSize(innerWidth,innerHeight);
   renderer.setClearColor(0x000000,0);
   renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -213,11 +211,12 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   Object.assign(renderer.domElement.style,{position:'fixed',inset:'0',width:'100vw',height:'100vh',pointerEvents:'none',zIndex:'6'});
   renderer.domElement.setAttribute('aria-hidden','true');
   document.body.appendChild(renderer.domElement);
+  targets.forEach(t=>t.el.classList.add('three-flower-target'));
+  if(bouquetSvg)bouquetSvg.classList.add('three-fallback-art');
   renderer.autoClear=false;
   let frame=0;
   function draw(){
     frame=requestAnimationFrame(draw);
-    renderer.setSize(innerWidth,innerHeight,false);
     renderer.clear(true,true,true);
     renderer.setScissorTest(true);
     const dpr=renderer.getPixelRatio();
@@ -227,11 +226,11 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       const x=Math.max(0,r.left),right=Math.min(innerWidth,r.right),top=Math.max(0,r.top),bottom=Math.min(innerHeight,r.bottom);
       const width=right-x,height=bottom-top;
       if(width<2||height<2)return;
-      const vx=x*dpr,vy=(innerHeight-bottom)*dpr,vw=width*dpr,vh=height*dpr;
+      const vx=x,vy=innerHeight-bottom,vw=width,vh=height;
       renderer.setViewport(vx,vy,vw,vh);renderer.setScissor(vx,vy,vw,vh);
       renderer.clear(true,true,true);
       if(t.kind==='bouquet'){
-        t.camera.left=-3.2*(width/height);t.camera.right=3.2*(width/height);
+        t.camera.left=-2.05*(width/height);t.camera.right=2.05*(width/height);
         t.camera.top=2.05;t.camera.bottom=-2.05;t.camera.updateProjectionMatrix();
       } else {
         const span=t.el.classList.contains('hero-flower')?2.8:2.55;
