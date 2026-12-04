@@ -78,6 +78,18 @@
 
   // Self-contained botanical SVGs: no external flower image files required.
   const selected=[];
+  let bouquetCelebrated=false;
+  function celebrateBouquet(){
+    const celebration=$('#bouquetCelebration');
+    if(!celebration)return;
+    const particles=$('.celebration-particles',celebration);
+    const symbols=['✦','✧','·','✿','✧','·','✦','❀'];
+    particles.innerHTML=symbols.map((symbol,index)=>'<span style="--i:'+index+'">'+symbol+'</span>').join('');
+    celebration.classList.remove('is-celebrating');
+    void celebration.offsetWidth;
+    celebration.classList.add('is-celebrating');
+    window.setTimeout(()=>celebration.classList.remove('is-celebrating'),2600);
+  }
   const bouquetPositions={
     1:[{x:360,y:112,a:0}],
     2:[{x:320,y:132,a:-9},{x:400,y:132,a:9}],
@@ -153,6 +165,7 @@
     const svg=$('#bouquetArtwork');
     if(!svg)return;
     const total=selected.length,positions=bouquetPositions[total]||[];
+    if(total===5&&!bouquetCelebrated){bouquetCelebrated=true;celebrateBouquet();}
     let plants='';
     selected.forEach((name,index)=>{
       const p=positions[index],x=p.x,y=p.y;
@@ -187,6 +200,7 @@
   });
   $('#clearBouquet')?.addEventListener('click',()=>{
     selected.length=0;
+    bouquetCelebrated=false;
     renderBouquet();
   });
   renderBouquet();
