@@ -92,47 +92,51 @@
   };
   let flowerGradientIndex=0;
   function flowerHead(name,cx,cy,scale=1){
-    const c=palette[name]||palette.rose, id='petal'+(++flowerGradientIndex);
+    const id='bloom'+(++flowerGradientIndex);
+    const colors={
+      rose:{light:'#f5c4c5',mid:'#d98b9d',deep:'#a95d73',line:'#f9d9d7'},
+      tulip:{light:'#f6c7cf',mid:'#d98da4',deep:'#a85d78',line:'#f9dce0'},
+      lily:{light:'#fff8e8',mid:'#e8dfc9',deep:'#b9aa8d',line:'#fffdf3'}
+    };
+    const c=colors[name]||colors.rose;
     const defs='<defs>'+
-      '<linearGradient id="'+id+'A" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c.light+'"/><stop offset=".52" stop-color="'+c.petal+'"/><stop offset="1" stop-color="'+c.shade+'"/></linearGradient>'+
-      '<linearGradient id="'+id+'B" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff8ed"/><stop offset=".55" stop-color="'+c.light+'"/><stop offset="1" stop-color="'+c.petal+'"/></linearGradient>'+
-      '<radialGradient id="'+id+'C" cx="35%" cy="28%"><stop stop-color="#f6dfad"/><stop offset=".7" stop-color="'+c.center+'"/><stop offset="1" stop-color="#9c7048"/></radialGradient>'+
+      '<linearGradient id="'+id+'Petal" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="'+c.light+'"/><stop offset=".58" stop-color="'+c.mid+'"/><stop offset="1" stop-color="'+c.deep+'"/></linearGradient>'+
+      '<linearGradient id="'+id+'Back" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c.mid+'"/><stop offset="1" stop-color="'+c.deep+'"/></linearGradient>'+
+      '<radialGradient id="'+id+'Gold" cx="35%" cy="25%"><stop stop-color="#f8e6b9"/><stop offset="1" stop-color="#b98b55"/></radialGradient>'+
       '</defs>';
     if(name==='tulip'){
       return '<g transform="translate('+cx+' '+cy+') scale('+scale+')">'+defs+
-       '<path d="M-2 35C-18 20-35 1-32-20C-30-38-17-46-7-27C-5-42 0-52 5-53C12-48 13-37 12-27C25-45 39-36 38-17C37 3 18 23 2 35Z" fill="url(#'+id+'A)"/>'+
-       '<path d="M-2 30C-8 10-10-12-7-35C-1-43 5-43 10-34C14-10 8 14 2 31Z" fill="url(#'+id+'B)" opacity=".92"/>'+
-       '<path d="M-2 31Q-19 9-24-16M3 30Q22 8 30-15" fill="none" stroke="#fff5ed" stroke-opacity=".48" stroke-width="1.8" stroke-linecap="round"/>'+
-       '<path d="M1 29Q0-5 5-42" fill="none" stroke="#fff9f0" stroke-opacity=".7" stroke-width="1.5" stroke-linecap="round"/>'+
-       '</g>';
+        '<path d="M-2 34C-19 21-35 4-33-17C-31-34-21-43-10-28C-6-22-3-13 0-5C3-15 7-31 15-37C25-45 35-34 34-17C33 4 17 23 2 34Z" fill="url(#'+id+'Back)" opacity=".9"/>'+
+        '<path d="M-2 34C-15 17-23 1-20-20C-18-35-7-39 0-17C6-39 19-35 21-20C24 1 14 19 2 34Z" fill="url(#'+id+'Petal)" stroke="'+c.line+'" stroke-opacity=".42" stroke-width="1.1"/>'+
+        '<path d="M-1 29C-5 8-4-11 0-34C5-13 5 9 2 29Z" fill="'+c.light+'" opacity=".42"/>'+
+        '<path d="M-1 29Q-5 1 0-31M-16-17Q-11-5-5 5M17-17Q11-5 5 5" fill="none" stroke="'+c.line+'" stroke-opacity=".66" stroke-width="1.45" stroke-linecap="round"/>'+
+        '</g>';
     }
     if(name==='lily'){
       let petals='';
+      const lengths=[1,.94,1.04,.96,1.02,.94];
       for(let i=0;i<6;i++){
-        const r=i*60;
-        petals+='<path d="M0 8C-13-4-19-28 0-55C19-28 13-4 0 8Z" transform="rotate('+r+')" fill="'+(i%2?'url(#'+id+'A)':'url(#'+id+'B)')+'"/>';
-        petals+='<path d="M0 2Q-3-22 0-47" transform="rotate('+r+')" fill="none" stroke="#fffaf0" stroke-opacity=".68" stroke-width="1.3" stroke-linecap="round"/>';
+        const r=i*60, k=lengths[i];
+        petals+='<path d="M0 7C-11-4 -16-23 -11-40C-8-52 -3-61 0-67C4-57 11-48 13-36C17-18 10-3 0 7Z" transform="rotate('+r+') scale('+k+' 1)" fill="'+(i%2?'url(#'+id+'Petal)':'url(#'+id+'Back)')+'" stroke="'+c.line+'" stroke-opacity=".62" stroke-width="1.05"/>';
+        petals+='<path d="M0 2Q-3-25 0-58" transform="rotate('+r+')" fill="none" stroke="#fffdf5" stroke-opacity=".8" stroke-width="1.25" stroke-linecap="round"/>';
+        petals+='<path d="M-1-5Q-6-26-3-43" transform="rotate('+r+')" fill="none" stroke="'+c.deep+'" stroke-opacity=".22" stroke-width=".9" stroke-linecap="round"/>';
       }
       return '<g transform="translate('+cx+' '+cy+') scale('+scale+')">'+defs+petals+
-       '<circle r="6" fill="url(#'+id+'C)"/>'+
-       '<g stroke="#b18a56" stroke-width="1.8" stroke-linecap="round"><path d="M0 0L-4-29M1 1L12-25M-2 1L-14-24M2 0L5-33"/><path d="M-4-29l-2-4M12-25l3-3M-14-24l-3-3M5-33l2-3" stroke="#e4c184" stroke-width="3.6"/></g>'+
-       '</g>';
+        '<circle r="5.5" fill="url(#'+id+'Gold)"/>'+
+        '<g fill="none" stroke="#c49a60" stroke-width="1.65" stroke-linecap="round"><path d="M0 0L-3-30M1 0L11-27M-1 0L-12-25M2 0L5-33"/></g>'+
+        '<g fill="#e5bd7c"><ellipse cx="-3" cy="-31" rx="2.5" ry="4" transform="rotate(-18 -3 -31)"/><ellipse cx="11" cy="-28" rx="2.5" ry="4" transform="rotate(24 11 -28)"/><ellipse cx="-12" cy="-26" rx="2.5" ry="4" transform="rotate(-24 -12 -26)"/><ellipse cx="5" cy="-34" rx="2.5" ry="4"/></g>'+
+        '</g>';
     }
-    // Rose: soft, overlapping cupped petals with a compact spiral heart.
-    let petals='';
-    const layers=[
-      {n:7,rx:13,ry:24,cy:-19,offset:0,fill:'A'},
-      {n:6,rx:12,ry:21,cy:-12,offset:28,fill:'B'},
-      {n:5,rx:10,ry:17,cy:-6,offset:54,fill:'A'}
-    ];
-    layers.forEach((t,k)=>{for(let i=0;i<t.n;i++){
-      const angle=i*360/t.n+t.offset;
-      petals+='<path d="M0 '+(t.cy+t.ry)+'C-15 '+(t.cy+t.ry-7)+' -15 '+(t.cy-t.ry+5)+' 0 '+(t.cy-t.ry)+'C15 '+(t.cy-t.ry+5)+' 15 '+(t.cy+t.ry-7)+' 0 '+(t.cy+t.ry)+'Z" transform="rotate('+angle+')" fill="url(#'+id+t.fill+')" opacity="'+(k===0?'.94':'.98')+'"/>';
-    }});
-    return '<g transform="translate('+cx+' '+cy+') scale('+scale+')">'+defs+petals+
-      '<path d="M-13 4C-24-9-12-27 2-25C17-24 21-8 10 1C1 9-12 3-10-7C-8-15 3-17 8-10C12-4 6 1 1-2" fill="none" stroke="url(#'+id+'B)" stroke-width="7" stroke-linecap="round"/>'+
-      '<path d="M-7-1C-12-10-2-18 7-13" fill="none" stroke="#fff1e9" stroke-opacity=".75" stroke-width="1.8" stroke-linecap="round"/>'+
-      '<circle r="3" fill="url(#'+id+'C)"/>'+
+    // Rose: rounded outer cups, smaller inner petals and a restrained curled centre.
+    return '<g transform="translate('+cx+' '+cy+') scale('+scale+')">'+defs+
+      '<path d="M0 34C-23 32-39 14-37-7C-35-29-19-44 0-43C20-44 36-29 38-7C40 14 22 32 0 34Z" fill="url(#'+id+'Back)" opacity=".82"/>'+
+      '<path d="M0 29C-19 28-31 14-29-5C-28-22-17-34-2-35C13-36 28-22 29-5C31 13 17 28 0 29Z" fill="url(#'+id+'Petal)"/>'+
+      '<path d="M-25 9C-35-8-21-29-7-25C4-23 6-10 0-2C-7 8-18 5-18-4C-18-11-10-16-4-11" fill="none" stroke="'+c.line+'" stroke-opacity=".85" stroke-width="3.2" stroke-linecap="round"/>'+
+      '<path d="M25 9C35-8 21-29 7-25C-4-23-6-10 0-2C7 8 18 5 18-4C18-11 10-16 4-11" fill="none" stroke="'+c.deep+'" stroke-opacity=".62" stroke-width="2.7" stroke-linecap="round"/>'+
+      '<path d="M-13 17C-22 3-10-14 2-14C16-14 21 1 12 11C5 19-7 17-8 8C-9 1-2-5 5-2" fill="none" stroke="'+c.line+'" stroke-width="3.1" stroke-linecap="round"/>'+
+      '<path d="M-5 5C-9-3-1-10 6-7C12-4 10 4 4 6C0 7-2 4 0 1" fill="none" stroke="#fff0e6" stroke-width="2.2" stroke-linecap="round"/>'+
+      '<circle cx="1" cy="0" r="2.6" fill="url(#'+id+'Gold)"/>'+
+      '<path d="M-27-11Q-23-28-10-32M24-9Q22-25 11-30" fill="none" stroke="#fff4ef" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/>'+
       '</g>';
   }
   function flowerIcon(name){
