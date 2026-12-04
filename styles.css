@@ -629,6 +629,10 @@ main { position: relative; z-index: 1; }
 }
 .flower-art svg { width: 100%; height: 100%; overflow: visible; }
 .flower-option:hover .flower-art { transform: translateY(-3px) rotate(-3deg); }
+.flower-art { filter: drop-shadow(0 9px 12px rgba(28, 45, 34, .2)); }
+.flower-option:nth-child(2) .flower-art { transform: scale(1.08); }
+.flower-option:nth-child(3) .flower-art { transform: scale(.98) rotate(4deg); }
+.flower-option:hover .flower-art { filter: drop-shadow(0 13px 15px rgba(28, 45, 34, .25)); }
 .flower-option > b { color: var(--ink); font: 400 22px var(--serif); }
 .flower-option > small { color: #858579; font-size: 9px; }
 .option-action { margin-top: 8px; color: #a87870; font: 7px var(--mono); letter-spacing: .16em; }
