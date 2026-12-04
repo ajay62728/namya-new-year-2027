@@ -3,146 +3,233 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10111b">
-  <meta name="description" content="A small universe of good wishes for Namya, and the year ahead.">
-  <title>For Namya — 2027</title>
+  <meta name="theme-color" content="#111017">
+  <meta name="description" content="A little universe of good wishes for Namya, and the year ahead.">
+  <title>Namya — A Little Universe for 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2027-cinema">
 </head>
 <body>
-  <div class="noise" aria-hidden="true"></div>
-  <canvas id="starfield" aria-hidden="true"></canvas>
-  <div class="pointer-aura" aria-hidden="true"></div>
-  <div class="welcome" id="welcome" aria-label="Welcome">
-    <div class="welcome-orbit" aria-hidden="true"><span></span></div>
-    <p class="eyebrow">A LITTLE UNIVERSE · VOL. 027</p>
-    <div class="welcome-monogram">N<span>.</span></div>
-    <p class="welcome-copy">Some wishes are worth<br><em>making a little space for.</em></p>
-    <button class="enter-button" id="enterButton" type="button"><span>ENTER THE LITTLE UNIVERSE</span><b>↗</b></button>
-    <span class="welcome-foot">MADE WITH CARE · NEW YEAR 2027</span>
-  </div>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="Back to home">N<span>·</span>27</a>
-    <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#chapter">THE YEAR</a><a href="#garden">THE GARDEN</a><a href="#memories">FRAGMENTS</a><a href="#letter">THE NOTE</a>
+  <div class="film-grain" aria-hidden="true"></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <section class="opening" id="opening" aria-label="Welcome">
+    <div class="opening-sky" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="opening-content">
+      <p class="micro opening-overline">A LITTLE UNIVERSE · MADE WITH CARE</p>
+      <h1 class="opening-name">NAMYA<span>.</span></h1>
+      <p class="opening-line">Some wishes deserve<br>their own little world.</p>
+      <button class="opening-enter" id="enterSite" type="button"><span>STEP INSIDE</span><b>↗</b></button>
+    </div>
+    <span class="opening-bottom micro">A NEW YEAR LETTER · 2027</span>
+  </section>
+
+  <header class="topbar">
+    <a class="wordmark" href="#home">NAMYA<span> / 27</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#year">THE YEAR</a><a href="#garden">GOOD THINGS</a><a href="#memories">MOMENTS</a><a href="#letter">A LETTER</a>
     </nav>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
-    <span class="header-date">A NEW CHAPTER, 2027</span>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </header>
-  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
-    <a href="#chapter">The year <span>01</span></a><a href="#garden">The garden <span>02</span></a><a href="#memories">Fragments <span>03</span></a><a href="#letter">The note <span>04</span></a><a href="#wish">Your wish <span>05</span></a>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <a href="#year">The year <span>01</span></a>
+    <a href="#garden">Good things <span>02</span></a>
+    <a href="#memories">Moments <span>03</span></a>
+    <a href="#letter">A letter <span>04</span></a>
+    <a href="#soundtrack">The song <span>05</span></a>
   </nav>
+
   <main>
     <section class="hero" id="home">
-      <div class="hero-topline"><span>01 / A NOTE FOR THE YEAR AHEAD</span><span>31 DECEMBER · 00:00</span></div>
+      <div class="hero-veil" aria-hidden="true"></div>
+      <div class="hero-meta micro"><span>31 DECEMBER · A BRAND NEW PAGE</span><span>MADE FOR NAMYA</span></div>
       <div class="hero-copy">
-        <p class="eyebrow reveal">A FRESH PAGE. A SOFTER POSSIBILITY.</p>
-        <h1 class="hero-title reveal">For the<br><em>beautifully</em><br>unwritten<span class="title-period">.</span></h1>
-        <p class="hero-sub reveal">A quiet little corner of the internet,<br>made with care for <strong>Namya.</strong></p>
-        <a class="scroll-cue reveal" href="#chapter"><span class="scroll-cue-icon">↓</span><span>TAKE A LOOK AROUND</span></a>
+        <p class="micro hero-kicker reveal">HERE'S TO EVERYTHING STILL UNWRITTEN</p>
+        <h2 class="hero-heading reveal">May life feel<br>a little more <em>like magic.</em></h2>
+        <p class="hero-subtitle reveal">A small collection of thoughts, wishes<br>and moments for the year ahead.</p>
+        <a class="hero-scroll reveal" href="#year"><span class="scroll-ring">↓</span><span>TAKE THE SCENIC ROUTE</span></a>
       </div>
-      <div class="hero-object" aria-hidden="true">
-        <div class="halo halo-one"></div><div class="halo halo-two"></div><div class="halo halo-three"></div>
-        <div class="moon"><span></span></div><div class="moon-spark spark-one">✳</div><div class="moon-spark spark-two">✧</div>
-        <span class="object-note note-one">A FRESH START</span><span class="object-note note-two">SOMEWHERE, 2027</span>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+        <div class="celestial"><span class="celestial-shine"></span></div>
+        <span class="hero-star star-a">✳</span><span class="hero-star star-b">✧</span><span class="hero-star star-c">·</span>
+        <span class="art-caption micro">A NEW LIGHT / 2027</span>
       </div>
-      <div class="hero-bottomline"><span>AN OPEN-ENDED LITTLE GESTURE</span><span>SCROLL TO EXPLORE ↓</span></div>
+      <div class="hero-foot micro"><span>01 — 09</span><span>SCROLL TO WANDER ↓</span></div>
     </section>
-    <section class="chapter section-shell" id="chapter">
-      <div class="section-kicker"><span>02</span><span>THE NEXT CHAPTER</span><i></i><span>02 / 09</span></div>
-      <div class="chapter-grid">
-        <div class="chapter-main"><p class="eyebrow reveal">A YEAR IS A COLLECTION OF MOMENTS</p><h2 class="section-title reveal">May this year feel like<br><em>coming home</em> to yourself.</h2></div>
-        <div class="chapter-aside reveal"><span class="aside-mark">“</span><p>Not every beautiful thing arrives loudly. Sometimes it is a slow morning, a conversation that feels easy, or a random day that turns out better than expected.</p><p>Here's to more of those moments.</p><div class="year-stamp"><strong>2027</strong><span>365 NEW POSSIBILITIES</span></div></div>
+
+    <section class="year-section section-wrap" id="year">
+      <div class="section-label micro"><span>01</span><i></i><span>THE YEAR AHEAD</span><i></i><span>2027</span></div>
+      <div class="year-intro">
+        <div class="year-title-block reveal"><p class="micro">A FRESH PAGE, JUST WAITING</p><h2>Another year.<br><em>Another chance</em><br>to bloom.</h2></div>
+        <div class="year-note reveal"><span class="quote-mark">“</span><p>May the little things become the big things. May ordinary days surprise you. And may you always find your way back to whatever makes you feel most like yourself.</p><span class="note-signature micro">A WISH FOR YOUR 2027</span></div>
       </div>
-      <div class="count-card">
-        <div class="count-card-top"><span>UNTIL THE FIRST PAGE TURNS</span><span id="countdownStatus">THE COUNTDOWN IS ON</span></div>
-        <div class="count-grid" aria-label="Countdown to 2027">
-          <div class="count-unit"><strong id="days">00</strong><span>DAYS</span></div><i></i>
-          <div class="count-unit"><strong id="hours">00</strong><span>HOURS</span></div><i></i>
-          <div class="count-unit"><strong id="minutes">00</strong><span>MINUTES</span></div><i></i>
-          <div class="count-unit"><strong id="seconds">00</strong><span>SECONDS</span></div>
+      <div class="countdown">
+        <div class="countdown-caption micro"><span>COUNTING DOWN TO A NEW BEGINNING</span><span id="countdownLabel">THE FIRST MOMENT OF 2027</span></div>
+        <div class="countdown-values">
+          <div><strong id="days">00</strong><span>DAYS</span></div><b>:</b>
+          <div><strong id="hours">00</strong><span>HOURS</span></div><b>:</b>
+          <div><strong id="minutes">00</strong><span>MINUTES</span></div><b>:</b>
+          <div><strong id="seconds">00</strong><span>SECONDS</span></div>
         </div>
       </div>
     </section>
+
     <section class="garden-section" id="garden">
-      <div class="section-shell">
-        <div class="section-kicker"><span>03</span><span>THE LITTLE ATELIER</span><i></i><span>03 / 09</span></div>
-        <div class="center-intro"><p class="eyebrow reveal">SOMETHING GROWING, SOMETHING GOOD</p><h2 class="section-title reveal">A garden of <em>good things.</em></h2><p class="section-description reveal">Choose a few blooms. Each one carries a small wish for the days ahead.</p></div>
-        <div class="atelier-card">
-          <div class="garden-stage">
-            <div class="stage-orb" aria-hidden="true"></div>
-            <div class="garden-stems" id="gardenStems"><div class="garden-empty"><span>YOUR LITTLE GARDEN</span><p>Choose a bloom<br>to begin.</p></div></div>
-            <div class="stage-footer"><span>THE NAMYA COLLECTION</span><span id="flowerCount">0 / 5 BLOOMS</span></div>
+      <div class="section-wrap">
+        <div class="section-label micro"><span>02</span><i></i><span>A GARDEN OF GOOD THINGS</span><i></i><span>02 — 09</span></div>
+        <div class="section-heading centered reveal"><p class="micro">PICK A FEW THINGS TO CARRY WITH YOU</p><h2>Little wishes, in <em>full bloom.</em></h2><p>Choose the feelings you want a little more of this year.</p></div>
+        <div class="garden-experience">
+          <div class="garden-visual">
+            <div class="garden-glow"></div>
+            <div class="garden-vase"><div class="vase-neck"></div><div class="vase-body"></div></div>
+            <div class="bouquet" id="bouquet" aria-live="polite"><span class="bouquet-hint">YOUR FLOWERS WILL<br>APPEAR HERE</span></div>
+            <div class="garden-ground"></div>
+            <div class="garden-caption micro"><span>NAMYA'S LITTLE GARDEN</span><span id="flowerCount">0 BLOOMS</span></div>
           </div>
-          <div class="bloom-panel">
-            <div class="bloom-panel-head"><span class="eyebrow">PICK YOUR FLOWERS</span><span>01—05</span></div>
-            <button class="bloom-option" data-flower="0" type="button"><span class="bloom-index">01</span><span class="bloom-text"><b>The First Light</b><small>For new beginnings</small></span><span class="bloom-add">+</span></button>
-            <button class="bloom-option" data-flower="1" type="button"><span class="bloom-index">02</span><span class="bloom-text"><b>The Quiet Rose</b><small>For gentle moments</small></span><span class="bloom-add">+</span></button>
-            <button class="bloom-option" data-flower="2" type="button"><span class="bloom-index">03</span><span class="bloom-text"><b>The Sunflower</b><small>For brighter days</small></span><span class="bloom-add">+</span></button>
-            <button class="bloom-option" data-flower="3" type="button"><span class="bloom-index">04</span><span class="bloom-text"><b>The Wild One</b><small>For brave adventures</small></span><span class="bloom-add">+</span></button>
-            <button class="bloom-option" data-flower="4" type="button"><span class="bloom-index">05</span><span class="bloom-text"><b>The Ever After</b><small>For a little more peace</small></span><span class="bloom-add">+</span></button>
-            <button class="text-action" id="clearGarden" type="button">CLEAR THE GARDEN <span>↗</span></button>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="manifesto-section">
-      <div class="manifesto-inner"><span class="eyebrow">A SMALL REMINDER</span><div class="manifesto-line"></div><h2>There is still so much<br><em>good waiting to happen.</em></h2><div class="manifesto-bottom"><span>KEEP THIS THOUGHT CLOSE</span><span>— N / 27</span></div></div>
-    </section>
-    <section class="memories section-shell" id="memories">
-      <div class="section-kicker"><span>04</span><span>THE MEMORY BOX</span><i></i><span>04 / 09</span></div>
-      <div class="memories-heading"><div><p class="eyebrow reveal">LITTLE FRAGMENTS, BIG FEELINGS</p><h2 class="section-title reveal">A few frames for<br><em>the memory box.</em></h2></div><p class="section-description reveal">A place for the photographs that deserve to stay a little longer.</p></div>
-      <div class="memory-grid">
-        <figure class="memory-card memory-tall"><div class="memory-art memory-art-one"><span class="memory-number">01</span><div class="art-sun"></div><div class="art-horizon"></div><span class="memory-caption">A DAY WORTH KEEPING</span></div><figcaption><span>FRAME NO. 01</span><b>THE LITTLE THINGS</b></figcaption></figure>
-        <figure class="memory-card memory-offset"><div class="memory-art memory-art-two"><span class="memory-number">02</span><div class="art-window"></div><span class="memory-caption">SOMETHING FAMILIAR</span></div><figcaption><span>FRAME NO. 02</span><b>SOFT FOCUS</b></figcaption></figure>
-        <figure class="memory-card"><div class="memory-art memory-art-three"><span class="memory-number">03</span><div class="art-flower"><i></i><i></i><i></i><i></i><i></i><b></b></div><span class="memory-caption">A MOMENT IN BLOOM</span></div><figcaption><span>FRAME NO. 03</span><b>IN FULL COLOUR</b></figcaption></figure>
-        <figure class="memory-card memory-offset memory-tall"><div class="memory-art memory-art-four"><span class="memory-number">04</span><div class="art-frame"></div><span class="memory-caption">A PLACE IN TIME</span></div><figcaption><span>FRAME NO. 04</span><b>STAY A LITTLE</b></figcaption></figure>
-      </div>
-      <p class="asset-note">THE PHOTO FRAMES ARE READY FOR YOUR OWN PICTURES.</p>
-    </section>
-    <section class="wishes-section">
-      <div class="section-shell">
-        <div class="section-kicker"><span>05</span><span>FIVE QUIET WISHES</span><i></i><span>05 / 09</span></div>
-        <div class="wishes-layout"><div class="wishes-intro"><p class="eyebrow reveal">NOT BIG PROMISES. JUST GOOD THINGS.</p><h2 class="section-title reveal">Things I hope<br>find <em>their way to you.</em></h2><p class="section-description reveal">Open a note. Keep whichever one you need.</p></div>
-          <div class="wish-list">
-            <button class="wish-item" type="button" aria-expanded="false"><span class="wish-no">01</span><span class="wish-body"><b>A little more light</b><small>May even ordinary days give you a reason to smile.</small></span><span class="wish-symbol">+</span></button>
-            <button class="wish-item" type="button" aria-expanded="false"><span class="wish-no">02</span><span class="wish-body"><b>The right kind of people</b><small>People whose actions make you feel respected, safe and understood.</small></span><span class="wish-symbol">+</span></button>
-            <button class="wish-item" type="button" aria-expanded="false"><span class="wish-no">03</span><span class="wish-body"><b>Quiet confidence</b><small>The kind that reminds you that you are capable of more than you think.</small></span><span class="wish-symbol">+</span></button>
-            <button class="wish-item" type="button" aria-expanded="false"><span class="wish-no">04</span><span class="wish-body"><b>Room to breathe</b><small>Space to pause, reset, and choose what feels right for you.</small></span><span class="wish-symbol">+</span></button>
-            <button class="wish-item" type="button" aria-expanded="false"><span class="wish-no">05</span><span class="wish-body"><b>Unexpected magic</b><small>Small, lovely surprises that become stories you tell later.</small></span><span class="wish-symbol">+</span></button>
+          <div class="garden-choices">
+            <p class="micro">CHOOSE YOUR BLOOMS <span>— UP TO FIVE</span></p>
+            <button class="flower-choice" data-flower="0" type="button" aria-pressed="false"><span class="flower-no">01</span><span><b>Sunshine</b><small>For days that feel lighter</small></span><i>+</i></button>
+            <button class="flower-choice" data-flower="1" type="button" aria-pressed="false"><span class="flower-no">02</span><span><b>Softness</b><small>For a kinder world around you</small></span><i>+</i></button>
+            <button class="flower-choice" data-flower="2" type="button" aria-pressed="false"><span class="flower-no">03</span><span><b>Courage</b><small>For every brave little beginning</small></span><i>+</i></button>
+            <button class="flower-choice" data-flower="3" type="button" aria-pressed="false"><span class="flower-no">04</span><span><b>Wonder</b><small>For unexpected lovely things</small></span><i>+</i></button>
+            <button class="flower-choice" data-flower="4" type="button" aria-pressed="false"><span class="flower-no">05</span><span><b>Peace</b><small>For a heart that feels at home</small></span><i>+</i></button>
+            <button class="garden-reset micro" id="clearGarden" type="button">START A NEW BOUQUET ↗</button>
           </div>
         </div>
       </div>
     </section>
-    <section class="letter-section section-shell" id="letter">
-      <div class="section-kicker"><span>06</span><span>AN OPEN LETTER</span><i></i><span>06 / 09</span></div>
-      <div class="letter-layout"><aside class="letter-side"><p class="eyebrow">WORDS, WITHOUT AN ASK</p><div class="letter-seal">N<span>.</span></div><span class="letter-meta">A NOTE FOR NAMYA<br>NEW YEAR 2027</span></aside>
-        <article class="letter-paper"><div class="paper-top"><span>A PERSONAL NOTE</span><span>READ WHENEVER</span></div><div class="paper-content"><p class="salutation">Hey, Namya.</p><p>I know we haven't known each other for very long, so I won't act like I know your whole story. But I wanted to leave you with one small thought as a new year begins.</p><p>It's okay to be careful with people. Trust isn't something anyone should demand from you; it grows slowly, through time and through actions. You never have to ignore your instincts just to make someone else comfortable.</p><p>At the same time, I hope the world gives you enough good experiences to remind you that not everyone comes with bad intentions. Some people genuinely wish well, without keeping a score or expecting something back.</p><p>This page is simply a New Year wish. No pressure to reply, no expectation, no hidden condition. I hope the next chapter brings you peace, good people, and moments that feel like yours.</p><p>Take care of yourself. I mean that.</p><div class="paper-sign">Wishing you well,<span>— A.</span></div></div><div class="paper-bottom"><span>MADE WITH CARE</span><span>END OF NOTE · 2027</span></div></article>
-      </div>
+
+    <section class="interlude">
+      <div class="interlude-bg" aria-hidden="true"></div>
+      <div class="interlude-copy reveal"><p class="micro">JUST A LITTLE REMINDER</p><h2>Good things are<br>still finding <em>their way.</em></h2><span class="interlude-rule"></span><p class="interlude-small">You don't have to have it all figured out.</p></div>
+      <span class="interlude-coordinate micro">SOMEWHERE BETWEEN NOW & WHAT'S NEXT</span>
     </section>
-    <section class="film-section">
-      <div class="section-shell"><div class="section-kicker"><span>07</span><span>THE MOVING PICTURE</span><i></i><span>07 / 09</span></div>
-        <div class="film-layout"><div class="film-copy"><p class="eyebrow">A LITTLE MOMENT IN MOTION</p><h2 class="section-title">Some memories<br>deserve a <em>replay.</em></h2><p class="section-description">A little film for a little corner of the year.</p><span class="film-coming">PERSONAL FILM · 2027</span></div>
-          <div class="film-frame" id="filmFrame"><div class="film-placeholder" id="filmPlaceholder"><div class="film-play-mark">N<span>·</span>27</div><span>THE MEMORY CUT</span></div><video id="memoryFilm" controls playsinline preload="metadata" hidden><source src="assets/namya-new-year-film.mp4" type="video/mp4">Your browser does not support video.</video></div>
+
+    <section class="memories-section section-wrap" id="memories">
+      <div class="section-label micro"><span>03</span><i></i><span>THE MEMORY GALLERY</span><i></i><span>03 — 09</span></div>
+      <div class="memories-heading">
+        <div class="reveal"><p class="micro">A FEW FRAMES TO KEEP</p><h2>Little moments.<br><em>Long afterglow.</em></h2></div>
+        <p class="memories-aside reveal">Some things are too lovely to leave only in a camera roll. These spaces are for yours.</p>
+      </div>
+      <div class="photo-gallery">
+        <figure class="photo photo-large reveal">
+          <div class="photo-window tone-one"><img src="assets/namya-01.webp" alt="A favourite memory" loading="lazy"><div class="photo-placeholder"><span>01</span><b>THE LITTLE THINGS</b><small>YOUR FAVOURITE FRAME</small></div></div>
+          <figcaption><span>01 / A MOMENT TO KEEP</span><i>Somewhere in time</i></figcaption>
+        </figure>
+        <figure class="photo photo-small reveal">
+          <div class="photo-window tone-two"><img src="assets/namya-02.webp" alt="A memory worth keeping" loading="lazy"><div class="photo-placeholder"><span>02</span><b>SOFT FOCUS</b><small>A DAY THAT STAYED</small></div></div>
+          <figcaption><span>02 / A LITTLE LAUGHTER</span><i>In good company</i></figcaption>
+        </figure>
+        <figure class="photo photo-small photo-lower reveal">
+          <div class="photo-window tone-three"><img src="assets/namya-03.webp" alt="A little piece of the year" loading="lazy"><div class="photo-placeholder"><span>03</span><b>IN FULL COLOUR</b><small>A FAVOURITE DETAIL</small></div></div>
+          <figcaption><span>03 / THE DETAILS</span><i>Worth remembering</i></figcaption>
+        </figure>
+        <figure class="photo photo-large photo-lower reveal">
+          <div class="photo-window tone-four"><img src="assets/namya-04.webp" alt="A memory from the year" loading="lazy"><div class="photo-placeholder"><span>04</span><b>STAY A LITTLE</b><small>ONE FOR THE ALBUM</small></div></div>
+          <figcaption><span>04 / A PLACE IN TIME</span><i>Keep this one close</i></figcaption>
+        </figure>
+      </div>
+      <p class="gallery-foot micro">FOUR LITTLE WINDOWS, READY FOR YOUR PHOTOGRAPHS.</p>
+    </section>
+
+    <section class="wish-section">
+      <div class="section-wrap">
+        <div class="section-label micro"><span>04</span><i></i><span>FIVE THINGS I WISH FOR YOU</span><i></i><span>04 — 09</span></div>
+        <div class="wish-layout">
+          <div class="wish-heading reveal"><p class="micro">NOT PROMISES. JUST WISHES.</p><h2>May these find<br><em>their way to you.</em></h2><p>Tap a line. Let it stay for a moment.</p></div>
+          <div class="wish-lines">
+            <button class="wish-line" aria-expanded="false" type="button"><span>01</span><b>Days that feel lighter</b><i>+</i><small>More mornings you look forward to, and fewer things weighing on your mind.</small></button>
+            <button class="wish-line" aria-expanded="false" type="button"><span>02</span><b>People who feel like peace</b><i>+</i><small>People who respect your space, mean what they say, and show it in the little things.</small></button>
+            <button class="wish-line" aria-expanded="false" type="button"><span>03</span><b>The courage to choose yourself</b><i>+</i><small>May you never feel guilty for choosing what is right for your own heart.</small></button>
+            <button class="wish-line" aria-expanded="false" type="button"><span>04</span><b>Unexpected beautiful things</b><i>+</i><small>The kind of surprises that become your favourite stories.</small></button>
+            <button class="wish-line" aria-expanded="false" type="button"><span>05</span><b>A place to feel at home</b><i>+</i><small>In a person, a place, a song, or simply within yourself.</small></button>
+          </div>
         </div>
       </div>
     </section>
-    <section class="sound-section section-shell" id="soundtrack">
-      <div class="section-kicker"><span>08</span><span>THE SOUNDTRACK</span><i></i><span>08 / 09</span></div>
-      <div class="sound-layout"><div><p class="eyebrow">A SONG FOR THE ROAD AHEAD</p><h2 class="section-title">Press play.<br><em>Take a breath.</em></h2><p class="section-description">A little soundtrack for the first pages of 2027.</p></div>
-        <div class="record-card"><div class="record-art"><div class="record-disc"><div class="record-label">N<span>·</span>27</div></div></div><div class="record-info"><span class="eyebrow">THE NEW YEAR EDIT</span><b>Something for the days ahead</b><small id="audioStatus">A LITTLE TRACK, WAITING TO BE ADDED</small><audio id="newYearSong" preload="none"><source src="assets/namya-new-year-song.mp3" type="audio/mpeg"></audio><div class="audio-controls"><button id="audioToggle" type="button" aria-label="Play soundtrack" disabled><span class="play-icon">▶</span></button><div class="audio-track"><div class="audio-progress" id="audioProgress"></div></div><span class="audio-time" id="audioTime">--:--</span></div></div></div>
+
+    <section class="letter-section" id="letter">
+      <div class="section-wrap">
+        <div class="section-label micro"><span>05</span><i></i><span>SOMETHING I WANTED TO SAY</span><i></i><span>05 — 09</span></div>
+        <div class="letter-intro reveal"><p class="micro">A NOTE, SEALED WITH CARE</p><h2>There's a letter<br><em>with your name on it.</em></h2><p>No rush. Open it whenever you feel like it.</p></div>
+        <div class="letter-stage" id="letterStage">
+          <div class="envelope-scene" id="envelopeScene">
+            <div class="envelope-shadow"></div>
+            <div class="envelope">
+              <div class="envelope-back"></div>
+              <div class="envelope-paper"><span>A LITTLE NOTE FOR YOU</span><b>NAMYA</b><small>NEW YEAR · 2027</small></div>
+              <div class="envelope-front"></div>
+              <div class="envelope-flap"></div>
+              <div class="wax-seal"><span>✳</span></div>
+            </div>
+            <p class="envelope-address micro">PERSONALLY ADDRESSED TO NAMYA</p>
+            <button class="open-letter micro" id="openLetter" type="button">OPEN THE LETTER <span>↗</span></button>
+          </div>
+          <article class="letter-reveal" id="letterReveal" aria-live="polite" aria-hidden="true">
+            <div class="letter-paper-top"><span>A PERSONAL NOTE</span><span>01 JANUARY · 2027</span></div>
+            <div class="letter-copy">
+              <p class="letter-salutation">Hey, Namya.</p>
+              <div id="typedLetter" class="typed-letter"></div>
+              <span class="typing-caret" id="typingCaret" aria-hidden="true"></span>
+              <div class="letter-signoff" id="letterSignoff">Wishing you well,<br><em>— A.</em></div>
+            </div>
+            <div class="letter-paper-bottom"><span>MADE WITH CARE</span><button id="readAll" type="button">READ ALL AT ONCE ↗</button></div>
+          </article>
+        </div>
       </div>
     </section>
-    <section class="final-wish" id="wish">
-      <div class="final-wish-orbit" aria-hidden="true"></div>
-      <div class="final-wish-inner"><div class="section-kicker"><span>09</span><span>YOUR TURN, IF YOU FEEL LIKE IT</span><i></i><span>09 / 09</span></div><p class="eyebrow">A SMALL SPACE FOR A BIG HOPE</p><h2 class="section-title">Make a wish<br>for <em>your 2027.</em></h2><p class="section-description">Leave a wish here, just for this little moment.</p>
-        <form class="wish-form" id="wishForm"><label class="visually-hidden" for="wishInput">Your wish for 2027</label><input id="wishInput" maxlength="110" autocomplete="off" placeholder="This year, I hope..." required><button type="submit">LET IT GO <span>↗</span></button></form><p class="wish-result" id="wishResult" aria-live="polite"></p><div class="final-divider"></div><p class="closing-line">Whatever this year brings,<br>may it be gentle with you.</p><div class="closing-year">2027</div><span class="closing-signoff">HAPPY NEW YEAR, NAMYA.</span>
+
+    <section class="film-section section-wrap" id="film">
+      <div class="section-label micro"><span>06</span><i></i><span>A LITTLE FILM</span><i></i><span>06 — 09</span></div>
+      <div class="film-heading reveal"><p class="micro">SOME MOMENTS MOVE DIFFERENTLY</p><h2>Press play on<br><em>a little nostalgia.</em></h2><p>A small film for the memory shelf.</p></div>
+      <div class="film-screen" id="filmScreen">
+        <video id="memoryFilm" controls playsinline preload="metadata" poster="assets/namya-film-poster.webp" hidden>
+          <source src="assets/namya-new-year-film.mp4" type="video/mp4">
+          Your browser does not support video.
+        </video>
+        <button class="film-cover" id="filmCover" type="button">
+          <span class="film-frame-no micro">FILM NO. 001 · 2027</span>
+          <span class="film-play"><i>▶</i></span>
+          <span class="film-cover-title">A YEAR IN LITTLE MOMENTS</span>
+          <span class="film-cover-foot micro">A PERSONAL MEMORY CUT</span>
+        </button>
       </div>
+    </section>
+
+    <section class="sound-section section-wrap" id="soundtrack">
+      <div class="section-label micro"><span>07</span><i></i><span>THE SOUNDTRACK</span><i></i><span>07 — 09</span></div>
+      <div class="sound-layout">
+        <div class="sound-copy reveal"><p class="micro">SOME FEELINGS SOUND BETTER</p><h2>A song for<br><em>the in-between.</em></h2><p>For slow evenings, new beginnings, and everything in between.</p></div>
+        <div class="player-scene reveal">
+          <div class="vinyl-record" id="vinylRecord"><div class="vinyl-center"><span>N</span></div></div>
+          <div class="player-details"><p class="micro">THE LITTLE SOUNDTRACK</p><h3>Something for the days ahead</h3><span id="audioStatus">YOUR SONG IS WAITING HERE</span>
+            <audio id="newYearSong" preload="none"><source src="assets/namya-new-year-song.mp3" type="audio/mpeg"></audio>
+            <div class="player-controls"><button id="audioToggle" type="button" aria-label="Play song" disabled>▶</button><div class="track-line"><span id="audioProgress"></span></div><time id="audioTime">00:00</time></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="finale" id="wish">
+      <div class="finale-light" aria-hidden="true"></div>
+      <div class="finale-content reveal">
+        <p class="micro">ONE LAST LITTLE THING</p>
+        <h2>Make a wish<br>for <em>your year.</em></h2>
+        <p>Keep it close. The good things deserve a little space.</p>
+        <form class="wish-form" id="wishForm"><label class="sr-only" for="wishInput">Your wish for 2027</label><input id="wishInput" maxlength="100" placeholder="In 2027, I hope..." autocomplete="off" required><button type="submit">LET IT GO ↗</button></form>
+        <p class="wish-result" id="wishResult" aria-live="polite"></p>
+        <span class="finale-rule"></span>
+        <p class="finale-goodbye">May the year be gentle with you.<br>And may you find a thousand reasons to smile.</p>
+        <div class="finale-year">2027</div>
+        <p class="finale-signoff micro">HAPPY NEW YEAR, NAMYA.</p>
+      </div>
+      <footer class="site-footer"><a href="#home">NAMYA <span>/ 27</span></a><span>A LITTLE UNIVERSE, MADE WITH CARE.</span><a href="#home">BACK TO THE STARS ↑</a></footer>
     </section>
   </main>
-  <footer class="site-footer"><a class="footer-brand" href="#home">N<span>·</span>27</a><span>A SMALL UNIVERSE, MADE WITH CARE.</span><a href="#home">BACK TO THE BEGINNING ↑</a></footer>
-  <script src="script.js"></script>
+  <script src="script.js?v=2027-cinema"></script>
 </body>
 </html>
