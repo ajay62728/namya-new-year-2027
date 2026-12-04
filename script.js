@@ -85,69 +85,43 @@
     4:[{x:278,y:154,a:-17},{x:330,y:126,a:-7},{x:390,y:126,a:7},{x:442,y:154,a:17}],
     5:[{x:266,y:162,a:-19},{x:312,y:132,a:-10},{x:360,y:105,a:0},{x:408,y:132,a:10},{x:454,y:162,a:19}]
   };
-  const palette={
-    rose:{petal:'#d98b9c',light:'#ffe0df',shade:'#874657',center:'#d4a45e'},
-    tulip:{petal:'#d889a0',light:'#ffe0e3',shade:'#87465f',center:'#d7ad72'},
-    lily:{petal:'#e8e0c9',light:'#fff9e9',shade:'#9c9479',center:'#d2a45e'}
-  };
-  let flowerGradientIndex=0;
+  // Photo-real botanical atlas. One shared source keeps hero, picker and vase consistent.
+  let bloomAtlasHref='';
+  const bloomOffsets={rose:0,lily:96,tulip:192};
   function flowerHead(name,cx,cy,scale=1){
-    const id='bloom'+(++flowerGradientIndex);
-    const colors={
-      rose:{light:'#f5c4c5',mid:'#d98b9d',deep:'#a95d73',line:'#f9d9d7'},
-      tulip:{light:'#f6c7cf',mid:'#d98da4',deep:'#a85d78',line:'#f9dce0'},
-      lily:{light:'#fff8e8',mid:'#e8dfc9',deep:'#b9aa8d',line:'#fffdf3'}
-    };
-    const c=colors[name]||colors.rose;
-    const defs='<defs>'+
-      '<linearGradient id="'+id+'Petal" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="'+c.light+'"/><stop offset=".58" stop-color="'+c.mid+'"/><stop offset="1" stop-color="'+c.deep+'"/></linearGradient>'+
-      '<linearGradient id="'+id+'Back" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c.mid+'"/><stop offset="1" stop-color="'+c.deep+'"/></linearGradient>'+
-      '<radialGradient id="'+id+'Gold" cx="35%" cy="25%"><stop stop-color="#f8e6b9"/><stop offset="1" stop-color="#b98b55"/></radialGradient>'+
-      '</defs>';
-    if(name==='tulip'){
-      return '<g transform="translate('+cx+' '+cy+') scale('+scale+')">'+defs+
-        '<path d="M-2 34C-19 21-35 4-33-17C-31-34-21-43-10-28C-6-22-3-13 0-5C3-15 7-31 15-37C25-45 35-34 34-17C33 4 17 23 2 34Z" fill="url(#'+id+'Back)" opacity=".9"/>'+
-        '<path d="M-2 34C-15 17-23 1-20-20C-18-35-7-39 0-17C6-39 19-35 21-20C24 1 14 19 2 34Z" fill="url(#'+id+'Petal)" stroke="'+c.line+'" stroke-opacity=".42" stroke-width="1.1"/>'+
-        '<path d="M-1 29C-5 8-4-11 0-34C5-13 5 9 2 29Z" fill="'+c.light+'" opacity=".42"/>'+
-        '<path d="M-1 29Q-5 1 0-31M-16-17Q-11-5-5 5M17-17Q11-5 5 5" fill="none" stroke="'+c.line+'" stroke-opacity=".66" stroke-width="1.45" stroke-linecap="round"/>'+
-        '</g>';
-    }
-    if(name==='lily'){
-      let petals='';
-      const lengths=[1,.94,1.04,.96,1.02,.94];
-      for(let i=0;i<6;i++){
-        const r=i*60, k=lengths[i];
-        petals+='<path d="M0 7C-11-4 -16-23 -11-40C-8-52 -3-61 0-67C4-57 11-48 13-36C17-18 10-3 0 7Z" transform="rotate('+r+') scale('+k+' 1)" fill="'+(i%2?'url(#'+id+'Petal)':'url(#'+id+'Back)')+'" stroke="'+c.line+'" stroke-opacity=".62" stroke-width="1.05"/>';
-        petals+='<path d="M0 2Q-3-25 0-58" transform="rotate('+r+')" fill="none" stroke="#fffdf5" stroke-opacity=".8" stroke-width="1.25" stroke-linecap="round"/>';
-        petals+='<path d="M-1-5Q-6-26-3-43" transform="rotate('+r+')" fill="none" stroke="'+c.deep+'" stroke-opacity=".22" stroke-width=".9" stroke-linecap="round"/>';
-      }
-      return '<g transform="translate('+cx+' '+cy+') scale('+scale+')">'+defs+petals+
-        '<circle r="5.5" fill="url(#'+id+'Gold)"/>'+
-        '<g fill="none" stroke="#c49a60" stroke-width="1.65" stroke-linecap="round"><path d="M0 0L-3-30M1 0L11-27M-1 0L-12-25M2 0L5-33"/></g>'+
-        '<g fill="#e5bd7c"><ellipse cx="-3" cy="-31" rx="2.5" ry="4" transform="rotate(-18 -3 -31)"/><ellipse cx="11" cy="-28" rx="2.5" ry="4" transform="rotate(24 11 -28)"/><ellipse cx="-12" cy="-26" rx="2.5" ry="4" transform="rotate(-24 -12 -26)"/><ellipse cx="5" cy="-34" rx="2.5" ry="4"/></g>'+
-        '</g>';
-    }
-    // Rose: rounded outer cups, smaller inner petals and a restrained curled centre.
-    return '<g transform="translate('+cx+' '+cy+') scale('+scale+')">'+defs+
-      '<path d="M0 34C-23 32-39 14-37-7C-35-29-19-44 0-43C20-44 36-29 38-7C40 14 22 32 0 34Z" fill="url(#'+id+'Back)" opacity=".82"/>'+
-      '<path d="M0 29C-19 28-31 14-29-5C-28-22-17-34-2-35C13-36 28-22 29-5C31 13 17 28 0 29Z" fill="url(#'+id+'Petal)"/>'+
-      '<path d="M-25 9C-35-8-21-29-7-25C4-23 6-10 0-2C-7 8-18 5-18-4C-18-11-10-16-4-11" fill="none" stroke="'+c.line+'" stroke-opacity=".85" stroke-width="3.2" stroke-linecap="round"/>'+
-      '<path d="M25 9C35-8 21-29 7-25C-4-23-6-10 0-2C7 8 18 5 18-4C18-11 10-16 4-11" fill="none" stroke="'+c.deep+'" stroke-opacity=".62" stroke-width="2.7" stroke-linecap="round"/>'+
-      '<path d="M-13 17C-22 3-10-14 2-14C16-14 21 1 12 11C5 19-7 17-8 8C-9 1-2-5 5-2" fill="none" stroke="'+c.line+'" stroke-width="3.1" stroke-linecap="round"/>'+
-      '<path d="M-5 5C-9-3-1-10 6-7C12-4 10 4 4 6C0 7-2 4 0 1" fill="none" stroke="#fff0e6" stroke-width="2.2" stroke-linecap="round"/>'+
-      '<circle cx="1" cy="0" r="2.6" fill="url(#'+id+'Gold)"/>'+
-      '<path d="M-27-11Q-23-28-10-32M24-9Q22-25 11-30" fill="none" stroke="#fff4ef" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/>'+
-      '</g>';
+    const offset=bloomOffsets[name] ?? 0;
+    const width=116*scale, height=112*scale;
+    const x=cx-width/2, y=cy-height/2;
+    return '<svg class="bouquet-bloom" x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'" viewBox="'+offset+' 0 96 112" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><image href="'+bloomAtlasHref+'" x="0" y="0" width="288" height="132" preserveAspectRatio="none"/></svg>';
   }
   function flowerIcon(name){
-    return '<svg viewBox="0 0 100 112" aria-hidden="true"><g transform="translate(50 52)">'+flowerHead(name,0,0,.78).replace('<g transform="translate(0 0) scale(0.78)">','<g transform="scale(.78)">')+'</g></svg>';
+    const offset=bloomOffsets[name] ?? 0;
+    return '<svg viewBox="'+offset+' 0 96 132" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><image href="'+bloomAtlasHref+'" x="0" y="0" width="288" height="132" preserveAspectRatio="none"/></svg>';
   }
-  // Populate all flower artwork with inline SVG so it works even if assets fail to load.
-  $$('[data-flower-art]').forEach(el=>{el.innerHTML=flowerIcon(el.dataset.flowerArt);});
-  $$('.hero-flower').forEach(el=>{
-    const name=['flower-rose','flower-tulip','flower-lily'].find(v=>el.classList.contains(v))?.replace('flower-','')||'rose';
-    el.innerHTML=flowerIcon(name);
-  });
+  function refreshBotanicalArtwork(){
+    $$('[data-flower-art]').forEach(el=>{el.innerHTML=flowerIcon(el.dataset.flowerArt);});
+    $$('.hero-flower').forEach(el=>{
+      const name=['flower-rose','flower-tulip','flower-lily'].find(v=>el.classList.contains(v))?.replace('flower-','')||'rose';
+      el.innerHTML=flowerIcon(name);
+    });
+    renderBouquet();
+  }
+  async function loadBotanicalAtlas(){
+    try{
+      const files=['blooms-part1.txt','blooms-part2.txt','blooms-part3.txt'];
+      const chunks=await Promise.all(files.map(async file=>{
+        const response=await fetch('assets/'+file,{cache:'force-cache'});
+        if(!response.ok) throw new Error('Could not load '+file);
+        return (await response.text()).trim();
+      }));
+      const encoded=chunks.join('');
+      if(encoded.length<15000) throw new Error('Botanical asset is incomplete');
+      bloomAtlasHref='data:image/webp;base64,'+encoded;
+      refreshBotanicalArtwork();
+    }catch(error){
+      console.warn('Botanical artwork could not be loaded:',error);
+    }
+  }
   function renderBouquet(){
     window.dispatchEvent(new CustomEvent('namya:bouquet-change',{detail:{flowers:[...selected]}}));
     const svg=$('#bouquetArtwork');
@@ -161,7 +135,7 @@
     });
     const vase='<g class="vase-illustration" filter="url(#jarShadow)"><path d="M238 316C240 298 286 287 360 287C434 287 480 298 482 316L469 401C465 432 418 448 360 451C302 448 255 432 251 401Z" fill="url(#jarGlass)" stroke="#efcfb6" stroke-opacity=".76" stroke-width="2"/><path d="M250 319C267 329 301 336 360 337C419 336 453 329 470 319" fill="none" stroke="#ffe9d8" stroke-opacity=".7" stroke-width="2.4"/><path d="M262 330C266 375 271 407 292 427" fill="none" stroke="#fff0e2" stroke-opacity=".58" stroke-width="6" stroke-linecap="round"/><path d="M457 332C452 378 445 408 428 428" fill="none" stroke="#f4d7c3" stroke-opacity=".42" stroke-width="3.4" stroke-linecap="round"/><path d="M285 433C321 447 399 447 435 433" fill="none" stroke="#ffe8d7" stroke-opacity=".55" stroke-width="2"/><ellipse cx="360" cy="315" rx="123" ry="17" fill="#352721" fill-opacity=".78" stroke="#f5dece" stroke-opacity=".86" stroke-width="3"/><ellipse cx="360" cy="315" rx="113" ry="10" fill="#a88a75" fill-opacity=".24" stroke="#d9b9a5" stroke-opacity=".58" stroke-width="1"/></g>';
     const ribbon='<g class="jar-ribbon"><path d="M264 345C309 358 411 358 456 345" fill="none" stroke="url(#satinRibbon)" stroke-width="12" stroke-linecap="round"/><path d="M264 342C309 355 411 355 456 342" fill="none" stroke="#f1d0b0" stroke-opacity=".48" stroke-width="1.8"/><path d="M358 348C331 320 300 328 315 351C327 367 346 360 360 350C376 362 395 367 407 351C421 328 388 320 362 348Z" fill="url(#satinRibbon)" stroke="#ead0b4" stroke-width="1.4"/><circle cx="360" cy="350" r="7" fill="#e7c6a2" stroke="#fff0dc" stroke-width="1.2"/></g>';
-    svg.innerHTML='<defs><linearGradient id="jarGlass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fce7d7" stop-opacity=".4"/><stop offset=".13" stop-color="#9c7763" stop-opacity=".16"/><stop offset=".46" stop-color="#ead1be" stop-opacity=".22"/><stop offset=".82" stop-color="#775547" stop-opacity=".24"/><stop offset="1" stop-color="#f7ddc9" stop-opacity=".38"/></linearGradient><linearGradient id="satinRibbon" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f3d5b3"/><stop offset=".42" stop-color="#b88965"/><stop offset=".72" stop-color="#e5bd98"/><stop offset="1" stop-color="#93684f"/></linearGradient><filter id="jarShadow" x="-30%" y="-25%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/><feOffset dy="8" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".25"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+plants+vase+ribbon+'<path d="M238 316C240 298 286 287 360 287C434 287 480 298 482 316" fill="none" stroke="#fff0df" stroke-opacity=".82" stroke-width="2.6"/>';
+    svg.innerHTML='<defs><linearGradient id="jarGlass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#e5f1e6" stop-opacity=".4"/><stop offset=".13" stop-color="#648d78" stop-opacity=".16"/><stop offset=".46" stop-color="#d8e9d8" stop-opacity=".22"/><stop offset=".82" stop-color="#5a7969" stop-opacity=".24"/><stop offset="1" stop-color="#f0e8d6" stop-opacity=".38"/></linearGradient><linearGradient id="satinRibbon" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f3d9c8"/><stop offset=".42" stop-color="#c58b93"/><stop offset=".72" stop-color="#efd1bd"/><stop offset="1" stop-color="#94646a"/></linearGradient><filter id="jarShadow" x="-30%" y="-25%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/><feOffset dy="8" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".25"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+plants+vase+ribbon+'<path d="M238 316C240 298 286 287 360 287C434 287 480 298 482 316" fill="none" stroke="#fff0df" stroke-opacity=".82" stroke-width="2.6"/>';
     const count=$('#flowerCount');
     if(count)count.textContent=String(total).padStart(2,'0')+' / 05 BLOOMS';
     $$('.flower-option').forEach(button=>{
@@ -190,6 +164,7 @@
     renderBouquet();
   });
   renderBouquet();
+  loadBotanicalAtlas();
 
   // One wish card at a time, like a tiny reveal deck
   const wishes = [
