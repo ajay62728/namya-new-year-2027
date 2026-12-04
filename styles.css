@@ -1743,3 +1743,11 @@ body.three-flowers-ready .bouquet-3d-stage { visibility:visible; }
   .bouquet-3d-stage { inset:0; }
   .hero-flower.three-flower-target { overflow:visible; }
 }
+
+/* Three.js canvas uses scissored viewports for all flower instances */
+.three-flower-target > svg { opacity: 0 !important; }
+.hero-flower.three-flower-target:after { opacity: .18; }
+.bouquet-3d-stage { position:absolute; z-index:4; inset:0; display:block; pointer-events:none; }
+.bouquet-3d-stage[hidden] { display:none; }
+.bouquet-artwork.three-fallback-art { opacity:0 !important; }
+.flower-art.three-flower-target { filter:none !important; }
