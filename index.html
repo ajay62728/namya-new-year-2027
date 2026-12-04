@@ -3,47 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#29251e">
-  <meta name="description" content="A little New Year universe, made with care for Namya.">
-  <title>For Namya — A New Year in Bloom</title>
+  <meta name="theme-color" content="#28251e">
+  <meta name="description" content="A little universe of wishes for Namya and the year ahead.">
+  <title>For Namya — New Year 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=namya-golden-2027">
+  <link rel="stylesheet" href="styles.css?v=namya-editorial-27">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
   <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="ambient-light" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="For Namya">
-      <span class="brand-seal" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 5c3.2 5.4 3.2 8.6 0 11.8C16.8 13.6 16.8 10.4 20 5Zm15 15c-5.4 3.2-8.6 3.2-11.8 0C26.4 16.8 29.6 16.8 35 20ZM20 35c-3.2-5.4-3.2-8.6 0-11.8 3.2 3.2 3.2 6.4 0 11.8ZM5 20c5.4-3.2 8.6-3.2 11.8 0C13.6 23.2 10.4 23.2 5 20Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="20" r="2" fill="currentColor"/></svg></span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M24 5.5c4.4 6.7 4.4 10.8 0 14.3-4.4-3.5-4.4-7.6 0-14.3Zm18.5 18.5c-6.7 4.4-10.8 4.4-14.3 0 3.5-4.4 7.6-4.4 14.3 0ZM24 42.5c-4.4-6.7-4.4-10.8 0-14.3 4.4 3.5 4.4 7.6 0 14.3ZM5.5 24c6.7-4.4 10.8-4.4 14.3 0-3.5 4.4-7.6 4.4-14.3 0Z" fill="none" stroke="currentColor" stroke-width="1.35"/><circle cx="24" cy="24" r="2.2" fill="currentColor"/></svg>
+      </span>
       <span>FOR NAMYA</span>
     </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#bouquet">THE BOUQUET</a>
+      <a href="#wishes">WISHES</a>
+      <a href="#letter">THE LETTER</a>
+      <a href="#memories">MEMORIES</a>
+    </nav>
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </header>
   <nav class="mobile-nav" id="mobileNav" aria-label="Page sections">
-    <a href="#home">The beginning <span>01</span></a>
-    <a href="#bouquet">A little bouquet <span>02</span></a>
-    <a href="#wishes">Five wishes <span>03</span></a>
-    <a href="#letter">A letter <span>04</span></a>
-    <a href="#memories">Photographs <span>05</span></a>
-    <a href="#film">A little film <span>06</span></a>
-    <a href="#song">The soundtrack <span>07</span></a>
-    <a href="#gift">A little gift <span>08</span></a>
+    <a href="#home">The beginning <span>00</span></a>
+    <a href="#bouquet">A little bouquet <span>01</span></a>
+    <a href="#wishes">Five wishes <span>02</span></a>
+    <a href="#letter">A letter <span>03</span></a>
+    <a href="#memories">Photographs <span>04</span></a>
+    <a href="#film">A little film <span>05</span></a>
+    <a href="#song">The soundtrack <span>06</span></a>
+    <a href="#gift">A little gift <span>07</span></a>
   </nav>
-
   <main>
     <section class="hero" id="home">
-      <div class="hero-halo" aria-hidden="true"></div>
-      <div class="hero-moon" aria-hidden="true"></div>
-      <div class="hero-star star-one" aria-hidden="true">✧</div><div class="hero-star star-two" aria-hidden="true">✦</div><div class="hero-star star-three" aria-hidden="true">·</div>
-      <div class="hero-content">
-        <div class="hero-overline"><i></i><span>A NEW YEAR WRITTEN IN THE STARS</span><i></i></div>
+      <div class="hero-ambient" aria-hidden="true"></div>
+      <div class="moon" aria-hidden="true"><span></span></div>
+      <div class="hero-copy">
+        <div class="hero-overline"><i></i><span>A DAY WRITTEN IN THE STARS</span><i></i></div>
         <p class="hero-pretitle">A little universe, made just for</p>
         <h1>Happy New Year,<br><em>Namya.</em></h1>
         <p class="hero-subtitle">May your next chapter feel like golden sunlight<br class="desktop-break"> finding its way through the clouds.</p>
         <div class="countdown-wrap">
-          <p class="micro">COUNTING DOWN TO JANUARY 1</p>
+          <p class="micro" id="countdownLabel">COUNTING DOWN TO JANUARY 1</p>
           <div class="countdown" aria-label="Countdown to 2027">
             <div class="time-box"><strong id="days">00</strong><span>DAYS</span></div>
             <div class="time-box"><strong id="hours">00</strong><span>HRS</span></div>
@@ -51,29 +58,29 @@
             <div class="time-box"><strong id="seconds">00</strong><span>SEC</span></div>
           </div>
         </div>
-        <a class="wish-cta" href="#wishes"><span class="sparkle">✧</span> Make a little wish <b>•</b></a>
+        <a class="wish-cta" href="#wishes"><span class="cta-spark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2c2.6 8.2 5.8 11.4 14 14-8.2 2.6-11.4 5.8-14 14C13.4 21.8 10.2 18.6 2 16 10.2 13.4 13.4 10.2 16 2Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span> Make a little wish <b>•</b></a>
       </div>
-      <div class="hero-flowers" aria-hidden="true">
-        <svg class="hero-flower flower-a" viewBox="0 0 120 120"><g fill="#ad718b" stroke="#e5b8c0" stroke-width="1.2"><ellipse cx="60" cy="24" rx="17" ry="27"/><ellipse cx="60" cy="24" rx="17" ry="27" transform="rotate(60 60 60)"/><ellipse cx="60" cy="24" rx="17" ry="27" transform="rotate(120 60 60)"/><ellipse cx="60" cy="24" rx="17" ry="27" transform="rotate(180 60 60)"/><ellipse cx="60" cy="24" rx="17" ry="27" transform="rotate(240 60 60)"/><ellipse cx="60" cy="24" rx="17" ry="27" transform="rotate(300 60 60)"/></g><circle cx="60" cy="60" r="13" fill="#e8c8a7"/></svg>
-        <svg class="hero-flower flower-b" viewBox="0 0 120 120"><g fill="#b89c91" stroke="#e6c9bb" stroke-width="1.4"><ellipse cx="60" cy="27" rx="15" ry="28"/><ellipse cx="60" cy="27" rx="15" ry="28" transform="rotate(72 60 60)"/><ellipse cx="60" cy="27" rx="15" ry="28" transform="rotate(144 60 60)"/><ellipse cx="60" cy="27" rx="15" ry="28" transform="rotate(216 60 60)"/><ellipse cx="60" cy="27" rx="15" ry="28" transform="rotate(288 60 60)"/></g><circle cx="60" cy="60" r="9" fill="#d8b17c"/></svg>
-        <svg class="hero-flower flower-c" viewBox="0 0 90 120"><path d="M45 112C12 78 27 30 45 9c18 21 33 69 0 103Z" fill="#a66c7f" stroke="#e8c5c5" stroke-width="2"/><path d="M45 110V18" stroke="#e8c5c5" stroke-width="1.5"/><path d="M45 109C31 76 37 49 45 18" stroke="#d9adb4" fill="none"/></svg>
+      <div class="hero-florals" aria-hidden="true">
+        <svg class="hero-flower flower-rose" viewBox="0 0 160 160"><g fill="#a96f86" stroke="#e4b5c0" stroke-width="1.4"><ellipse cx="80" cy="31" rx="19" ry="34"/><ellipse cx="80" cy="31" rx="19" ry="34" transform="rotate(60 80 80)"/><ellipse cx="80" cy="31" rx="19" ry="34" transform="rotate(120 80 80)"/><ellipse cx="80" cy="31" rx="19" ry="34" transform="rotate(180 80 80)"/><ellipse cx="80" cy="31" rx="19" ry="34" transform="rotate(240 80 80)"/><ellipse cx="80" cy="31" rx="19" ry="34" transform="rotate(300 80 80)"/></g><circle cx="80" cy="80" r="15" fill="#e8c5a4"/><path d="M80 80c-12-14-4-22 4-15 9-8 18 6 5 13" fill="none" stroke="#9c6575" stroke-width="3"/></svg>
+        <svg class="hero-flower flower-lily" viewBox="0 0 160 160"><g fill="#b79d91" stroke="#ead1c1" stroke-width="1.5"><ellipse cx="80" cy="31" rx="18" ry="36"/><ellipse cx="80" cy="31" rx="18" ry="36" transform="rotate(72 80 80)"/><ellipse cx="80" cy="31" rx="18" ry="36" transform="rotate(144 80 80)"/><ellipse cx="80" cy="31" rx="18" ry="36" transform="rotate(216 80 80)"/><ellipse cx="80" cy="31" rx="18" ry="36" transform="rotate(288 80 80)"/></g><circle cx="80" cy="80" r="10" fill="#dcb27b"/></svg>
+        <svg class="hero-flower flower-tulip" viewBox="0 0 100 150"><path d="M50 145C14 107 28 36 37 16c7 13 10 19 13 20 4-2 9-10 15-20 13 29 20 92-15 129Z" fill="#a9657b" stroke="#e8c1c1" stroke-width="2"/><path d="M50 142V38" stroke="#e8c1c1" stroke-width="1.5" fill="none"/></svg>
       </div>
       <a href="#bouquet" class="scroll-cue"><span>SCROLL TO EXPLORE</span><b>↓</b></a>
     </section>
 
     <section class="bouquet-section section-shell" id="bouquet">
-      <div class="section-index"><span>01</span><i></i></div>
-      <div class="section-heading centered">
+      <div class="section-index"><span>01</span><i></i><span>THE FLORAL STUDIO</span></div>
+      <div class="section-heading centered reveal">
         <p class="micro">A LITTLE SOMETHING TO MAKE YOURS</p>
         <h2>A bouquet, <em>made by you.</em></h2>
         <p>Roses, lilies and tulips. Pick five blooms<br class="desktop-break"> and put together a little bouquet.</p>
       </div>
-      <div class="floral-studio">
+      <div class="floral-studio reveal">
         <div class="studio-top"><span>FLORAL STUDIO · NO. 03</span><span id="flowerCount">00 / 05 BLOOMS</span></div>
         <div class="studio-canvas" id="studioCanvas">
           <div class="canvas-glow"></div>
           <div class="canvas-empty" id="canvasEmpty">
-            <span class="flower-emblem">❀</span>
+            <span class="flower-emblem" aria-hidden="true"><svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="14" r="8"/><circle cx="47" cy="25" r="8"/><circle cx="41" cy="43" r="8"/><circle cx="23" cy="43" r="8"/><circle cx="17" cy="25" r="8"/><circle cx="32" cy="29" r="6"/><path d="M32 49v10m0-4c-9-8-15-3-14 4 7 1 12-1 14-4 3 3 8 5 14 4 1-7-5-12-14-4Z"/></g></svg></span>
             <p class="micro">YOUR CANVAS IS WAITING</p>
             <h3>Choose your first bloom below</h3>
           </div>
@@ -85,26 +92,11 @@
           <p class="micro">PICK A BLOOM</p>
           <h3>Tap a flower to add it to your vase.</h3>
           <div class="flower-options">
-            <button class="flower-option" data-flower="rose" type="button" aria-pressed="false">
-              <span class="flower-art rose-art"><svg viewBox="0 0 100 100"><g><ellipse cx="50" cy="19" rx="12" ry="21"/><ellipse cx="50" cy="19" rx="12" ry="21" transform="rotate(60 50 50)"/><ellipse cx="50" cy="19" rx="12" ry="21" transform="rotate(120 50 50)"/><ellipse cx="50" cy="19" rx="12" ry="21" transform="rotate(180 50 50)"/><ellipse cx="50" cy="19" rx="12" ry="21" transform="rotate(240 50 50)"/><ellipse cx="50" cy="19" rx="12" ry="21" transform="rotate(300 50 50)"/></g><circle cx="50" cy="50" r="13"/></svg></span>
-              <b>Velvet rose</b><small>Soft & timeless</small><span class="option-action">ADD +</span>
-            </button>
-            <button class="flower-option" data-flower="lily" type="button" aria-pressed="false">
-              <span class="flower-art lily-art"><svg viewBox="0 0 100 100"><g><ellipse cx="50" cy="19" rx="12" ry="25"/><ellipse cx="50" cy="19" rx="12" ry="25" transform="rotate(72 50 50)"/><ellipse cx="50" cy="19" rx="12" ry="25" transform="rotate(144 50 50)"/><ellipse cx="50" cy="19" rx="12" ry="25" transform="rotate(216 50 50)"/><ellipse cx="50" cy="19" rx="12" ry="25" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="7"/></svg></span>
-              <b>Ivory lily</b><small>Soft & graceful</small><span class="option-action">ADD +</span>
-            </button>
-            <button class="flower-option" data-flower="tulip" type="button" aria-pressed="false">
-              <span class="flower-art tulip-art"><svg viewBox="0 0 100 100"><path d="M50 87C20 60 28 22 34 14c7 10 12 13 16 13s9-3 16-13c6 8 14 46-16 73Z"/><path d="M50 87V31" fill="none" stroke="#f0c9d0" stroke-width="2"/></svg></span>
-              <b>Blush tulip</b><small>A fresh beginning</small><span class="option-action">ADD +</span>
-            </button>
-            <button class="flower-option" data-flower="daisy" type="button" aria-pressed="false">
-              <span class="flower-art daisy-art"><svg viewBox="0 0 100 100"><g><ellipse cx="50" cy="17" rx="8" ry="23"/><ellipse cx="50" cy="17" rx="8" ry="23" transform="rotate(45 50 50)"/><ellipse cx="50" cy="17" rx="8" ry="23" transform="rotate(90 50 50)"/><ellipse cx="50" cy="17" rx="8" ry="23" transform="rotate(135 50 50)"/><ellipse cx="50" cy="17" rx="8" ry="23" transform="rotate(180 50 50)"/><ellipse cx="50" cy="17" rx="8" ry="23" transform="rotate(225 50 50)"/><ellipse cx="50" cy="17" rx="8" ry="23" transform="rotate(270 50 50)"/><ellipse cx="50" cy="17" rx="8" ry="23" transform="rotate(315 50 50)"/></g><circle cx="50" cy="50" r="11"/></svg></span>
-              <b>Sunday daisy</b><small>For brighter days</small><span class="option-action">ADD +</span>
-            </button>
-            <button class="flower-option" data-flower="peony" type="button" aria-pressed="false">
-              <span class="flower-art peony-art"><svg viewBox="0 0 100 100"><g><ellipse cx="50" cy="22" rx="17" ry="24"/><ellipse cx="50" cy="22" rx="17" ry="24" transform="rotate(72 50 50)"/><ellipse cx="50" cy="22" rx="17" ry="24" transform="rotate(144 50 50)"/><ellipse cx="50" cy="22" rx="17" ry="24" transform="rotate(216 50 50)"/><ellipse cx="50" cy="22" rx="17" ry="24" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="12"/></svg></span>
-              <b>Blush peony</b><small>For a little joy</small><span class="option-action">ADD +</span>
-            </button>
+            <button class="flower-option" data-flower="rose" type="button" aria-pressed="false"><span class="flower-art rose-art"><svg viewBox="0 0 100 100"><g><ellipse cx="50" cy="19" rx="12" ry="21"/><ellipse cx="50" cy="19" rx="12" ry="21" transform="rotate(60 50 50)"/><ellipse cx="50" cy="19" rx="12" ry="21" transform="rotate(120 50 50)"/><ellipse cx="50" cy="19" rx="12" ry="21" transform="rotate(180 50 50)"/><ellipse cx="50" cy="19" rx="12" ry="21" transform="rotate(240 50 50)"/><ellipse cx="50" cy="19" rx="12" ry="21" transform="rotate(300 50 50)"/></g><circle cx="50" cy="50" r="13"/></svg></span><b>Velvet rose</b><small>Soft & timeless</small><span class="option-action">ADD +</span></button>
+            <button class="flower-option" data-flower="lily" type="button" aria-pressed="false"><span class="flower-art lily-art"><svg viewBox="0 0 100 100"><g><ellipse cx="50" cy="19" rx="12" ry="25"/><ellipse cx="50" cy="19" rx="12" ry="25" transform="rotate(72 50 50)"/><ellipse cx="50" cy="19" rx="12" ry="25" transform="rotate(144 50 50)"/><ellipse cx="50" cy="19" rx="12" ry="25" transform="rotate(216 50 50)"/><ellipse cx="50" cy="19" rx="12" ry="25" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="7"/></svg></span><b>Ivory lily</b><small>Soft & graceful</small><span class="option-action">ADD +</span></button>
+            <button class="flower-option" data-flower="tulip" type="button" aria-pressed="false"><span class="flower-art tulip-art"><svg viewBox="0 0 100 100"><path d="M50 87C20 60 28 22 34 14c7 10 12 13 16 13s9-3 16-13c6 8 14 46-16 73Z"/><path d="M50 87V31" fill="none" stroke="#f0c9d0" stroke-width="2"/></svg></span><b>Blush tulip</b><small>A fresh beginning</small><span class="option-action">ADD +</span></button>
+            <button class="flower-option" data-flower="daisy" type="button" aria-pressed="false"><span class="flower-art daisy-art"><svg viewBox="0 0 100 100"><g><ellipse cx="50" cy="17" rx="8" ry="23"/><ellipse cx="50" cy="17" rx="8" ry="23" transform="rotate(45 50 50)"/><ellipse cx="50" cy="17" rx="8" ry="23" transform="rotate(90 50 50)"/><ellipse cx="50" cy="17" rx="8" ry="23" transform="rotate(135 50 50)"/><ellipse cx="50" cy="17" rx="8" ry="23" transform="rotate(180 50 50)"/><ellipse cx="50" cy="17" rx="8" ry="23" transform="rotate(225 50 50)"/><ellipse cx="50" cy="17" rx="8" ry="23" transform="rotate(270 50 50)"/><ellipse cx="50" cy="17" rx="8" ry="23" transform="rotate(315 50 50)"/></g><circle cx="50" cy="50" r="11"/></svg></span><b>Sunday daisy</b><small>For brighter days</small><span class="option-action">ADD +</span></button>
+            <button class="flower-option" data-flower="peony" type="button" aria-pressed="false"><span class="flower-art peony-art"><svg viewBox="0 0 100 100"><g><ellipse cx="50" cy="22" rx="17" ry="24"/><ellipse cx="50" cy="22" rx="17" ry="24" transform="rotate(72 50 50)"/><ellipse cx="50" cy="22" rx="17" ry="24" transform="rotate(144 50 50)"/><ellipse cx="50" cy="22" rx="17" ry="24" transform="rotate(216 50 50)"/><ellipse cx="50" cy="22" rx="17" ry="24" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="12"/></svg></span><b>Blush peony</b><small>For a little joy</small><span class="option-action">ADD +</span></button>
           </div>
           <p class="picker-foot" id="pickerFoot">5 blooms to complete your bouquet</p>
           <button class="clear-bouquet micro" id="clearBouquet" type="button">CLEAR & START AGAIN ↗</button>
@@ -112,40 +104,38 @@
       </div>
     </section>
 
-    <section class="wishes-section section-shell" id="wishes">
-      <div class="section-index"><span>02</span><i></i></div>
-      <div class="section-heading centered">
+    <section class="wish-section section-shell" id="wishes">
+      <div class="section-index"><span>02</span><i></i><span>FIVE QUIET WISHES</span></div>
+      <div class="section-heading centered reveal">
         <p class="micro">FIVE THINGS I WISH FOR YOU</p>
         <h2>May life bring you<br><em>beautiful surprises.</em></h2>
         <p>There are a few wishes tucked away here. Open them<br class="desktop-break"> one by one.</p>
       </div>
-      <div class="wish-card">
-        <div class="wish-card-inner" id="wishCard">
-          <p class="micro" id="wishCounter">WISH 01 / 05</p>
-          <div class="wish-flower" aria-hidden="true">❀</div>
-          <p class="wish-prompt" id="wishPrompt">A WISH IS WAITING</p>
-          <p class="wish-message" id="wishMessage" aria-live="polite">May you always find reasons to smile, even on ordinary days.</p>
-          <button class="unfold-wish" id="unfoldWish" type="button"><span>UNFOLD THIS WISH</span><b>›</b></button>
-          <div class="wish-progress" id="wishProgress"><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
+      <div class="wish-stage reveal">
+        <div class="wish-index micro" id="wishCounter">WISH 01 / 05</div>
+        <div class="wish-ornament" aria-hidden="true"><svg viewBox="0 0 80 80"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M40 6c10 10 10 18 0 26C30 24 30 16 40 6Zm34 34C64 50 56 50 48 40c8-10 16-10 26 0ZM40 74C30 64 30 56 40 48c10 8 10 16 0 26ZM6 40c10-10 18-10 26 0-8 10-16 10-26 0Z"/><circle cx="40" cy="40" r="5"/></g></svg></div>
+        <p class="wish-prompt" id="wishPrompt">A WISH IS WAITING</p>
+        <p class="wish-message" id="wishMessage" aria-live="polite">May you always find reasons to smile, even on ordinary days.</p>
+        <button class="unfold-wish" id="unfoldWish" type="button"><span>UNFOLD THIS WISH</span><b>›</b></button>
+        <div class="wish-progress" id="wishProgress"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
     </section>
 
     <section class="letter-section section-shell" id="letter">
-      <div class="section-index"><span>03</span><i></i></div>
-      <div class="section-heading centered letter-heading">
-        <p class="micro">A NOTE, JUST FOR YOU</p>
+      <div class="section-index"><span>03</span><i></i><span>A LETTER, JUST FOR YOU</span></div>
+      <div class="section-heading centered letter-heading reveal">
+        <p class="micro">SOME WORDS ARE BETTER OPENED SLOWLY</p>
         <h2>And one thing<br>I wanted to <em>tell you.</em></h2>
       </div>
-      <div class="envelope-wrap" id="envelopeWrap">
+      <div class="letter-experience" id="letterExperience">
         <div class="envelope-scene" id="envelopeScene">
           <div class="envelope-shadow"></div>
           <div class="envelope">
             <div class="envelope-back"></div>
-            <div class="letter-in-envelope"><span class="micro">A LITTLE LETTER</span><b>For Namya</b><small>NEW YEAR · 2027</small></div>
+            <div class="letter-in-envelope"><span>A LITTLE LETTER</span><b>For Namya</b><small>NEW YEAR · 2027</small></div>
             <div class="envelope-pocket"></div>
             <div class="envelope-flap"></div>
-            <div class="wax-seal">✳</div>
+            <div class="wax-seal"><span>✳</span></div>
           </div>
           <p class="envelope-label micro">SEALED WITH GOOD WISHES · 01 / 01</p>
         </div>
@@ -163,43 +153,39 @@
     </section>
 
     <section class="memories-section section-shell" id="memories">
-      <div class="section-index"><span>04</span><i></i></div>
-      <div class="section-heading centered">
+      <div class="section-index"><span>04</span><i></i><span>THE PHOTO ALBUM</span></div>
+      <div class="section-heading centered reveal">
         <p class="micro">A FEW LITTLE PIECES OF TIME</p>
         <h2>Some moments<br>deserve to <em>stay.</em></h2>
         <p>A little gallery for the photographs that make you smile.</p>
       </div>
       <div class="photo-gallery">
-        <figure class="photo-frame photo-tall"><div class="photo-window tone-one"><img src="assets/namya-01.webp" alt="A favourite moment" loading="lazy"><div class="photo-placeholder"><span>01</span><b>A LITTLE SUNLIGHT</b><small>YOUR PHOTO GOES HERE</small></div></div><figcaption><span>01 — THE LITTLE THINGS</span><i>Worth keeping</i></figcaption></figure>
-        <figure class="photo-frame photo-offset"><div class="photo-window tone-two"><img src="assets/namya-02.webp" alt="A favourite memory" loading="lazy"><div class="photo-placeholder"><span>02</span><b>SOFT FOCUS</b><small>A MOMENT TO REMEMBER</small></div></div><figcaption><span>02 — A LITTLE LAUGHTER</span><i>In good company</i></figcaption></figure>
-        <figure class="photo-frame"><div class="photo-window tone-three"><img src="assets/namya-03.webp" alt="A moment from the year" loading="lazy"><div class="photo-placeholder"><span>03</span><b>IN FULL COLOUR</b><small>ONE FOR THE ALBUM</small></div></div><figcaption><span>03 — THE DETAILS</span><i>Just because</i></figcaption></figure>
-        <figure class="photo-frame photo-tall photo-offset"><div class="photo-window tone-four"><img src="assets/namya-04.webp" alt="A little piece of time" loading="lazy"><div class="photo-placeholder"><span>04</span><b>STAY A LITTLE</b><small>YOUR FAVOURITE FRAME</small></div></div><figcaption><span>04 — A PLACE IN TIME</span><i>Keep this close</i></figcaption></figure>
+        <figure class="photo-frame photo-tall reveal"><div class="photo-window tone-one"><img src="assets/namya-01.webp" alt="A favourite moment" loading="lazy"><div class="photo-placeholder"><span>01</span><b>A LITTLE SUNLIGHT</b><small>YOUR PHOTO GOES HERE</small></div></div><figcaption><span>01 — THE LITTLE THINGS</span><i>Worth keeping</i></figcaption></figure>
+        <figure class="photo-frame photo-offset reveal"><div class="photo-window tone-two"><img src="assets/namya-02.webp" alt="A favourite memory" loading="lazy"><div class="photo-placeholder"><span>02</span><b>SOFT FOCUS</b><small>A MOMENT TO REMEMBER</small></div></div><figcaption><span>02 — A LITTLE LAUGHTER</span><i>In good company</i></figcaption></figure>
+        <figure class="photo-frame reveal"><div class="photo-window tone-three"><img src="assets/namya-03.webp" alt="A moment from the year" loading="lazy"><div class="photo-placeholder"><span>03</span><b>IN FULL COLOUR</b><small>ONE FOR THE ALBUM</small></div></div><figcaption><span>03 — THE DETAILS</span><i>Just because</i></figcaption></figure>
+        <figure class="photo-frame photo-tall photo-offset reveal"><div class="photo-window tone-four"><img src="assets/namya-04.webp" alt="A little piece of time" loading="lazy"><div class="photo-placeholder"><span>04</span><b>STAY A LITTLE</b><small>YOUR FAVOURITE FRAME</small></div></div><figcaption><span>04 — A PLACE IN TIME</span><i>Keep this close</i></figcaption></figure>
       </div>
       <p class="gallery-note micro">FOUR FRAMES, WAITING FOR YOUR PHOTOGRAPHS.</p>
     </section>
 
     <section class="film-section section-shell" id="film">
-      <div class="section-index"><span>05</span><i></i></div>
-      <div class="section-heading centered">
+      <div class="section-index"><span>05</span><i></i><span>THE MEMORY FILM</span></div>
+      <div class="section-heading centered reveal">
         <p class="micro">A LITTLE MEMORY IN MOTION</p>
         <h2>Press play on<br><em>the good things.</em></h2>
         <p>Some moments deserve more than a photograph.</p>
       </div>
-      <div class="film-frame" id="filmFrame">
+      <div class="film-frame reveal" id="filmFrame">
         <video id="memoryFilm" controls playsinline preload="metadata" poster="assets/namya-film-poster.webp" hidden><source src="assets/namya-new-year-film.mp4" type="video/mp4">Your browser does not support video.</video>
         <button class="film-cover" id="filmCover" type="button"><span class="micro">A PERSONAL MEMORY CUT · 2027</span><b class="film-play">▶</b><strong>A YEAR IN LITTLE MOMENTS</strong><small class="micro">TAP TO PLAY</small></button>
       </div>
     </section>
 
     <section class="song-section section-shell" id="song">
-      <div class="section-index"><span>06</span><i></i></div>
+      <div class="section-index"><span>06</span><i></i><span>THE SOUNDTRACK</span></div>
       <div class="song-layout">
-        <div class="song-copy">
-          <p class="micro">SOME FEELINGS SOUND BETTER</p>
-          <h2>A song for<br><em>the in-between.</em></h2>
-          <p>For slow evenings, new beginnings, and everything in between.</p>
-        </div>
-        <div class="record-player">
+        <div class="song-copy reveal"><p class="micro">SOME FEELINGS SOUND BETTER</p><h2>A song for<br><em>the in-between.</em></h2><p>For slow evenings, new beginnings, and everything in between.</p></div>
+        <div class="record-player reveal">
           <div class="record-disc" id="recordDisc"><div class="record-label">N<span>·</span>27</div></div>
           <div class="record-details">
             <p class="micro">THE LITTLE SOUNDTRACK</p><h3>Something for the days ahead</h3><small id="audioStatus">YOUR SONG IS WAITING HERE</small>
@@ -211,23 +197,21 @@
     </section>
 
     <section class="gift-section section-shell" id="gift">
-      <div class="section-index"><span>07</span><i></i></div>
-      <div class="section-heading centered">
+      <div class="section-index"><span>07</span><i></i><span>A LITTLE SURPRISE</span></div>
+      <div class="section-heading centered reveal">
         <p class="micro">ONE LAST LITTLE SURPRISE</p>
         <h2>A gift, <em>just for you.</em></h2>
         <p>There's a little something tucked inside.</p>
       </div>
-      <div class="gift-wrap" id="giftWrap">
-        <div class="gift-card">
+      <div class="gift-wrap reveal">
+        <div class="gift-card" id="giftCard">
           <div class="gift-topline micro"><span>WRAPPED WITH CARE</span><span>✦ A SPECIAL NEW YEAR ✦</span></div>
-          <div class="gift-art" id="giftArt" aria-hidden="true">
+          <div class="gift-art" aria-hidden="true">
             <span class="gift-spark gs-one">✧</span><span class="gift-spark gs-two">✦</span><span class="gift-spark gs-three">✧</span>
-            <div class="gift-box"><div class="gift-lid"></div><div class="gift-body"></div><div class="gift-ribbon-v"></div><div class="gift-ribbon-h"></div><div class="gift-bow"><i></i><i></i><b></b></div></div>
+            <div class="gift-box"><div class="gift-body"></div><div class="gift-ribbon-v"></div><div class="gift-ribbon-h"></div><div class="gift-lid"></div><div class="gift-bow"><i></i><i></i><b></b></div></div>
             <div class="gift-tag"><small>TO</small><b>Namya</b><span>with love</span></div>
           </div>
-          <div class="gift-copy"><p class="micro">A LITTLE SOMETHING FOR YOU</p><h3>A gift,<br><em>just for you.</em></h3><p>There's a little surprise inside</p>
-            <button class="unwrap-button" id="unwrapGift" type="button"><span class="unwrap-icon">▶</span> TAP TO UNWRAP <b>↗</b></button>
-          </div>
+          <div class="gift-copy"><p class="micro">A LITTLE SOMETHING FOR YOU</p><h3>A gift,<br><em>just for you.</em></h3><p>There's a little surprise inside</p><button class="unwrap-button" id="unwrapGift" type="button"><span class="unwrap-icon">▶</span> TAP TO UNWRAP <b>↗</b></button></div>
           <div class="gift-bottom micro"><span>ONE SPECIAL YEAR</span><span>SEALED WITH A SMILE · 01/01</span></div>
           <div class="gift-reveal" id="giftReveal" aria-hidden="true"><div class="gift-starburst">✦</div><p class="micro">YOUR LITTLE NEW YEAR GIFT</p><h3>May 2027 surprise you<br>in the loveliest ways.</h3><p>More laughter. More little wins. More days that feel like sunshine. And always, the freedom to become whoever you want to be.</p><span>WITH WARM WISHES · A.</span></div>
         </div>
@@ -237,7 +221,7 @@
 
     <section class="final-section">
       <div class="final-orbit" aria-hidden="true"></div>
-      <div class="final-content">
+      <div class="final-content reveal">
         <p class="micro">UNTIL THEN, TAKE GOOD CARE.</p>
         <h2>Here's to a year<br>that feels <em>like you.</em></h2>
         <p>May the little things find you.<br>May the big things surprise you.</p>
@@ -247,6 +231,6 @@
       <footer class="site-footer"><a href="#home">FOR NAMYA</a><span>A LITTLE UNIVERSE · MADE WITH CARE</span><a href="#home">BACK TO THE STARS ↑</a></footer>
     </section>
   </main>
-  <script src="script.js?v=namya-golden-2027"></script>
+  <script src="script.js?v=namya-editorial-27"></script>
 </body>
 </html>
