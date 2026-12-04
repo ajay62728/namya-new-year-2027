@@ -294,7 +294,7 @@
   }
 
   // Scroll reveal: make every editorial section appear as it enters view.
-  const revealItems = $('.reveal');
+  const revealItems = $$('.reveal');
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
