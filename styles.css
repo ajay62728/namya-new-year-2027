@@ -1730,3 +1730,16 @@ main { background: transparent; }
   .flower-art { width: 68px; height: 82px; }
   .flower-option { min-width: 0; }
 }
+
+/* Three.js flower studio */
+.bouquet-3d-stage { position:absolute; z-index:4; inset:0; display:block; pointer-events:none; }
+.bouquet-3d-stage[hidden] { display:none; }
+.three-fallback-art { opacity:0 !important; }
+.three-flower-target { position:relative; }
+.hero-flower.three-flower-target:after { opacity:.32; }
+.flower-art.three-flower-target { filter:none !important; }
+body.three-flowers-ready .bouquet-3d-stage { visibility:visible; }
+@media (max-width:600px) {
+  .bouquet-3d-stage { inset:0; }
+  .hero-flower.three-flower-target { overflow:visible; }
+}
