@@ -1759,3 +1759,17 @@ body.three-flowers-ready .bouquet-3d-stage { visibility:visible; }
 .hero-flower,.flower-art { overflow:visible; }
 .bouquet-3d-stage { display:none !important; }
 .bouquet-artwork { opacity:1 !important; visibility:visible !important; }
+
+/* A quiet little moment when the fifth flower completes the bouquet */
+.studio-canvas { position:relative; }
+.bouquet-celebration { position:absolute; z-index:8; inset:0; display:grid; place-items:start center; padding-top:clamp(18px,5%,42px); pointer-events:none; opacity:0; visibility:hidden; }
+.bouquet-celebration.is-celebrating { visibility:visible; animation: bouquet-note 2.6s ease both; }
+.celebration-message { padding:9px 16px; border:1px solid rgba(238,211,190,.55); border-radius:999px; background:rgba(34,43,35,.72); color:#f8e9d7; font-family:inherit; font-size:clamp(11px,1.5vw,14px); letter-spacing:.04em; box-shadow:0 8px 28px rgba(0,0,0,.13); backdrop-filter:blur(8px); transform:translateY(8px) scale(.96); }
+.is-celebrating .celebration-message { animation: bouquet-message .55s cubic-bezier(.2,.8,.2,1) both; }
+.celebration-particles { position:absolute; left:50%; top:42%; width:1px; height:1px; }
+.celebration-particles span { position:absolute; color:#f4d9b7; font-size:clamp(12px,2vw,19px); opacity:0; animation: bouquet-spark 1.25s ease-out calc(var(--i)*35ms) both; }
+.celebration-particles span:nth-child(1){--dx:-105px;--dy:-55px}.celebration-particles span:nth-child(2){--dx:-70px;--dy:-95px}.celebration-particles span:nth-child(3){--dx:-30px;--dy:-70px}.celebration-particles span:nth-child(4){--dx:18px;--dy:-105px}.celebration-particles span:nth-child(5){--dx:65px;--dy:-78px}.celebration-particles span:nth-child(6){--dx:105px;--dy:-42px}.celebration-particles span:nth-child(7){--dx:75px;--dy:5px}.celebration-particles span:nth-child(8){--dx:-75px;--dy:10px}
+@keyframes bouquet-note { 0%,100%{opacity:0} 12%,78%{opacity:1} }
+@keyframes bouquet-message { to{transform:translateY(0) scale(1)} }
+@keyframes bouquet-spark { 0%{opacity:0;transform:translate(0,18px) scale(.55) rotate(-25deg)} 25%{opacity:.9} 100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.05) rotate(25deg)} }
+@media(prefers-reduced-motion:reduce){.bouquet-celebration.is-celebrating,.is-celebrating .celebration-message,.celebration-particles span{animation:none!important}.bouquet-celebration.is-celebrating{opacity:1}.celebration-message{transform:none}}
