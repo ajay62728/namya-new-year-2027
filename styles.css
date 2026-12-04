@@ -1542,3 +1542,177 @@ main { position: relative; z-index: 1; }
 .flower-option > small { color: #aaa397; }
 .flower-option .option-action { color: #c89ba0; letter-spacing: .16em; }
 .hero-flower { filter: none !important; }
+
+
+/* 2027 CONTINUITY PASS — one botanical world, no sudden brown/black section breaks */
+:root {
+  --paper: #18372f;
+  --paper-light: #204338;
+  --paper-deep: #294b3e;
+  --ink: #f2eadb;
+  --ink-soft: #d5d4c5;
+  --forest: #f0eadb;
+  --forest-deep: #142f28;
+  --forest-soft: #315b4b;
+  --sage: #aab99e;
+  --sage-light: #d5ddc9;
+  --rose: #d39aa0;
+  --rose-light: #ecc0b9;
+  --champagne: #d5b77f;
+  --champagne-light: #e8d6ae;
+  --muted: #b4b9a9;
+  --line: rgba(235, 224, 198, .14);
+}
+html { background: #18372f; }
+body {
+  background:
+    radial-gradient(ellipse at 12% 12%, rgba(96, 133, 105, .2), transparent 34%),
+    radial-gradient(ellipse at 88% 48%, rgba(165, 117, 120, .075), transparent 30%),
+    linear-gradient(180deg, #1b3d32 0%, #18372f 34%, #1a3a31 68%, #17352d 100%) !important;
+  color: #f2eadb;
+}
+main { background: transparent; }
+.site-header {
+  border-bottom-color: rgba(230, 215, 181, .1);
+  background: rgba(20, 48, 39, .88);
+}
+.brand, .desktop-nav a { color: #eee8d8; }
+.brand-mark { border-color: rgba(214, 181, 133, .35); color: #d4b987; }
+.menu-toggle { border-color: rgba(232, 218, 187, .2); background: rgba(239, 231, 211, .05); }
+.menu-toggle span { background: #e9dfc9; }
+.mobile-nav {
+  border-color: rgba(225, 207, 171, .2);
+  background: rgba(24, 54, 45, .98);
+  box-shadow: 0 22px 65px rgba(4, 17, 12, .34);
+}
+.mobile-nav a { color: #f0e8d8; border-bottom-color: rgba(232, 218, 187, .12); }
+.mobile-nav a span { color: #d9a4a5; }
+
+/* The page itself stays on one continuous forest-green canvas. */
+.section-shell,
+.bouquet-section,
+.wish-section,
+.letter-section,
+.memories-section,
+.song-section,
+.gift-section {
+  background: transparent !important;
+  color: #f2eadb;
+}
+.section-shell:before {
+  background: linear-gradient(90deg, transparent, rgba(232, 215, 181, .16), transparent);
+}
+.section-index { color: #cbb995; }
+.section-index span:first-child { color: #d69ca3; }
+.section-index i { background: rgba(220, 190, 148, .48); }
+.section-heading .micro { color: #c7b493; }
+.section-heading h2 { color: #f2eadb; }
+.section-heading h2 em { color: #d99fa5; }
+.section-heading > p:last-child { color: #c4c9bb; }
+
+/* Bouquet atelier: a softly lit green glasshouse, not a separate brown page. */
+.floral-studio {
+  border-color: rgba(231, 214, 181, .2);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(103, 141, 111, .16), transparent 48%),
+    linear-gradient(145deg, rgba(28, 62, 50, .98), rgba(21, 48, 40, .99));
+  box-shadow: 0 26px 75px rgba(5, 20, 14, .26), inset 0 1px rgba(255,255,255,.045);
+}
+.studio-top {
+  border-bottom-color: rgba(232, 216, 185, .13);
+  color: #c9b998;
+}
+#flowerCount { color: #d69fa4; }
+.studio-canvas {
+  background:
+    radial-gradient(ellipse at 50% 54%, rgba(201, 190, 153, .2), transparent 44%),
+    linear-gradient(180deg, #496455 0%, #3c5848 58%, #304b3e 100%);
+}
+.studio-canvas:before {
+  border-color: rgba(241, 230, 201, .11);
+  box-shadow: 0 0 0 24px rgba(241, 230, 201, .025), 0 0 0 52px rgba(241, 230, 201, .018);
+}
+.canvas-glow { background: rgba(228, 205, 164, .12); }
+.canvas-empty .micro { color: #d4c6a7; }
+.canvas-empty h3 { color: #f0e5cf; }
+.flower-emblem {
+  border-color: rgba(232, 216, 184, .24);
+  background: rgba(26, 55, 44, .64);
+  color: #d8c7a3;
+}
+.studio-picker { background: transparent; }
+.studio-picker > .micro { color: #c7b391; }
+.studio-picker h3 { color: #f0e8d8; }
+.flower-option {
+  border-color: rgba(228, 211, 179, .17);
+  background: linear-gradient(155deg, rgba(68, 91, 72, .7), rgba(28, 56, 46, .92));
+  box-shadow: inset 0 1px rgba(255,255,255,.035), 0 9px 24px rgba(6, 20, 14, .13);
+}
+.flower-option:hover {
+  border-color: rgba(224, 176, 173, .54);
+  background: linear-gradient(155deg, rgba(82, 103, 81, .82), rgba(34, 62, 51, .98));
+  box-shadow: 0 14px 29px rgba(5, 19, 13, .2);
+}
+.flower-option.is-selected {
+  border-color: rgba(224, 169, 169, .7);
+  background: linear-gradient(155deg, rgba(109, 79, 76, .66), rgba(42, 59, 48, .98));
+  box-shadow: inset 0 0 0 1px rgba(225, 179, 174, .13), 0 12px 28px rgba(5, 19, 13, .2);
+}
+.flower-option > b { color: #f0e8d8; }
+.flower-option > small { color: #c0c1b1; }
+.flower-option .option-action { color: #e0b0ad; }
+.picker-foot { color: #c2b9a5; }
+.clear-bouquet { color: #dfb0a9; border-bottom-color: rgba(220, 172, 164, .45); }
+
+/* Wishes, envelope, photographs and soundtrack share the same green stage. */
+.wish-section {
+  background: radial-gradient(ellipse at 50% 50%, rgba(93, 130, 100, .13), transparent 62%) !important;
+}
+.wish-stage {
+  border-color: rgba(232, 215, 181, .2);
+  box-shadow: 0 28px 75px rgba(5, 18, 13, .2), inset 0 1px rgba(255,255,255,.055);
+}
+.letter-section { background: transparent !important; }
+.envelope-label { color: #c5b597; }
+.letter-paper {
+  border-color: rgba(230, 216, 185, .24);
+  box-shadow: 0 24px 68px rgba(4, 17, 12, .28);
+}
+.memories-section { background: transparent !important; }
+.photo-window {
+  border-color: rgba(230, 216, 185, .2);
+  box-shadow: 0 18px 44px rgba(5, 18, 13, .22);
+}
+.photo-frame figcaption { color: #c2b9a5; }
+.photo-frame figcaption i { color: #e0b0ad; }
+.gallery-note { color: #c5b394; }
+.song-section { background: transparent !important; }
+.song-copy h2 { color: #f0e8d8; }
+.song-copy h2 em { color: #d99fa5; }
+.song-copy > p:last-child { color: #c4c9bb; }
+.record-player {
+  border-color: rgba(232, 216, 185, .17);
+  background: linear-gradient(145deg, rgba(52, 83, 65, .82), rgba(27, 57, 46, .95));
+  box-shadow: 0 20px 56px rgba(5, 18, 13, .2), inset 0 1px rgba(255,255,255,.04);
+}
+.record-details h3 { color: #f0e8d8; }
+.record-details > .micro { color: #d1b995; }
+.record-details > small, .audio-controls time { color: #c4c3b3; }
+.audio-track { background: rgba(237, 225, 196, .22); }
+.audio-controls button { border-color: rgba(224, 178, 171, .55); color: #edc1b8; }
+.gift-section { background: transparent !important; }
+.gift-foot { color: #c5b394; }
+.final-section {
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(79, 123, 91, .22), transparent 52%),
+    linear-gradient(180deg, #1a3a31, #17352d) !important;
+}
+.site-footer { border-top-color: rgba(232, 216, 185, .15); color: rgba(230, 219, 193, .72); }
+
+/* Mobile keeps the same palette and avoids narrow card text. */
+@media (max-width: 600px) {
+  .section-heading h2 { color: #f2eadb; }
+  .studio-canvas { background: radial-gradient(ellipse at 50% 54%, rgba(201,190,153,.2), transparent 44%), linear-gradient(180deg, #496455 0%, #3c5848 58%, #304b3e 100%); }
+  .flower-option { background: linear-gradient(155deg, rgba(68,91,72,.7), rgba(28,56,46,.92)); }
+  .record-player { background: linear-gradient(145deg, rgba(52,83,65,.82), rgba(27,57,46,.95)); }
+}
