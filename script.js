@@ -90,48 +90,62 @@
     if (name === 'rose') {
       return `
         <defs>
-          <linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="${p.light}"/><stop offset=".52" stop-color="${p.mid}"/><stop offset="1" stop-color="${p.deep}"/>
-          </linearGradient>
-          <radialGradient id="heart-${suffix}"><stop stop-color="#f0d0ad"/><stop offset="1" stop-color="${p.centre}"/></radialGradient>
+          <radialGradient id="${g}" cx="34%" cy="24%" r="78%">
+            <stop offset="0" stop-color="#efc4cf"/><stop offset=".48" stop-color="${p.mid}"/><stop offset="1" stop-color="${p.deep}"/>
+          </radialGradient>
+          <radialGradient id="rose-core-${suffix}"><stop stop-color="#f2d6a7"/><stop offset=".72" stop-color="#d9ad80"/><stop offset="1" stop-color="#a97563"/></radialGradient>
         </defs>
-        <g transform="translate(${x} 57)" filter="drop-shadow(0 3px 4px rgba(36,18,25,.38))">
-          <path d="M0 23C-27 25-49 5-43-19-38-39-20-43-9-25-10-49 13-56 29-39 47-20 34 9 0 23Z" fill="url(#${g})" stroke="#e5b6c1" stroke-width="1.7"/>
-          <path d="M-2 18C-24 11-31-8-17-24-5-36 7-23 2-9 15-29 31-16 25 1 20 16 7 22-2 18Z" fill="#c98298" stroke="#edc4ca" stroke-width="1.3"/>
-          <path d="M-3 13C-12 4-10-12 1-18 11-23 19-11 11-1 20-9 27 1 19 11 13 18 3 19-3 13Z" fill="#9b5d73" stroke="#e7b6bd" stroke-width="1.1"/>
-          <path d="M0 5C-7-2-3-11 5-11 12-10 12-2 6 2 14 3 11 13 3 13" fill="none" stroke="#edcba6" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="3" cy="3" r="4.2" fill="url(#heart-${suffix})"/>
+        <g transform="translate(${x} 58)" filter="drop-shadow(0 4px 5px rgba(31,18,22,.34))">
+          <g fill="url(#${g})" stroke="#e8b8c5" stroke-width="1.7">
+            <ellipse cx="0" cy="-30" rx="17" ry="31"/>
+            <ellipse cx="0" cy="-30" rx="17" ry="31" transform="rotate(60)"/>
+            <ellipse cx="0" cy="-30" rx="17" ry="31" transform="rotate(120)"/>
+            <ellipse cx="0" cy="-30" rx="17" ry="31" transform="rotate(180)"/>
+            <ellipse cx="0" cy="-30" rx="17" ry="31" transform="rotate(240)"/>
+            <ellipse cx="0" cy="-30" rx="17" ry="31" transform="rotate(300)"/>
+          </g>
+          <g fill="#bd7890" stroke="#e6b2c1" stroke-width="1.1">
+            <ellipse cx="0" cy="-13" rx="11" ry="20" transform="rotate(30)"/>
+            <ellipse cx="0" cy="-13" rx="11" ry="20" transform="rotate(150)"/>
+            <ellipse cx="0" cy="-13" rx="11" ry="20" transform="rotate(270)"/>
+          </g>
+          <circle r="13" fill="url(#rose-core-${suffix})"/>
+          <path d="M-5 2c-8-8 0-15 6-9 7-7 14 4 4 9 8 5 0 13-7 8" fill="none" stroke="#a96d7c" stroke-width="2.3" stroke-linecap="round"/>
         </g>`;
     }
     if (name === 'lily') {
       return `
-        <defs><linearGradient id="${g}" x1="0" y1="0" x2=".9" y2="1">
-          <stop offset="0" stop-color="#fff0e5"/><stop offset=".55" stop-color="${p.mid}"/><stop offset="1" stop-color="${p.deep}"/>
-        </linearGradient></defs>
-        <g transform="translate(${x} 58)" fill="url(#${g})" stroke="#ead2c9" stroke-width="1.5" filter="drop-shadow(0 3px 4px rgba(35,26,23,.38))">
-          <path d="M0 17C-12-1-13-34 0-53 13-34 12-1 0 17Z"/>
-          <path d="M0 17C-25 6-39-17-32-40-11-39 3-9 0 17Z" transform="rotate(60)"/>
-          <path d="M0 17C-25 6-39-17-32-40-11-39 3-9 0 17Z" transform="rotate(120)"/>
-          <path d="M0 17C-12-1-13-34 0-53 13-34 12-1 0 17Z" transform="rotate(180)"/>
-          <path d="M0 17C-25 6-39-17-32-40-11-39 3-9 0 17Z" transform="rotate(240)"/>
-          <path d="M0 17C-25 6-39-17-32-40-11-39 3-9 0 17Z" transform="rotate(300)"/>
-        </g>
-        <g transform="translate(${x} 58)" stroke="#d8b47b" stroke-width="1.4" stroke-linecap="round">
-          <path d="M0 3 0-17M0 3 13-12M0 3-13-12M0 3 16 0M0 3-16 0"/>
-          <circle cy="4" r="4.5" fill="#e4c28c" stroke="none"/>
+        <defs>
+          <linearGradient id="${g}" x1="0" y1="0" x2=".85" y2="1">
+            <stop offset="0" stop-color="#fff0e5"/><stop offset=".48" stop-color="#d7b9b3"/><stop offset="1" stop-color="#92767b"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(${x} 58)" filter="drop-shadow(0 4px 5px rgba(30,22,21,.32))">
+          <g fill="url(#${g})" stroke="#f0d8ce" stroke-width="1.55" stroke-linejoin="round">
+            <path d="M0 13C-14-4-17-37 0-58 17-37 14-4 0 13Z"/>
+            <path d="M0 13C-22 5-43-17-36-39-14-36 0-12 0 13Z" transform="rotate(60)"/>
+            <path d="M0 13C-22 5-43-17-36-39-14-36 0-12 0 13Z" transform="rotate(120)"/>
+            <path d="M0 13C-14-4-17-37 0-58 17-37 14-4 0 13Z" transform="rotate(180)"/>
+            <path d="M0 13C-22 5-43-17-36-39-14-36 0-12 0 13Z" transform="rotate(240)"/>
+            <path d="M0 13C-22 5-43-17-36-39-14-36 0 13Z" transform="rotate(300)"/>
+          </g>
+          <g stroke="#c69d68" stroke-width="1.6" stroke-linecap="round">
+            <path d="M0 4 0-17M0 4 13-11M0 4-13-11M0 4 17 0M0 4-17 0"/>
+            <circle cy="5" r="4.7" fill="#e5c28a" stroke="none"/>
+          </g>
         </g>`;
     }
     return `
       <defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#f1c6d0"/><stop offset=".55" stop-color="${p.mid}"/><stop offset="1" stop-color="${p.deep}"/>
+        <stop offset="0" stop-color="#f0c8d2"/><stop offset=".55" stop-color="#bc7891"/><stop offset="1" stop-color="#7d4c63"/>
       </linearGradient></defs>
-      <g transform="translate(${x} 60)" filter="drop-shadow(0 3px 4px rgba(35,20,26,.4))">
-        <path d="M0 27C-33 3-32-35-19-49-9-36-4-29 0-28 5-29 11-39 20-49 34-26 34 5 0 27Z" fill="url(#${g})" stroke="#edc4cc" stroke-width="1.8"/>
-        <path d="M0 23C-9 4-7-20 0-33 8-17 8 4 0 23Z" fill="#d28ba0" opacity=".8"/>
-        <path d="M0 25V-28" stroke="#f3d1d4" stroke-width="1.5"/>
+      <g transform="translate(${x} 61)" filter="drop-shadow(0 4px 5px rgba(30,18,24,.34))">
+        <path d="M0 27C-30 5-31-29-18-53-8-39-3-32 0-30 4-32 10-42 19-53 33-27 31 5 0 27Z" fill="url(#${g})" stroke="#efc6cf" stroke-width="2"/>
+        <path d="M0 24C-12 2-9-24 0-39 10-22 11 2 0 24Z" fill="#d998ac" opacity=".72"/>
+        <path d="M0 26V-30" stroke="#f6dce0" stroke-width="1.8"/>
+        <path d="M-18-53C-7-37-4-31 0-30 4-31 10-42 19-53" fill="none" stroke="#f5d9df" stroke-width="1.2"/>
       </g>`;
   }
-
   function svgForFlower(name, index, count) {
     const positions = {
       1: [180], 2: [118, 242], 3: [78, 180, 282],
@@ -378,9 +392,19 @@
   // Unwrap the last little surprise
   const giftCard = $('.gift-card');
   const unwrapGift = $('#unwrapGift');
-  unwrapGift?.addEventListener('click', () => {
+  unwrapGift?.addEventListener('click', async () => {
     giftCard?.classList.add('is-unwrapped');
     $('#giftReveal')?.setAttribute('aria-hidden', 'false');
     unwrapGift.setAttribute('disabled', 'true');
+    const giftFilm = $('#giftFilm');
+    const fallback = $('#giftVideoFallback');
+    if (giftFilm) {
+      giftFilm.addEventListener('error', () => fallback?.classList.add('is-visible'), { once: true });
+      try {
+        await giftFilm.play();
+      } catch (_) {
+        fallback?.classList.add('is-visible');
+      }
+    }
   });
 })();
