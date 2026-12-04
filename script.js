@@ -148,8 +148,8 @@
   }
   function svgForFlower(name, index, count) {
     const positions = {
-      1: [180], 2: [118, 242], 3: [78, 180, 282],
-      4: [52, 136, 224, 308], 5: [38, 110, 180, 250, 322]
+      1: [180], 2: [145, 215], 3: [112, 180, 248],
+      4: [92, 150, 210, 268], 5: [78, 129, 180, 231, 282]
     };
     const x = (positions[count] || positions[5])[index];
     const curve = x - 180;
@@ -291,30 +291,7 @@
     if (image.complete && image.naturalWidth > 0) frame?.classList.add('has-image');
   });
 
-  // Film and song players
-  const film = $('#memoryFilm');
-  const filmCover = $('#filmCover');
-  filmCover?.addEventListener('click', async () => {
-    if (!film) return;
-    film.hidden = false;
-    film.load();
-    try {
-      await film.play();
-      filmCover.hidden = true;
-    } catch (_) {
-      film.hidden = true;
-      const line = $('strong', filmCover);
-      if (line) line.textContent = 'YOUR MEMORY FILM WILL LIVE HERE';
-    }
-  });
-  film?.addEventListener('error', () => {
-    film.hidden = true;
-    filmCover.hidden = false;
-    const line = $('strong', filmCover);
-    if (line) line.textContent = 'YOUR MEMORY FILM WILL LIVE HERE';
-  });
-  film?.addEventListener('ended', () => { filmCover.hidden = false; });
-
+  // The gift is the only memory-film reveal; soundtrack remains separate.
   const audio = $('#newYearSong');
   const audioButton = $('#audioToggle');
   const audioStatus = $('#audioStatus');
