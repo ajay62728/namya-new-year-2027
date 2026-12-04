@@ -370,3 +370,13 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}button{color:inhe
   *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
 }
+/* Fine vector details replace icon-font and emoji-like ornaments. */
+.cta-dot{display:block;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 9px rgba(223,185,130,.55)}
+.wax-seal svg{width:24px;height:24px;color:#f0d9b8}
+.gift-spark{width:13px;height:13px;font-size:0}
+.gift-spark:before{content:"";position:absolute;inset:1px;border:1px solid currentColor;transform:rotate(45deg);box-shadow:0 0 12px currentColor}
+.gs-two:before{transform:rotate(45deg) scale(.72)}
+.gift-starburst{width:48px;height:48px}
+.gift-starburst svg{width:100%;height:100%}
+.unwrap-icon{position:relative;font-size:0}
+.unwrap-icon:before{content:"";position:absolute;left:13px;top:10px;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:10px solid currentColor}
