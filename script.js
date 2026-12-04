@@ -76,13 +76,11 @@
   updateCountdown();
   window.setInterval(updateCountdown, 1000);
 
-  // Bouquets: five varieties, with at most five stems
+  // The Namya flower atelier: three flower types, five stems total. Repeats are intentional.
   const flowers = {
-    rose: { petal: '#a45f7b', edge: '#d9a9b8', centre: '#e1ba91', leaf: '#82947b', petals: 7 },
-    lily: { petal: '#b4a0a0', edge: '#ead3c5', centre: '#ddbd91', leaf: '#80917c', petals: 6 },
-    tulip: { petal: '#ae6a80', edge: '#e4b9c0', centre: '#e5c79e', leaf: '#81967c', petals: 3 },
-    daisy: { petal: '#c4aa98', edge: '#ead7c7', centre: '#e0b977', leaf: '#8a9b7e', petals: 10 },
-    peony: { petal: '#b57b88', edge: '#e3b9b3', centre: '#dcb58f', leaf: '#83957d', petals: 9 }
+    rose: { petal: '#a45f7b', edge: '#e3b5c1', centre: '#e8c49a', leaf: '#84957e', petals: 7 },
+    lily: { petal: '#b6a09e', edge: '#f0d9ca', centre: '#e3c49a', leaf: '#82947d', petals: 6 },
+    tulip: { petal: '#ad687f', edge: '#edc2ca', centre: '#e7c69d', leaf: '#84977d', petals: 3 }
   };
   const selected = [];
   function svgForFlower(name) {
@@ -93,8 +91,8 @@
     let petals = '';
     for (let i = 0; i < data.petals; i++) {
       const angle = 360 / data.petals * i;
-      const rx = name === 'rose' ? 8 : name === 'daisy' ? 6 : name === 'peony' ? 10 : 8;
-      const ry = name === 'peony' ? 19 : 23;
+      const rx = name === 'rose' ? 8 : 9;
+      const ry = name === 'rose' ? 22 : 25;
       petals += '<ellipse cx="50" cy="57" rx="' + rx + '" ry="' + ry + '" transform="rotate(' + angle + ' 50 57)"/>';
     }
     return '<svg viewBox="0 0 100 245" role="img" aria-label="' + name + '"><path d="M50 240C43 185 57 127 50 73" stroke="' + data.leaf + '" stroke-width="2.6" fill="none"/><path d="M49 189C19 152 11 180 46 206Q54 199 49 189M51 168C78 137 90 161 56 186" fill="' + data.leaf + '"/><g fill="' + data.petal + '" stroke="' + data.edge + '" stroke-width="1.4">' + petals + '</g><circle cx="50" cy="57" r="9" fill="' + data.centre + '"/></svg>';
@@ -106,32 +104,32 @@
     selected.forEach((name, index) => {
       const stem = document.createElement('div');
       stem.className = 'bouquet-stem';
-      stem.style.animationDelay = (index * .13) + 's';
-      stem.style.transform = 'rotate(' + ((index - (selected.length - 1) / 2) * 8) + 'deg)';
+      stem.style.setProperty('--stem-index', index);
+      const lean = (index - (selected.length - 1) / 2) * 7;
+      stem.style.transform = 'rotate(' + lean + 'deg)';
       stem.innerHTML = svgForFlower(name);
       stems.appendChild(stem);
     });
     $('#canvasEmpty')?.classList.toggle('is-hidden', selected.length > 0);
     const count = $('#flowerCount');
-    if (count) count.textContent = String(selected.length).padStart(2, '0') + ' / 05 BLOOMS';
+    if (count) count.textContent = String(selected.length).padStart(2, '0') + ' / 05 STEMS';
     $$('.flower-option').forEach(button => {
-      const active = selected.includes(button.dataset.flower);
-      button.classList.toggle('is-selected', active);
-      button.setAttribute('aria-pressed', String(active));
+      const amount = selected.filter(name => name === button.dataset.flower).length;
+      button.classList.toggle('is-selected', amount > 0);
+      button.setAttribute('aria-pressed', String(amount > 0));
+      button.disabled = selected.length >= 5;
       const action = $('.option-action', button);
-      if (action) action.textContent = active ? 'ADDED ✓' : 'ADD +';
+      if (action) action.textContent = selected.length >= 5 ? 'BOUQUET FULL' : amount ? 'ADD ANOTHER · ' + amount : 'ADD TO VASE +';
     });
     const foot = $('#pickerFoot');
     if (foot) {
       const remaining = 5 - selected.length;
-      foot.textContent = remaining === 0 ? 'Your bouquet is complete.' : remaining + ' more bloom' + (remaining === 1 ? '' : 's') + ' to complete your bouquet';
+      foot.textContent = remaining === 0 ? 'Your little bouquet is complete.' : remaining + ' of 5 stems left to place';
     }
   }
   $$('.flower-option').forEach(button => button.addEventListener('click', () => {
-    const name = button.dataset.flower;
-    const index = selected.indexOf(name);
-    if (index >= 0) selected.splice(index, 1);
-    else if (selected.length < 5) selected.push(name);
+    if (selected.length >= 5) return;
+    selected.push(button.dataset.flower);
     renderBouquet();
   }));
   $('#clearBouquet')?.addEventListener('click', () => { selected.length = 0; renderBouquet(); });
@@ -291,6 +289,24 @@
     });
     audio.addEventListener('ended', () => { if (audioProgress) audioProgress.style.width = '0%'; });
     audio.load();
+  }
+
+  // Quiet page-progress line.
+  const progressLine = $('#readingProgress i');
+  const updateReadingProgress = () => {
+    if (!progressLine) return;
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    progressLine.style.transform = 'scaleX(' + (total > 0 ? window.scrollY / total : 0) + ')';
+  };
+  window.addEventListener('scroll', updateReadingProgress, { passive: true });
+  updateReadingProgress();
+
+  // A soft, restrained ambient light follows the pointer on larger screens.
+  if (window.matchMedia('(pointer:fine)').matches && !reducedMotion) {
+    window.addEventListener('pointermove', event => {
+      document.documentElement.style.setProperty('--pointer-x', (event.clientX / window.innerWidth * 100) + '%');
+      document.documentElement.style.setProperty('--pointer-y', (event.clientY / window.innerHeight * 100) + '%');
+    }, { passive: true });
   }
 
   // Scroll reveal: make every editorial section appear as it enters view.
