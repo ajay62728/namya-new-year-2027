@@ -1753,13 +1753,9 @@ body.three-flowers-ready .bouquet-3d-stage { visibility:visible; }
 .flower-art.three-flower-target { filter:none !important; }
 
 
-/* Sculpted Three.js botanical render layer */
-.three-flower-target{position:relative;isolation:isolate}
-.three-flower-target>svg{opacity:0!important}
-.hero-flower.three-flower-target{overflow:visible!important;filter:drop-shadow(0 16px 20px rgba(0,0,0,.28))!important}
-.flower-art.three-flower-target{filter:drop-shadow(0 8px 12px rgba(0,0,0,.2))!important}
-.bouquet-3d-stage{position:absolute;z-index:4;inset:0;display:block;pointer-events:none;touch-action:pan-y}
-.bouquet-3d-stage[hidden]{display:none!important}
-.bouquet-artwork.three-fallback-art{opacity:0!important}
-.three-flower-target:after{opacity:0!important}
-@media(max-width:600px){.hero-flower.three-flower-target{overflow:visible!important}.flower-art.three-flower-target{width:86px!important;height:104px!important}}
+
+/* Hand-drawn botanical artwork — remove the experimental WebGL layer */
+.hero-flower > svg,.flower-art > svg { opacity:1 !important; visibility:visible !important; }
+.hero-flower,.flower-art { overflow:visible; }
+.bouquet-3d-stage { display:none !important; }
+.bouquet-artwork { opacity:1 !important; visibility:visible !important; }
