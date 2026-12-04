@@ -86,46 +86,47 @@
     5:[{x:266,y:162,a:-19},{x:312,y:132,a:-10},{x:360,y:105,a:0},{x:408,y:132,a:10},{x:454,y:162,a:19}]
   };
   const palette={
-    rose:{petal:'#b96f7b',light:'#e6adb0',shade:'#854f5b',center:'#c99d63'},
-    lily:{petal:'#d8d8c7',light:'#f4f0df',shade:'#96977e',center:'#c79f64'},
-    tulip:{petal:'#b8798e',light:'#e6b5c1',shade:'#89566b',center:'#d0a36c'}
+    rose:{petal:'#bd7180',light:'#f1c3c0',shade:'#814b5a',center:'#c99d63'},
+    peony:{petal:'#d99aa5',light:'#f6d8d1',shade:'#a65f73',center:'#d6ad70'},
+    calla:{petal:'#e6d8bd',light:'#fff4dc',shade:'#a99a7c',center:'#d4ad72'}
   };
   let flowerGradientIndex=0;
   function flowerHead(name,cx,cy,scale=1){
-    const c=palette[name]||palette.rose;
-    const id='petalGradient'+(++flowerGradientIndex);
+    const c=palette[name]||palette.rose, id='bloom'+(++flowerGradientIndex);
     const defs='<defs>'+
-      '<linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c.light+'"/><stop offset=".48" stop-color="'+c.petal+'"/><stop offset="1" stop-color="'+c.shade+'"/></linearGradient>'+
-      '<linearGradient id="'+id+'Soft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e9"/><stop offset=".55" stop-color="'+c.light+'"/><stop offset="1" stop-color="'+c.petal+'"/></linearGradient>'+
-      '<radialGradient id="'+id+'Center" cx="35%" cy="28%"><stop offset="0" stop-color="#f8e1ad"/><stop offset=".58" stop-color="'+c.center+'"/><stop offset="1" stop-color="#9b7650"/></radialGradient>'+
+      '<radialGradient id="'+id+'Petal" cx="32%" cy="22%"><stop stop-color="'+c.light+'"/><stop offset=".58" stop-color="'+c.petal+'"/><stop offset="1" stop-color="'+c.shade+'"/></radialGradient>'+
+      '<radialGradient id="'+id+'Gold" cx="35%" cy="25%"><stop stop-color="#f9e4b7"/><stop offset=".55" stop-color="'+c.center+'"/><stop offset="1" stop-color="#94704d"/></radialGradient>'+
+      '<linearGradient id="'+id+'Leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b4c1a4"/><stop offset="1" stop-color="#617c68"/></linearGradient>'+
       '</defs>';
-    if(name==='tulip'){
+    if(name==='calla'){
       return '<g transform="translate('+cx+' '+cy+') scale('+scale+')">'+defs+
-        '<path d="M0 34C-7 19-31 2-27-25C-24-43-10-48 0-25C10-48 24-43 27-25C31 2 7 19 0 34Z" fill="url(#'+id+')" stroke="'+c.light+'" stroke-width="2.2"/>'+
-        '<path d="M0 30C-2 8-2-14 0-37" fill="none" stroke="#fff7e9" stroke-opacity=".68" stroke-width="2" stroke-linecap="round"/>'+
-        '<path d="M-18-22Q-11-35-5-20M18-22Q11-35 5-20" fill="none" stroke="'+c.shade+'" stroke-width="2" stroke-opacity=".68"/>'+
-        '<path d="M-10 7Q0 19 10 7" fill="none" stroke="#fff5e4" stroke-opacity=".42" stroke-width="1.6" stroke-linecap="round"/>'+
+        '<path d="M-4 39C-7 10-25-13-16-42C-10-61 15-64 26-44C39-20 13 8 4 39C2 45-2 45-4 39Z" fill="url(#'+id+'Petal)" stroke="#fff2dc" stroke-width="2.1"/>'+
+        '<path d="M-5 38C-2 9 8-19 19-45C12-13 5 15 2 39" fill="none" stroke="#fff9e9" stroke-opacity=".72" stroke-width="2.2"/>'+
+        '<path d="M-10 35Q-18 5-11-20" fill="none" stroke="'+c.shade+'" stroke-opacity=".3" stroke-width="1.5"/>'+
+        '<path d="M0 36Q-1 4 5-30" fill="none" stroke="#b88c56" stroke-width="4" stroke-linecap="round"/>'+
+        '<path d="M5-30l-4-9 9 5Z" fill="url(#'+id+'Gold)"/>'+
         '</g>';
     }
-    if(name==='lily'){
+    if(name==='peony'){
       let petals='';
-      for(let i=0;i<6;i++){
-        petals+='<path d="M0 3C-17-12-19-37 0-52C19-37 17-12 0 3Z" transform="rotate('+(i*60)+')" fill="'+(i%2?'url(#'+id+')':'url(#'+id+'Soft)')+'" stroke="'+c.shade+'" stroke-opacity=".48" stroke-width="1.5"/>';
-        petals+='<path d="M0 -4Q-4 -23 0 -44" transform="rotate('+(i*60)+')" fill="none" stroke="#fffaf0" stroke-opacity=".58" stroke-width="1.3" stroke-linecap="round"/>';
-      }
+      const layers=[{n:10,rx:12,ry:24,cy:-22,offset:0},{n:8,rx:11,ry:20,cy:-16,offset:22},{n:6,rx:9,ry:15,cy:-10,offset:45}];
+      layers.forEach((layer,k)=>{for(let i=0;i<layer.n;i++){
+        const angle=i*360/layer.n+layer.offset;
+        petals+='<ellipse cx="0" cy="'+layer.cy+'" rx="'+layer.rx+'" ry="'+layer.ry+'" transform="rotate('+angle+')" fill="url(#'+id+'Petal)" stroke="'+c.light+'" stroke-opacity=".55" stroke-width="1.25"/>';
+      }});
       return '<g transform="translate('+cx+' '+cy+') scale('+scale+')">'+defs+petals+
-        '<circle r="7.5" fill="url(#'+id+'Center)"/>'+
-        '<g stroke="#a78355" stroke-width="1.7" stroke-linecap="round"><path d="M0 0L-2-27M2 1L13-23M-2 1L-14-22"/><circle cx="-2" cy="-28" r="2.6" fill="#d8b477" stroke="none"/><circle cx="13" cy="-24" r="2.6" fill="#d8b477" stroke="none"/><circle cx="-14" cy="-23" r="2.6" fill="#d8b477" stroke="none"/></g>'+
+        '<circle r="9" fill="url(#'+id+'Gold)"/><circle r="4" fill="#f8e5bc"/>'+
+        '<g fill="#d7b77d"><circle cx="-13" cy="-5" r="1.5"/><circle cx="14" cy="-7" r="1.5"/><circle cx="3" cy="13" r="1.5"/><circle cx="-7" cy="12" r="1.4"/></g>'+
         '</g>';
     }
     let petals='';
-    for(let i=0;i<8;i++){
-      petals+='<ellipse cx="0" cy="-27" rx="13" ry="24" transform="rotate('+(i*45)+')" fill="'+(i%2?'url(#'+id+')':'url(#'+id+'Soft)')+'" stroke="'+c.shade+'" stroke-opacity=".43" stroke-width="1.4"/>';
-      petals+='<path d="M0 -46Q-4 -30 0 -13" transform="rotate('+(i*45)+')" fill="none" stroke="#fff8e9" stroke-opacity=".36" stroke-width="1.2" stroke-linecap="round"/>';
+    for(let i=0;i<3;i++){
+      const angle=i*120;
+      petals+='<path d="M0 13C-12 5-20-10-14-29C-10-43 1-48 10-39C20-29 15-9 0 13Z" transform="rotate('+angle+')" fill="url(#'+id+'Petal)" stroke="'+c.light+'" stroke-opacity=".75" stroke-width="1.4"/>';
+      petals+='<path d="M0 8Q-4-14 2-35" transform="rotate('+angle+')" fill="none" stroke="#fff5e8" stroke-opacity=".62" stroke-width="1.5"/>';
     }
     return '<g transform="translate('+cx+' '+cy+') scale('+scale+')">'+defs+petals+
-      '<circle r="17" fill="url(#'+id+'Center)" stroke="#f4d9a8" stroke-width="1.5"/>'+
-      '<path d="M-9 4C-17-7-3-18 7-10C15-3 7 7-1 7C-8 7-11 1-7-4C-3-8 2-5 1-2" fill="none" stroke="'+c.shade+'" stroke-width="3" stroke-linecap="round"/>'+
+      '<circle r="7" fill="url(#'+id+'Gold)"/><circle r="2.3" fill="#f9e7bd"/>'+
       '</g>';
   }
   function flowerIcon(name){
@@ -134,7 +135,7 @@
   // Populate all flower artwork with inline SVG so it works even if assets fail to load.
   $$('[data-flower-art]').forEach(el=>{el.innerHTML=flowerIcon(el.dataset.flowerArt);});
   $$('.hero-flower').forEach(el=>{
-    const name=['flower-rose','flower-lily','flower-tulip'].find(v=>el.classList.contains(v))?.replace('flower-','')||'rose';
+    const name=['flower-rose','flower-peony','flower-calla'].find(v=>el.classList.contains(v))?.replace('flower-','')||'rose';
     el.innerHTML=flowerIcon(name);
   });
   function renderBouquet(){
