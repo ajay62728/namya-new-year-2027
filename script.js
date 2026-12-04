@@ -147,7 +147,7 @@
   ];
   let wishIndex = 0;
   let wishOpen = false;
-  const wishCard = $('#wishCard');
+  const wishCard = $('.wish-stage');
   const wishMessage = $('#wishMessage');
   const wishPrompt = $('#wishPrompt');
   const wishCounter = $('#wishCounter');
@@ -173,7 +173,7 @@
   renderWish();
 
   // Letter in the envelope, revealed with a typewriter
-  const envelopeWrap = $('#envelopeWrap');
+  const envelopeWrap = $('#letterExperience');
   const openLetter = $('#openLetter');
   const letterText = $('#letterText');
   const letterPlaceholder = $('#letterPlaceholder');
