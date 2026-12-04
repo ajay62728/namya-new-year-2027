@@ -37,10 +37,10 @@
     <a href="#home">The beginning <span>00</span></a>
     <a href="#bouquet">A little bouquet <span>01</span></a>
     <a href="#wishes">Five wishes <span>02</span></a>
-    <a href="#letter">A letter <span>03</span></a>
+    <a href="#gift">A little gift <span>03</span></a>
     <a href="#memories">Photographs <span>04</span></a>
     <a href="#song">The soundtrack <span>05</span></a>
-    <a href="#gift">A little gift <span>06</span></a>
+    <a href="#letter">A letter <span>06</span></a>
   </nav>
   <main>
     <section class="hero" id="home">
@@ -123,35 +123,38 @@
       </div>
     </section>
 
-    <section class="letter-section section-shell" id="letter">
-      <div class="section-index"><span>03</span><i></i><span>A LETTER, JUST FOR YOU</span></div>
-      <div class="section-heading centered letter-heading reveal">
-        <p class="micro">SOME WORDS ARE BETTER OPENED SLOWLY</p>
-        <h2>And one thing<br>I wanted to <em>tell you.</em></h2>
+    <section class="gift-section section-shell" id="gift">
+      <div class="section-index"><span>03</span><i></i><span>A LITTLE SURPRISE</span></div>
+      <div class="section-heading centered reveal">
+        <p class="micro">ONE LAST LITTLE SURPRISE</p>
+        <h2>A gift, <em>just for you.</em></h2>
+        <p>There's a little something tucked inside.</p>
       </div>
-      <div class="letter-experience" id="letterExperience">
-        <div class="envelope-scene" id="envelopeScene">
-          <div class="envelope-shadow"></div>
-          <div class="envelope">
-            <div class="envelope-back"></div>
-            <div class="letter-in-envelope"><span>A LITTLE LETTER</span><b>For Namya</b><small>NEW YEAR · 2027</small></div>
-            <div class="envelope-pocket"></div>
-            <div class="envelope-flap"></div>
-            <div class="wax-seal"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 23 15 35 10 26 20 37 27 24 25 20 38 16 25 3 29 14 20 5 11 17 15Z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></div>
+      <div class="gift-wrap reveal">
+        <div class="gift-card" id="giftCard">
+          <div class="gift-topline micro"><span>WRAPPED WITH CARE</span><span>A SPECIAL NEW YEAR</span></div>
+          <div class="gift-art" aria-hidden="true">
+            <span class="gift-spark gs-one" aria-hidden="true"></span><span class="gift-spark gs-two" aria-hidden="true"></span><span class="gift-spark gs-three" aria-hidden="true"></span>
+            <div class="gift-box"><div class="gift-body"></div><div class="gift-ribbon-v"></div><div class="gift-ribbon-h"></div><div class="gift-lid"></div><div class="gift-bow"><i></i><i></i><b></b></div></div>
+            <div class="gift-tag"><small>TO</small><b>Namya</b><span>with love</span></div>
           </div>
-          <p class="envelope-label micro">SEALED WITH GOOD WISHES · 01 / 01</p>
+          <div class="gift-copy"><p class="micro">A LITTLE SOMETHING FOR YOU</p><h3>A gift,<br><em>just for you.</em></h3><p>There's a little surprise inside</p><button class="unwrap-button" id="unwrapGift" type="button"><span class="unwrap-icon" aria-hidden="true"></span> TAP TO UNWRAP <b>↗</b></button></div>
+          <div class="gift-bottom micro"><span>ONE SPECIAL YEAR</span><span>SEALED WITH A SMILE · 01/01</span></div>
+          <div class="gift-reveal" id="giftReveal" aria-hidden="true">
+            <div class="gift-video-heading"><p class="micro">YOUR LITTLE NEW YEAR GIFT</p><h3>A year of little moments.</h3></div>
+            <div class="gift-video-frame">
+              <video id="giftFilm" controls playsinline preload="metadata" poster="assets/namya-film-poster.webp">
+                <source src="assets/namya-new-year-film.mp4" type="video/mp4">
+                Your browser does not support video.
+              </video>
+              <div class="gift-video-fallback" id="giftVideoFallback"><span class="micro">A MEMORY, MADE TO KEEP</span><b>Your film will appear here.</b><small>Add namya-new-year-film.mp4 to the assets folder.</small></div>
+            </div>
+            <p class="gift-video-note">A little collection of moments, kept just for you.</p>
+            <span class="gift-video-signoff">WITH WARM WISHES · A.</span>
+          </div>
         </div>
-        <article class="letter-paper" id="letterPaper" aria-hidden="true">
-          <div class="letter-paper-top"><span>A LITTLE LETTER</span><span>JUST FOR NAMYA</span></div>
-          <div class="letter-paper-content">
-            <p class="letter-placeholder" id="letterPlaceholder">Some words are better opened slowly.</p>
-            <p class="letter-text" id="letterText"></p><span class="typing-caret" id="typingCaret"></span>
-            <p class="letter-signature" id="letterSignature">Wishing you well,<br><em>— A.</em></p>
-          </div>
-          <div class="letter-paper-bottom"><span>MADE WITH CARE</span><button type="button" id="readAll">READ ALL AT ONCE ↗</button></div>
-        </article>
-        <button class="open-letter" id="openLetter" type="button"><span>Open your letter</span><b>↗</b></button>
       </div>
+      <p class="gift-foot micro">YOUR NEW YEAR SURPRISE IS ONE TAP AWAY</p>
     </section>
 
     <section class="memories-section section-shell" id="memories">
@@ -185,38 +188,35 @@
       </div>
     </section>
 
-    <section class="gift-section section-shell" id="gift">
-      <div class="section-index"><span>06</span><i></i><span>A LITTLE SURPRISE</span></div>
-      <div class="section-heading centered reveal">
-        <p class="micro">ONE LAST LITTLE SURPRISE</p>
-        <h2>A gift, <em>just for you.</em></h2>
-        <p>There's a little something tucked inside.</p>
+    <section class="letter-section section-shell" id="letter">
+      <div class="section-index"><span>06</span><i></i><span>A LETTER, JUST FOR YOU</span></div>
+      <div class="section-heading centered letter-heading reveal">
+        <p class="micro">SOME WORDS ARE BETTER OPENED SLOWLY</p>
+        <h2>And one thing<br>I wanted to <em>tell you.</em></h2>
       </div>
-      <div class="gift-wrap reveal">
-        <div class="gift-card" id="giftCard">
-          <div class="gift-topline micro"><span>WRAPPED WITH CARE</span><span>A SPECIAL NEW YEAR</span></div>
-          <div class="gift-art" aria-hidden="true">
-            <span class="gift-spark gs-one" aria-hidden="true"></span><span class="gift-spark gs-two" aria-hidden="true"></span><span class="gift-spark gs-three" aria-hidden="true"></span>
-            <div class="gift-box"><div class="gift-body"></div><div class="gift-ribbon-v"></div><div class="gift-ribbon-h"></div><div class="gift-lid"></div><div class="gift-bow"><i></i><i></i><b></b></div></div>
-            <div class="gift-tag"><small>TO</small><b>Namya</b><span>with love</span></div>
+      <div class="letter-experience" id="letterExperience">
+        <div class="envelope-scene" id="envelopeScene">
+          <div class="envelope-shadow"></div>
+          <div class="envelope">
+            <div class="envelope-back"></div>
+            <div class="letter-in-envelope"><span>A LITTLE LETTER</span><b>For Namya</b><small>NEW YEAR · 2027</small></div>
+            <div class="envelope-pocket"></div>
+            <div class="envelope-flap"></div>
+            <div class="wax-seal"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 23 15 35 10 26 20 37 27 24 25 20 38 16 25 3 29 14 20 5 11 17 15Z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></div>
           </div>
-          <div class="gift-copy"><p class="micro">A LITTLE SOMETHING FOR YOU</p><h3>A gift,<br><em>just for you.</em></h3><p>There's a little surprise inside</p><button class="unwrap-button" id="unwrapGift" type="button"><span class="unwrap-icon" aria-hidden="true"></span> TAP TO UNWRAP <b>↗</b></button></div>
-          <div class="gift-bottom micro"><span>ONE SPECIAL YEAR</span><span>SEALED WITH A SMILE · 01/01</span></div>
-          <div class="gift-reveal" id="giftReveal" aria-hidden="true">
-            <div class="gift-video-heading"><p class="micro">YOUR LITTLE NEW YEAR GIFT</p><h3>A year of little moments.</h3></div>
-            <div class="gift-video-frame">
-              <video id="giftFilm" controls playsinline preload="metadata" poster="assets/namya-film-poster.webp">
-                <source src="assets/namya-new-year-film.mp4" type="video/mp4">
-                Your browser does not support video.
-              </video>
-              <div class="gift-video-fallback" id="giftVideoFallback"><span class="micro">A MEMORY, MADE TO KEEP</span><b>Your film will appear here.</b><small>Add namya-new-year-film.mp4 to the assets folder.</small></div>
-            </div>
-            <p class="gift-video-note">A little collection of moments, kept just for you.</p>
-            <span class="gift-video-signoff">WITH WARM WISHES · A.</span>
-          </div>
+          <p class="envelope-label micro">SEALED WITH GOOD WISHES · 01 / 01</p>
         </div>
+        <article class="letter-paper" id="letterPaper" aria-hidden="true">
+          <div class="letter-paper-top"><span>A LITTLE LETTER</span><span>JUST FOR NAMYA</span></div>
+          <div class="letter-paper-content">
+            <p class="letter-placeholder" id="letterPlaceholder">Some words are better opened slowly.</p>
+            <p class="letter-text" id="letterText"></p><span class="typing-caret" id="typingCaret"></span>
+            <p class="letter-signature" id="letterSignature">Wishing you well,<br><em>— A.</em></p>
+          </div>
+          <div class="letter-paper-bottom"><span>MADE WITH CARE</span><button type="button" id="readAll">READ ALL AT ONCE ↗</button></div>
+        </article>
+        <button class="open-letter" id="openLetter" type="button"><span>Open your letter</span><b>↗</b></button>
       </div>
-      <p class="gift-foot micro">YOUR NEW YEAR SURPRISE IS ONE TAP AWAY</p>
     </section>
 
     <section class="final-section">
