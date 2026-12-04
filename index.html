@@ -9,9 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261204-reveal-fix2">
+  <link rel="stylesheet" href="styles.css?v=20261204-cinematic-03">
 </head>
 <body>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"><i></i></div>
   <div class="grain" aria-hidden="true"></div>
   <canvas id="starfield" aria-hidden="true"></canvas>
   <div class="ambient-light" aria-hidden="true"></div>
@@ -73,10 +74,10 @@
       <div class="section-heading centered reveal">
         <p class="micro">A LITTLE SOMETHING TO MAKE YOURS</p>
         <h2>A bouquet, <em>made by you.</em></h2>
-        <p>Roses, lilies and tulips. Pick five blooms<br class="desktop-break"> and put together a little bouquet.</p>
+        <p>Three kinds of flowers. Five stems. Your little arrangement.</p>
       </div>
       <div class="floral-studio reveal">
-        <div class="studio-top"><span>FLORAL STUDIO · NO. 03</span><span id="flowerCount">00 / 05 BLOOMS</span></div>
+        <div class="studio-top"><span>THE NAMYA FLOWER ATELIER</span><span id="flowerCount">00 / 05 BLOOMS</span></div>
         <div class="studio-canvas" id="studioCanvas">
           <div class="canvas-glow"></div>
           <div class="canvas-empty" id="canvasEmpty">
@@ -90,15 +91,14 @@
         </div>
         <div class="studio-picker">
           <p class="micro">PICK A BLOOM</p>
-          <h3>Tap a flower to add it to your vase.</h3>
+          <h3>Choose your flowers. Add up to five stems.</h3>
           <div class="flower-options">
             <button class="flower-option" data-flower="rose" type="button" aria-pressed="false"><span class="flower-art rose-art"><svg viewBox="0 0 100 100"><g><ellipse cx="50" cy="19" rx="12" ry="21"/><ellipse cx="50" cy="19" rx="12" ry="21" transform="rotate(60 50 50)"/><ellipse cx="50" cy="19" rx="12" ry="21" transform="rotate(120 50 50)"/><ellipse cx="50" cy="19" rx="12" ry="21" transform="rotate(180 50 50)"/><ellipse cx="50" cy="19" rx="12" ry="21" transform="rotate(240 50 50)"/><ellipse cx="50" cy="19" rx="12" ry="21" transform="rotate(300 50 50)"/></g><circle cx="50" cy="50" r="13"/></svg></span><b>Velvet rose</b><small>Soft & timeless</small><span class="option-action">ADD +</span></button>
             <button class="flower-option" data-flower="lily" type="button" aria-pressed="false"><span class="flower-art lily-art"><svg viewBox="0 0 100 100"><g><ellipse cx="50" cy="19" rx="12" ry="25"/><ellipse cx="50" cy="19" rx="12" ry="25" transform="rotate(72 50 50)"/><ellipse cx="50" cy="19" rx="12" ry="25" transform="rotate(144 50 50)"/><ellipse cx="50" cy="19" rx="12" ry="25" transform="rotate(216 50 50)"/><ellipse cx="50" cy="19" rx="12" ry="25" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="7"/></svg></span><b>Ivory lily</b><small>Soft & graceful</small><span class="option-action">ADD +</span></button>
             <button class="flower-option" data-flower="tulip" type="button" aria-pressed="false"><span class="flower-art tulip-art"><svg viewBox="0 0 100 100"><path d="M50 87C20 60 28 22 34 14c7 10 12 13 16 13s9-3 16-13c6 8 14 46-16 73Z"/><path d="M50 87V31" fill="none" stroke="#f0c9d0" stroke-width="2"/></svg></span><b>Blush tulip</b><small>A fresh beginning</small><span class="option-action">ADD +</span></button>
-            <button class="flower-option" data-flower="daisy" type="button" aria-pressed="false"><span class="flower-art daisy-art"><svg viewBox="0 0 100 100"><g><ellipse cx="50" cy="17" rx="8" ry="23"/><ellipse cx="50" cy="17" rx="8" ry="23" transform="rotate(45 50 50)"/><ellipse cx="50" cy="17" rx="8" ry="23" transform="rotate(90 50 50)"/><ellipse cx="50" cy="17" rx="8" ry="23" transform="rotate(135 50 50)"/><ellipse cx="50" cy="17" rx="8" ry="23" transform="rotate(180 50 50)"/><ellipse cx="50" cy="17" rx="8" ry="23" transform="rotate(225 50 50)"/><ellipse cx="50" cy="17" rx="8" ry="23" transform="rotate(270 50 50)"/><ellipse cx="50" cy="17" rx="8" ry="23" transform="rotate(315 50 50)"/></g><circle cx="50" cy="50" r="11"/></svg></span><b>Sunday daisy</b><small>For brighter days</small><span class="option-action">ADD +</span></button>
-            <button class="flower-option" data-flower="peony" type="button" aria-pressed="false"><span class="flower-art peony-art"><svg viewBox="0 0 100 100"><g><ellipse cx="50" cy="22" rx="17" ry="24"/><ellipse cx="50" cy="22" rx="17" ry="24" transform="rotate(72 50 50)"/><ellipse cx="50" cy="22" rx="17" ry="24" transform="rotate(144 50 50)"/><ellipse cx="50" cy="22" rx="17" ry="24" transform="rotate(216 50 50)"/><ellipse cx="50" cy="22" rx="17" ry="24" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="12"/></svg></span><b>Blush peony</b><small>For a little joy</small><span class="option-action">ADD +</span></button>
+<button class="flower-option" data-flower="peony" type="button" aria-pressed="false"><span class="flower-art peony-art"><svg viewBox="0 0 100 100"><g><ellipse cx="50" cy="22" rx="17" ry="24"/><ellipse cx="50" cy="22" rx="17" ry="24" transform="rotate(72 50 50)"/><ellipse cx="50" cy="22" rx="17" ry="24" transform="rotate(144 50 50)"/><ellipse cx="50" cy="22" rx="17" ry="24" transform="rotate(216 50 50)"/><ellipse cx="50" cy="22" rx="17" ry="24" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="12"/></svg></span><b>Blush peony</b><small>For a little joy</small><span class="option-action">ADD +</span></button>
           </div>
-          <p class="picker-foot" id="pickerFoot">5 blooms to complete your bouquet</p>
+          <p class="picker-foot" id="pickerFoot">Five stems. Three flowers. Made by you.</p>
           <button class="clear-bouquet micro" id="clearBouquet" type="button">CLEAR & START AGAIN ↗</button>
         </div>
       </div>
@@ -231,6 +231,6 @@
       <footer class="site-footer"><a href="#home">FOR NAMYA</a><span>A LITTLE UNIVERSE · MADE WITH CARE</span><a href="#home">BACK TO THE STARS ↑</a></footer>
     </section>
   </main>
-  <script src="script.js?v=20261204-reveal-fix2"></script>
+  <script src="script.js?v=20261204-cinematic-03"></script>
 </body>
 </html>
