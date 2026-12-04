@@ -957,3 +957,14 @@ body{background:radial-gradient(ellipse at 50% 4%,rgba(177,119,105,.11),transpar
   .flower-art{width:64px!important;height:94px!important}
   .hero-flower{height:104px}
 }
+
+
+/* Hotfix: all botanical flowers are now inline SVG; no sprite atlas dependency. */
+.hero-flower{background:none!important;display:grid!important;place-items:center;filter:drop-shadow(0 9px 15px rgba(8,6,5,.3))}
+.hero-flower svg{display:block;width:100%;height:100%;overflow:visible}
+.flower-art{background:none!important;display:grid!important;place-items:center}
+.flower-art svg{display:block!important;width:100%;height:100%;overflow:visible}
+.bouquet-artwork{overflow:hidden!important}
+.bouquet-artwork .plant-art{filter:drop-shadow(0 5px 6px rgba(0,0,0,.2))}
+.bouquet-artwork .stem-line{stroke-dasharray:300;stroke-dashoffset:300;animation:stem-grow 1s ease forwards}
+@media(prefers-reduced-motion:reduce){.bouquet-artwork .stem-line{stroke-dashoffset:0;animation:none}}
