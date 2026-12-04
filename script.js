@@ -86,9 +86,9 @@
     5:[{x:266,y:162,a:-19},{x:312,y:132,a:-10},{x:360,y:105,a:0},{x:408,y:132,a:10},{x:454,y:162,a:19}]
   };
   const palette={
-    rose:{petal:'#bd7892',light:'#e4a9bd',shade:'#8f526c',center:'#e6c18a'},
-    lily:{petal:'#d8c4bd',light:'#f4e4d9',shade:'#9d817f',center:'#d9b875'},
-    tulip:{petal:'#c77996',light:'#e7a9bf',shade:'#95536e',center:'#e9c7a0'}
+    rose:{petal:'#b96f7b',light:'#e6adb0',shade:'#854f5b',center:'#c99d63'},
+    lily:{petal:'#d8d8c7',light:'#f4f0df',shade:'#96977e',center:'#c79f64'},
+    tulip:{petal:'#b8798e',light:'#e6b5c1',shade:'#89566b',center:'#d0a36c'}
   };
   function flowerHead(name,cx,cy,scale=1){
     const c=palette[name]||palette.rose;
