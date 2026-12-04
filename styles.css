@@ -1752,86 +1752,14 @@ body.three-flowers-ready .bouquet-3d-stage { visibility:visible; }
 .bouquet-artwork.three-fallback-art { opacity:0 !important; }
 .flower-art.three-flower-target { filter:none !important; }
 
-/* PHOTO BOTANICAL ATLAS — one consistent flower source across every interaction */
-.hero-florals{
-  width:min(680px,92vw)!important;
-  bottom:38px!important;
-  gap:clamp(8px,3vw,34px)!important;
-  align-items:flex-end!important;
-}
-.hero-flower{
-  display:block!important;
-  width:clamp(112px,17vw,170px)!important;
-  height:clamp(170px,24vw,238px)!important;
-  flex:1 1 0!important;
-  filter:drop-shadow(0 13px 17px rgba(0,0,0,.27))!important;
-}
-.hero-flower svg{
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  filter:none!important;
-  overflow:visible!important;
-}
-.flower-art{
-  display:grid!important;
-  width:98px!important;
-  height:122px!important;
-  place-items:center!important;
-  filter:drop-shadow(0 7px 11px rgba(0,0,0,.23))!important;
-}
-.flower-art svg{
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  overflow:visible!important;
-  filter:none!important;
-}
-.flower-option{
-  min-height:222px!important;
-  padding:14px 8px 13px!important;
-  background:linear-gradient(155deg,rgba(76,105,82,.67),rgba(25,52,42,.96))!important;
-  border-color:rgba(230,211,178,.2)!important;
-}
-.flower-option > b{margin-top:-4px!important}
-.flower-option:hover{
-  background:linear-gradient(155deg,rgba(90,119,91,.8),rgba(31,62,49,.98))!important;
-}
-.flower-option.is-selected{
-  border-color:rgba(232,177,174,.72)!important;
-  box-shadow:inset 0 0 0 1px rgba(232,177,174,.16),0 13px 29px rgba(3,16,10,.22)!important;
-}
-.bouquet-artwork .bouquet-bloom{
-  overflow:visible;
-  filter:drop-shadow(0 5px 5px rgba(10,20,13,.22));
-}
-@media(max-width:600px){
-  .hero-florals{width:min(470px,98vw)!important;bottom:38px!important;gap:0!important}
-  .hero-flower{width:33.333%!important;height:154px!important;flex:1 1 0!important}
-  .flower-art{width:78px!important;height:105px!important}
-  .flower-option{min-height:184px!important;padding:10px 4px 10px!important}
-  .flower-option > b{font-size:17px!important}
-}
-@media(max-width:370px){
-  .hero-flower{height:143px!important}
-  .flower-art{width:69px!important;height:96px!important}
-  .flower-option{min-height:172px!important}
-}
 
-/* Final botanical cleanup: the atlas already includes real stems and leaves. */
-.hero-flower:after{display:none!important}
-.studio-canvas{
-  background:
-    radial-gradient(ellipse at 50% 38%,rgba(203,177,139,.22),transparent 45%),
-    linear-gradient(180deg,#e4e8dc 0%,#dce2d5 66%,#cfd8ca 100%)!important;
-}
-.floral-studio{
-  background:linear-gradient(145deg,#fbfaf5,#f0eee5)!important;
-  border-color:rgba(71,91,70,.18)!important;
-  box-shadow:0 26px 72px rgba(26,49,34,.12),0 2px 8px rgba(26,49,34,.04)!important;
-}
-.studio-picker{
-  background:linear-gradient(180deg,#f7f5ed 0%,#eeeee4 100%)!important;
-}
-
-
+/* Sculpted Three.js botanical render layer */
+.three-flower-target{position:relative;isolation:isolate}
+.three-flower-target>svg{opacity:0!important}
+.hero-flower.three-flower-target{overflow:visible!important;filter:drop-shadow(0 16px 20px rgba(0,0,0,.28))!important}
+.flower-art.three-flower-target{filter:drop-shadow(0 8px 12px rgba(0,0,0,.2))!important}
+.bouquet-3d-stage{position:absolute;z-index:4;inset:0;display:block;pointer-events:none;touch-action:pan-y}
+.bouquet-3d-stage[hidden]{display:none!important}
+.bouquet-artwork.three-fallback-art{opacity:0!important}
+.three-flower-target:after{opacity:0!important}
+@media(max-width:600px){.hero-flower.three-flower-target{overflow:visible!important}.flower-art.three-flower-target{width:86px!important;height:104px!important}}
