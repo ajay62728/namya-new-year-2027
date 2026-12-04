@@ -1,20 +1,127 @@
 (() => {
-const $=s=>document.querySelector(s);
-const intro=$('#intro');
-$('#begin').addEventListener('click',()=>{intro.classList.add('exit');document.body.classList.add('entered')});
-const canvas=$('#sky'),ctx=canvas.getContext('2d');let stars=[],w,h,dpr=Math.min(devicePixelRatio||1,2);
-function resize(){w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(170,Math.floor(w*h/6500))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.15+.15,a:Math.random()*.6+.15,p:Math.random()*6.28,s:Math.random()*.009+.002}))}
-function draw(){ctx.clearRect(0,0,w,h);for(const s of stars){s.p+=s.s;const a=s.a*(.65+.35*Math.sin(s.p));ctx.fillStyle='rgba(218,204,178,'+a+')';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}requestAnimationFrame(draw)}
-addEventListener('resize',resize);resize();draw();
-const glow=$('.cursor-glow');addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
-const target=new Date(2027,0,1,0,0,0);function countdown(){let n=Math.max(0,target-Date.now());let vals=[Math.floor(n/86400000),Math.floor(n%86400000/3600000),Math.floor(n%3600000/60000),Math.floor(n%60000/1000)];['days','hours','minutes','seconds'].forEach((id,i)=>$('#'+id).textContent=String(vals[i]).padStart(2,'0'));if(n===0)$('#countState').textContent='THE YEAR IS HERE'}countdown();setInterval(countdown,1000);
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-const flowerColors=['#d2b78d','#a86f76','#d4bd77','#9cae91','#b9a4c8'];let selected=[];
-function flowerSVG(color,index){const angle=[-32,-16,0,16,32][index]*Math.PI/180;return '<svg viewBox="0 0 70 190" preserveAspectRatio="xMidYMax meet"><path d="M35 190 Q '+(35+Math.sin(angle)*35)+' 110 35 30" fill="none" stroke="#829783" stroke-width="2"/><path d="M35 130 Q10 105 9 128 Q22 148 35 130 M35 150 Q60 126 61 148 Q49 166 35 150" fill="#718d79" opacity=".8"/><g transform="translate(35 30)"><ellipse rx="9" ry="19" cy="-11" fill="'+color+'" transform="rotate(0)"/><ellipse rx="9" ry="19" cy="-11" fill="'+color+'" transform="rotate(60)"/><ellipse rx="9" ry="19" cy="-11" fill="'+color+'" transform="rotate(120)"/><circle r="7" fill="#e5c98d"/></g></svg>'}
-function renderGarden(){const stage=$('#stemStage');stage.innerHTML='';if(!selected.length){stage.innerHTML='<div class="stage-placeholder"><span>01—05</span><p>YOUR GARDEN<br>WILL GROW HERE</p></div>'}selected.forEach((n,i)=>{const el=document.createElement('div');el.className='stem';el.style.animationDelay=(i*.12)+'s';el.innerHTML=flowerSVG(flowerColors[n],i);stage.appendChild(el)});$('#flowerCounter').textContent=selected.length+' / 5 SELECTED';document.querySelectorAll('.flower-choice').forEach(b=>{const on=selected.includes([...document.querySelectorAll('.flower-choice')].indexOf(b));b.classList.toggle('selected',on);b.querySelector('.choice-plus').textContent=on?'✓':'+'})}
-document.querySelectorAll('.flower-choice').forEach((b,i)=>b.addEventListener('click',()=>{if(selected.includes(i))selected=selected.filter(x=>x!==i);else if(selected.length<5)selected.push(i);renderGarden()}));$('#clearGarden').addEventListener('click',()=>{selected=[];renderGarden()});
-document.querySelectorAll('.wish-row').forEach(row=>row.addEventListener('click',()=>row.classList.toggle('open')));
-$('#wishForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#wishInput').value.trim();if(!v){$('#wishInput').focus();return}$('#wishOutput').textContent='“'+v+'” — let it find its way.';$('#wishInput').value='';for(let i=0;i<36;i++){const s=document.createElement('i');s.style.cssText='position:fixed;z-index:20;left:'+Math.random()*100+'vw;top:'+Math.random()*100+'vh;width:2px;height:2px;background:#d7bd8d;border-radius:50%;box-shadow:0 0 12px 3px #d7bd8d;pointer-events:none;animation:burst '+(1+Math.random()*1.5)+'s ease-out forwards';document.body.appendChild(s);setTimeout(()=>s.remove(),2600)}});
-const style=document.createElement('style');style.textContent='@keyframes burst{0%{transform:scale(.2);opacity:0}20%{opacity:1}100%{transform:translate('+((Math.random()-.5)*180)+'px,'+((Math.random()-.5)*180)+'px) scale(0);opacity:0}}';document.head.appendChild(style);
-const song=$('#song'),toggle=$('#soundToggle');toggle.addEventListener('click',()=>{if(song.paused){song.play().then(()=>{toggle.classList.add('active');$('#soundLabel').textContent='SOUND ON'}).catch(()=>{$('#soundLabel').textContent='ADD SONG FILE'})}else{song.pause();toggle.classList.remove('active');$('#soundLabel').textContent='SOUND OFF'}});song.addEventListener('play',()=>toggle.classList.add('active'));song.addEventListener('pause',()=>{toggle.classList.remove('active');$('#soundLabel').textContent='SOUND OFF'});
+  const $ = (s) => document.querySelector(s);
+  const intro = $('#intro');
+  const enter = () => { intro.classList.add('is-gone'); document.body.classList.add('entered'); };
+  $('#enterBtn').addEventListener('click', enter);
+  // Keep the page accessible if scripting or the intro animation is interrupted.
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !intro.classList.contains('is-gone')) enter(); });
+
+  const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+  const countIds = ['days', 'hours', 'minutes', 'seconds'];
+  function updateCountdown() {
+    const remaining = Math.max(0, target - Date.now());
+    const values = [
+      Math.floor(remaining / 86400000),
+      Math.floor((remaining % 86400000) / 3600000),
+      Math.floor((remaining % 3600000) / 60000),
+      Math.floor((remaining % 60000) / 1000)
+    ];
+    countIds.forEach((id, i) => { const node = $('#' + id); if (node) node.textContent = String(values[i]).padStart(2, '0'); });
+    if (remaining === 0) $('#countMessage').textContent = 'WELCOME TO 2027';
+  }
+  updateCountdown();
+  window.setInterval(updateCountdown, 1000);
+
+  const colors = ['#e4c9a0', '#c88983', '#e0bd68', '#b4c29d', '#c2a8ce'];
+  const chosen = [];
+  function flowerMarkup(color, index) {
+    const bend = [-25, -13, 0, 13, 25][index];
+    return '<svg viewBox="0 0 70 190" role="img" aria-label="A flower"><path d="M35 190 Q ' + (35 + bend) + ' 105 35 28" fill="none" stroke="#829a7c" stroke-width="2.2"/><path d="M35 132 Q8 105 8 128 Q22 151 35 132 M35 153 Q62 126 62 149 Q49 169 35 153" fill="#829a7c" opacity=".85"/><g transform="translate(35 29)"><ellipse rx="9" ry="19" cy="-11" fill="' + color + '"/><ellipse rx="9" ry="19" cy="-11" fill="' + color + '" transform="rotate(60)"/><ellipse rx="9" ry="19" cy="-11" fill="' + color + '" transform="rotate(120)"/><ellipse rx="9" ry="19" cy="-11" fill="' + color + '" transform="rotate(180)"/><ellipse rx="9" ry="19" cy="-11" fill="' + color + '" transform="rotate(240)"/><ellipse rx="9" ry="19" cy="-11" fill="' + color + '" transform="rotate(300)"/><circle r="7" fill="#e9d29d"/></g></svg>';
+  }
+  function renderGarden() {
+    const stage = $('#bouquet');
+    stage.innerHTML = '';
+    if (!chosen.length) {
+      stage.innerHTML = '<div class="empty-bouquet"><span>YOUR LITTLE GARDEN</span><b>Waiting to<br>take root.</b><small>CHOOSE A BLOOM →</small></div>';
+    } else {
+      chosen.forEach((flowerIndex, position) => {
+        const stem = document.createElement('div');
+        stem.className = 'stem';
+        stem.style.animationDelay = (position * 0.12) + 's';
+        stem.innerHTML = flowerMarkup(colors[flowerIndex], position);
+        stage.appendChild(stem);
+      });
+    }
+    $('#flowerCount').textContent = chosen.length + ' / 5 BLOOMS';
+    document.querySelectorAll('.flower-option').forEach((button, index) => {
+      const active = chosen.includes(index);
+      button.classList.toggle('selected', active);
+      button.querySelector('i').textContent = active ? '✓' : '+';
+      button.setAttribute('aria-pressed', String(active));
+    });
+  }
+  document.querySelectorAll('.flower-option').forEach((button, index) => {
+    button.addEventListener('click', () => {
+      const at = chosen.indexOf(index);
+      if (at >= 0) chosen.splice(at, 1);
+      else if (chosen.length < 5) chosen.push(index);
+      renderGarden();
+    });
+  });
+  $('#clearGarden').addEventListener('click', () => { chosen.splice(0); renderGarden(); });
+
+  document.querySelectorAll('.wish-item').forEach((item) => {
+    item.addEventListener('click', () => {
+      const willOpen = !item.classList.contains('open');
+      document.querySelectorAll('.wish-item').forEach((other) => {
+        other.classList.remove('open');
+        other.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        item.classList.add('open');
+        item.setAttribute('aria-expanded', 'true');
+      }
+    });
+    item.setAttribute('aria-expanded', 'false');
+  });
+
+  const wishForm = $('#wishForm');
+  wishForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const input = $('#wishInput');
+    const wish = input.value.trim();
+    if (!wish) { input.focus(); return; }
+    $('#wishOutput').textContent = '“' + wish + '” — may it find its way.';
+    input.value = '';
+    const finale = $('.finale');
+    for (let i = 0; i < 24; i++) {
+      const spark = document.createElement('span');
+      spark.className = 'wish-spark';
+      spark.style.left = (8 + Math.random() * 84) + '%';
+      spark.style.top = (20 + Math.random() * 60) + '%';
+      spark.style.setProperty('--dx', ((Math.random() - .5) * 150) + 'px');
+      spark.style.setProperty('--dy', ((Math.random() - .5) * 150) + 'px');
+      finale.appendChild(spark);
+      window.setTimeout(() => spark.remove(), 1800);
+    }
+  });
+
+  const song = $('#song');
+  const record = $('.record');
+  const audioHint = $('#audioHint');
+  song.addEventListener('play', () => { record.classList.add('playing'); audioHint.textContent = 'NOW PLAYING'; });
+  song.addEventListener('pause', () => { record.classList.remove('playing'); audioHint.textContent = 'A LITTLE MOMENT, JUST FOR YOU'; });
+  song.addEventListener('error', () => { audioHint.textContent = 'ADD namya-new-year-song.mp3 TO THE ASSETS FOLDER'; });
+
+  const video = $('#memoryVideo');
+  video.addEventListener('error', () => { video.hidden = true; });
+  // Reveal the film player only when its media file can actually load.
+  video.addEventListener('loadedmetadata', () => { $('.film-placeholder').hidden = true; video.hidden = false; });
+  video.load();
+
+  // Subtle reveal on scroll; content remains visible if IntersectionObserver is unavailable.
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.section-label,.heading,.eyebrow,.count-card,.atelier,.gallery-card,.letter-paper,.film-frame,.player-card').forEach((node) => {
+      node.classList.add('reveal-item');
+      observer.observe(node);
+    });
+  }
 })();
