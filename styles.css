@@ -465,3 +465,31 @@ body{
   .bouquet-stem{width:56px}
   @keyframes stem-appear{to{height:218px}}
 }
+
+
+/* FINAL POLISH — keep every section readable even if an animation is delayed */
+.reveal,.js-reveal .reveal,.js-reveal .reveal.is-visible{opacity:1!important;visibility:visible!important;transform:none!important}
+.reveal{animation:soft-arrive .8s ease both}
+@keyframes soft-arrive{from{filter:brightness(.88)}to{filter:brightness(1)}}
+.site-header{background:rgba(35,30,24,.88);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.mobile-nav{z-index:60}
+.hero-copy{padding-bottom:26px}
+.section-heading{max-width:780px;margin-left:auto;margin-right:auto}
+.floral-studio,.wish-stage,.letter-paper,.film-frame,.record-player,.gift-card{border:1px solid rgba(225,190,145,.18)}
+.bouquet-stems{z-index:4}.vase{z-index:3}
+.flower-option{transition:transform .35s ease,border-color .35s ease,background .35s ease,box-shadow .35s ease}
+.flower-option:active{transform:scale(.975)}
+.wish-stage{isolation:isolate}.wish-message{position:relative;z-index:2}
+.letter-paper[aria-hidden="false"]{max-height:1100px;opacity:1;transform:none}
+.photo-window img{display:block}.photo-window:not(.has-image) img{opacity:0}
+.film-frame video{display:block;width:100%;height:100%;object-fit:cover}
+.gift-card{isolation:isolate}.final-content{position:relative;z-index:2}.site-footer{position:relative;z-index:2}
+button,a{-webkit-tap-highlight-color:transparent}
+@media(max-width:760px){
+.hero{height:auto;min-height:850px;padding-bottom:150px}
+.studio-canvas{height:390px;min-height:0}.flower-option{min-height:205px}
+.wish-stage{min-height:410px}.letter-paper{margin-top:24px}
+.photo-window{height:340px}.film-frame{aspect-ratio:4/5;min-height:320px}
+.gift-card{min-height:680px;padding:22px}.final-section{min-height:650px}
+}
+@media(max-width:390px){.hero{min-height:820px}.studio-canvas{height:350px}.flower-option{min-height:184px}.photo-window{height:300px}}
