@@ -1524,3 +1524,10 @@ main { position: relative; z-index: 1; }
   .bouquet-artwork .stem-line { stroke-dashoffset: 0; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Botanical depth pass — dimensional flower finish */
+.flower-art svg,.hero-flower svg { overflow: visible; filter: drop-shadow(0 9px 12px rgba(9,18,13,.28)); }
+.flower-option { background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(17,25,21,.18)); }
+.flower-option .flower-art { transform: translateY(0); transition: transform .45s cubic-bezier(.2,.8,.2,1), filter .45s ease; }
+.flower-option:hover .flower-art,.flower-option[aria-pressed="true"] .flower-art { transform: translateY(-7px) scale(1.08); filter: drop-shadow(0 12px 14px rgba(217,139,156,.22)); }
+.hero-flower svg { filter: drop-shadow(0 15px 18px rgba(0,0,0,.32)); }
