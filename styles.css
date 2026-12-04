@@ -915,3 +915,45 @@ body{background:radial-gradient(ellipse at 50% 4%,rgba(177,119,105,.11),transpar
  .photo-window{height:230px}.photo-tall .photo-window{height:290px}.gift-card{min-height:650px}.gift-art{height:252px}.gift-box{height:145px}
 }
 @media(prefers-reduced-motion:reduce){.bouquet-artwork .stem-line,.bouquet-artwork .leaf,.bouquet-artwork .bloom-group{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}}
+
+
+/* Real hand-painted plant artwork from the original Namya botanical atlas */
+.hero-flower{
+  display:block;
+  height:clamp(112px,15vw,166px);
+  background-image:url("assets/namya-flower-atlas.webp");
+  background-size:300% 100%;
+  background-repeat:no-repeat;
+  filter:drop-shadow(0 11px 17px rgba(8,6,5,.27));
+}
+.hero-flower.flower-rose{background-position:0% 50%}
+.hero-flower.flower-lily{background-position:50% 50%}
+.hero-flower.flower-tulip{background-position:100% 50%}
+.flower-art{
+  display:block!important;width:88px!important;height:120px!important;
+  background-image:url("assets/namya-flower-atlas.webp");
+  background-size:300% 100%;background-repeat:no-repeat;background-position:0 50%;
+}
+.rose-art{background-position:0% 50%!important}
+.lily-art{background-position:50% 50%!important}
+.tulip-art{background-position:100% 50%!important}
+.flower-art svg{display:none!important}
+.bouquet-artwork{overflow:hidden!important}
+.bouquet-artwork .plant-art{
+  overflow:hidden;filter:drop-shadow(0 5px 6px rgba(0,0,0,.18));
+  transform-box:view-box;
+}
+.bouquet-artwork .vase-illustration{isolation:isolate}
+.bouquet-artwork .jar-ribbon{filter:drop-shadow(0 3px 4px rgba(0,0,0,.24))}
+.studio-canvas{height:520px!important}
+@media(max-width:760px){
+  .studio-canvas{height:445px!important}
+  .bouquet-artwork{inset:0}
+  .flower-art{width:72px!important;height:104px!important}
+  .hero-flower{height:clamp(98px,25vw,126px)}
+}
+@media(max-width:390px){
+  .studio-canvas{height:410px!important}
+  .flower-art{width:64px!important;height:94px!important}
+  .hero-flower{height:104px}
+}

@@ -76,84 +76,57 @@
   updateCountdown();
   window.setInterval(updateCountdown, 1000);
 
-  // Single-SVG bouquet compositor. Stem roots sit inside the glass vase opening.
-  const flowerPalette = {
-    rose: { light:'#f3c4cf', mid:'#c77b96', deep:'#81475f', centre:'#e4c18a' },
-    lily: { light:'#fff1e5', mid:'#d6b8b0', deep:'#91747a', centre:'#dcb77d' },
-    tulip:{ light:'#f1c1cf', mid:'#bd748e', deep:'#7c475e', centre:'#e4c18a' }
-  };
-  const selected = [];
-  const bouquetPositions = {
-    1:[{x:360,y:93,base:360}],
-    2:[{x:268,y:126,base:315},{x:452,y:126,base:405}],
-    3:[{x:216,y:145,base:292},{x:360,y:88,base:360},{x:504,y:145,base:428}],
-    4:[{x:176,y:158,base:278},{x:290,y:114,base:332},{x:430,y:114,base:388},{x:544,y:158,base:442}],
-    5:[{x:145,y:164,base:267},{x:250,y:120,base:314},{x:360,y:88,base:360},{x:470,y:120,base:406},{x:575,y:164,base:453}]
+  // Real botanical artwork atlas: five separate plants, all rooted inside the vase.
+  const selected=[];
+  const flowerColumn={rose:0,lily:384,tulip:768};
+  const bouquetPositions={
+    1:[{base:360,angle:0}],
+    2:[{base:326,angle:-11},{base:394,angle:11}],
+    3:[{base:308,angle:-17},{base:360,angle:0},{base:412,angle:17}],
+    4:[{base:286,angle:-22},{base:336,angle:-7},{base:384,angle:7},{base:434,angle:22}],
+    5:[{base:272,angle:-24},{base:318,angle:-12},{base:360,angle:0},{base:402,angle:12},{base:448,angle:24}]
   };
 
-  function bloomShapes(name,uid) {
-    const p=flowerPalette[name], grad='petal-'+uid;
-    if(name==='rose') {
-      let outer='',inner='';
-      for(let i=0;i<8;i++) outer+='<path d="M0 9 C-23 3-30-20-19-38 C-9-53 9-52 19-38 C30-20 23 3 0 9Z" transform="rotate('+(i*45)+')" fill="url(#'+grad+')" stroke="#f1c7d0" stroke-width="1.35"/>';
-      for(let i=0;i<5;i++) inner+='<path d="M0 5 C-14-2-17-18-8-29 C2-39 16-28 13-14 C11-5 6 1 0 5Z" transform="rotate('+(i*72+12)+')" fill="#c77994" stroke="#f2cbd2" stroke-width="1.15"/>';
-      return '<defs><radialGradient id="'+grad+'" cx="32%" cy="22%" r="82%"><stop stop-color="#f9dadd"/><stop offset=".4" stop-color="'+p.light+'"/><stop offset=".76" stop-color="'+p.mid+'"/><stop offset="1" stop-color="'+p.deep+'"/></radialGradient><radialGradient id="heart-'+uid+'"><stop stop-color="#f7dfb7"/><stop offset=".7" stop-color="'+p.centre+'"/><stop offset="1" stop-color="#b77d68"/></radialGradient></defs><g filter="url(#softPetal)">'+outer+inner+'<circle r="14" fill="url(#heart-'+uid+')"/><path d="M-7 1C-15-9-4-18 3-10C13-20 22-5 11 2C22 12 6 21-2 11C-13 18-20 5-7 1Z" fill="#a95f79" stroke="#f0c4ce" stroke-width="1.35"/><path d="M-3 2C-7-4 0-10 5-5C11-10 15-2 8 3C13 9 4 12 0 7" fill="none" stroke="#f5d9cf" stroke-width="1.6" stroke-linecap="round"/></g>';
-    }
-    if(name==='lily') {
-      let petals='';
-      for(let i=0;i<6;i++) petals+='<g transform="rotate('+(i*60)+')"><path d="M0 12C-15-4-17-39 0-60C17-39 15-4 0 12Z" fill="url(#'+grad+')" stroke="#f8e7dd" stroke-width="1.8"/><path d="M0 8C-4-8-4-34 0-51" fill="none" stroke="#fff8ef" stroke-width="1.4" opacity=".7"/><path d="M-3 3C-10-9-10-23-7-34" fill="none" stroke="#b78e8c" stroke-width=".9" opacity=".38"/></g>';
-      return '<defs><linearGradient id="'+grad+'" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#fff7ed"/><stop offset=".42" stop-color="'+p.light+'"/><stop offset=".78" stop-color="'+p.mid+'"/><stop offset="1" stop-color="'+p.deep+'"/></linearGradient></defs><g filter="url(#softPetal)">'+petals+'<g stroke="#d4a76c" stroke-width="1.7" stroke-linecap="round"><path d="M0 5L-2-22M0 5L13-17M0 5L-14-17M0 5L21-5M0 5L-22-5" fill="none"/><circle cx="-2" cy="-22" r="2.5" fill="#e6c18a" stroke="none"/><circle cx="13" cy="-17" r="2.5" fill="#e6c18a" stroke="none"/><circle cx="-14" cy="-17" r="2.5" fill="#e6c18a" stroke="none"/></g><circle r="5" fill="'+p.centre+'"/></g>';
-    }
-    return '<defs><linearGradient id="'+grad+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9dce0"/><stop offset=".46" stop-color="'+p.light+'"/><stop offset=".82" stop-color="'+p.mid+'"/><stop offset="1" stop-color="'+p.deep+'"/></linearGradient></defs><g filter="url(#softPetal)"><path d="M0 31C-33 7-39-31-23-62C-14-48-6-36 0-35C7-36 15-48 24-62C40-31 33 7 0 31Z" fill="url(#'+grad+')" stroke="#f1cbd4" stroke-width="2"/><path d="M0 28C-15 5-11-30 0-49C11-28 14 5 0 28Z" fill="#e5a9bb" opacity=".76"/><path d="M0 29C-4 4-3-26 0-49" fill="none" stroke="#fff0e8" stroke-width="1.8"/><path d="M-22-51C-11-35-6-32 0-35C7-32 15-44 24-62" fill="none" stroke="#f8e0e2" stroke-width="1.3"/></g>';
-  }
-
-  function cardBloom(name) {
-    return '<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(50 49) scale(.65)">'+bloomShapes(name,'card-'+name)+'</g></svg>';
-  }
-
-  function renderBouquet() {
+  function renderBouquet(){
     const svg=$('#bouquetArtwork');
-    if(!svg) return;
-    const total=selected.length, positions=bouquetPositions[total]||[];
-    let stems='',leaves='',blooms='';
+    if(!svg)return;
+    const total=selected.length,positions=bouquetPositions[total]||[];
+    let plants='';
     selected.forEach((name,index)=>{
-      const pos=positions[index], baseX=pos.base, headX=pos.x, headY=pos.y;
-      const attachY=headY+(name==='tulip'?27:16);
-      const c1=baseX+(headX-baseX)*.12, c2=headX-(headX-baseX)*.18;
-      const path='M'+baseX+' 347 C'+c1+' 278 '+c2+' '+(headY+94)+' '+headX+' '+attachY;
-      stems+='<path class="stem-line" d="'+path+'" fill="none" stroke="url(#stemGreen)" stroke-width="4.2" stroke-linecap="round"/>';
-      const lx=baseX+(headX-baseX)*.34, ly=258+(headY-120)*.2;
-      leaves+='<path class="leaf" d="M'+lx+' '+ly+'C'+(lx-29)+' '+(ly-20)+' '+(lx-47)+' '+(ly-52)+' '+(lx-20)+' '+(ly-63)+'C'+(lx+3)+' '+(ly-53)+' '+(lx+6)+' '+(ly-22)+' '+lx+' '+ly+'Z" fill="url(#leafGreen)"/>';
-      leaves+='<path class="leaf" d="M'+(lx+8)+' '+(ly-19)+'C'+(lx+11)+' '+(ly-51)+' '+(lx+42)+' '+(ly-60)+' '+(lx+54)+' '+(ly-39)+'C'+(lx+53)+' '+(ly-14)+' '+(lx+25)+' '+(ly-5)+' '+(lx+8)+' '+(ly-19)+'Z" fill="url(#leafGreen)"/>';
-      blooms+='<g class="bloom-group" transform="translate('+headX+' '+headY+')">'+bloomShapes(name,'b'+index)+'</g>';
+      const pos=positions[index],col=flowerColumn[name];
+      const x=pos.base-95;
+      plants+='<svg class="plant-art" x="'+x+'" y="80" width="190" height="268" viewBox="'+col+' 0 384 520" preserveAspectRatio="none" transform="rotate('+pos.angle+' '+pos.base+' 348)"><image href="assets/namya-flower-atlas.webp" x="0" y="0" width="1152" height="520" preserveAspectRatio="none"/></svg>';
     });
-    const vase='<g class="glass-vase" filter="url(#vaseShadow)"><path d="M235 316Q360 292 485 316L463 418Q360 451 257 418Z" fill="url(#glassFill)" stroke="#e0c7b5" stroke-opacity=".76" stroke-width="2"/><path d="M248 321Q360 305 472 321L453 408Q360 435 267 408Z" fill="url(#glassInner)" opacity=".74"/><path d="M260 331Q270 395 286 414" fill="none" stroke="#fff0df" stroke-opacity=".56" stroke-width="5" stroke-linecap="round"/><path d="M447 333Q438 390 424 413" fill="none" stroke="#f0d7c2" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/><path d="M278 421Q360 446 442 421" fill="none" stroke="#f1d8c6" stroke-opacity=".45" stroke-width="2"/><ellipse cx="360" cy="316" rx="125" ry="18" fill="#2a211d" fill-opacity=".76" stroke="#f0d9c8" stroke-opacity=".82" stroke-width="2.6"/><ellipse cx="360" cy="316" rx="113" ry="11" fill="#715647" fill-opacity=".32" stroke="#c9ac9c" stroke-opacity=".42" stroke-width="1"/></g>';
-    svg.innerHTML='<defs><linearGradient id="stemGreen" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#526f5b"/><stop offset=".48" stop-color="#b3b18a"/><stop offset="1" stop-color="#48604e"/></linearGradient><linearGradient id="leafGreen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b1b894"/><stop offset=".55" stop-color="#718c72"/><stop offset="1" stop-color="#3e5a48"/></linearGradient><linearGradient id="glassFill" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f5ddd0" stop-opacity=".47"/><stop offset=".16" stop-color="#b18c78" stop-opacity=".13"/><stop offset=".52" stop-color="#e7c9b5" stop-opacity=".22"/><stop offset=".86" stop-color="#6e4d40" stop-opacity=".2"/><stop offset="1" stop-color="#f2d9c9" stop-opacity=".42"/></linearGradient><linearGradient id="glassInner" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dfbba4" stop-opacity=".1"/><stop offset="1" stop-color="#3e2d27" stop-opacity=".4"/></linearGradient><filter id="vaseShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b"/><feOffset dy="7" result="o"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="softPetal" x="-55%" y="-55%" width="210%" height="210%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.1" result="b"/><feOffset dy="2" result="o"/><feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g class="stem-layer">'+stems+leaves+'</g>'+(total?'':'<g class="canvas-calligraphy"><text x="360" y="176" text-anchor="middle">a little room for</text><text x="360" y="207" text-anchor="middle">something lovely</text></g>')+vase+'<g class="bloom-layer">'+blooms+'</g><path d="M235 316Q360 292 485 316" fill="none" stroke="#fff0df" stroke-opacity=".8" stroke-width="3"/><ellipse cx="360" cy="316" rx="124" ry="17" fill="none" stroke="#d6b9a8" stroke-opacity=".55" stroke-width="1"/>';
+    const vase='<g class="vase-illustration" filter="url(#jarShadow)"><path d="M238 316C240 298 286 287 360 287C434 287 480 298 482 316L469 401C465 432 418 448 360 451C302 448 255 432 251 401Z" fill="url(#jarGlass)" stroke="#efcfb6" stroke-opacity=".76" stroke-width="2"/><path d="M250 319C267 329 301 336 360 337C419 336 453 329 470 319" fill="none" stroke="#ffe9d8" stroke-opacity=".7" stroke-width="2.4"/><path d="M262 330C266 375 271 407 292 427" fill="none" stroke="#fff0e2" stroke-opacity=".58" stroke-width="6" stroke-linecap="round"/><path d="M457 332C452 378 445 408 428 428" fill="none" stroke="#f4d7c3" stroke-opacity=".42" stroke-width="3.4" stroke-linecap="round"/><path d="M285 433C321 447 399 447 435 433" fill="none" stroke="#ffe8d7" stroke-opacity=".55" stroke-width="2"/><path d="M268 342C300 352 420 352 452 342" fill="none" stroke="#e8c4ae" stroke-opacity=".12" stroke-width="1.5"/><ellipse cx="360" cy="315" rx="123" ry="17" fill="#352721" fill-opacity=".78" stroke="#f5dece" stroke-opacity=".86" stroke-width="3"/><ellipse cx="360" cy="315" rx="113" ry="10" fill="#a88a75" fill-opacity=".24" stroke="#d9b9a5" stroke-opacity=".58" stroke-width="1"/></g>';
+    const ribbon='<g class="jar-ribbon"><path d="M264 345C309 358 411 358 456 345" fill="none" stroke="url(#satinRibbon)" stroke-width="12" stroke-linecap="round"/><path d="M264 342C309 355 411 355 456 342" fill="none" stroke="#f1d0b0" stroke-opacity=".48" stroke-width="1.8"/><path d="M358 348C331 320 300 328 315 351C327 367 346 360 360 350C376 362 395 367 407 351C421 328 388 320 362 348Z" fill="url(#satinRibbon)" stroke="#ead0b4" stroke-width="1.4"/><path d="M356 351L335 395L354 388L365 353M366 351L389 395L370 389L359 353" fill="url(#satinRibbon)" stroke="#ead0b4" stroke-width="1.2"/><circle cx="360" cy="350" r="7" fill="#e7c6a2" stroke="#fff0dc" stroke-width="1.2"/></g>';
+    svg.innerHTML='<defs><linearGradient id="jarGlass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fce7d7" stop-opacity=".4"/><stop offset=".13" stop-color="#9c7763" stop-opacity=".16"/><stop offset=".46" stop-color="#ead1be" stop-opacity=".22"/><stop offset=".82" stop-color="#775547" stop-opacity=".24"/><stop offset="1" stop-color="#f7ddc9" stop-opacity=".38"/></linearGradient><linearGradient id="satinRibbon" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f3d5b3"/><stop offset=".42" stop-color="#b88965"/><stop offset=".72" stop-color="#e5bd98"/><stop offset="1" stop-color="#93684f"/></linearGradient><filter id="jarShadow" x="-30%" y="-25%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/><feOffset dy="8" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".25"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g class="plant-layer">'+plants+'</g>'+vase+ribbon+'<path d="M238 316C240 298 286 287 360 287C434 287 480 298 482 316" fill="none" stroke="#fff0df" stroke-opacity=".82" stroke-width="2.6"/>';
     const count=$('#flowerCount');
-    if(count) count.textContent=String(total).padStart(2,'0')+' / 05 BLOOMS';
+    if(count)count.textContent=String(total).padStart(2,'0')+' / 05 BLOOMS';
     $$('.flower-option').forEach(button=>{
       const amount=selected.filter(name=>name===button.dataset.flower).length;
       button.classList.toggle('is-selected',amount>0);
       button.setAttribute('aria-pressed',String(amount>0));
       button.disabled=total>=5;
       const action=$('.option-action',button);
-      if(action) action.textContent=total>=5?'VASE IS FULL':amount?'ADD ANOTHER · '+amount:'ADD +';
+      if(action)action.textContent=total>=5?'VASE IS FULL':amount?'ADD ANOTHER · '+amount:'ADD +';
     });
     const foot=$('#pickerFoot');
-    if(foot) foot.textContent=total===5?'Your little bouquet is complete.':(5-total)+' more bloom'+(5-total===1?'':'s')+' to arrange';
+    if(foot)foot.textContent=total===5?'Your little bouquet is complete.':(5-total)+' more bloom'+(5-total===1?'':'s')+' to arrange';
     const empty=$('#canvasEmpty');
-    if(empty) empty.hidden=total>0;
+    if(empty)empty.hidden=total>0;
   }
+
   $$('.flower-option').forEach(button=>{
-    const art=$('[data-flower-art]',button);
-    if(art) art.innerHTML=cardBloom(button.dataset.flower);
     button.addEventListener('click',()=>{
       if(selected.length>=5)return;
       selected.push(button.dataset.flower);
       renderBouquet();
     });
   });
-  $('#clearBouquet')?.addEventListener('click',()=>{selected.length=0;renderBouquet();});
+  $('#clearBouquet')?.addEventListener('click',()=>{
+    selected.length=0;
+    renderBouquet();
+  });
   renderBouquet();
 
   // One wish card at a time, like a tiny reveal deck
