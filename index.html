@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261204-cinematic-04">
+  <link rel="stylesheet" href="styles.css?v=2027-masterpiece-01">
 </head>
 <body>
   <div class="reading-progress" id="readingProgress" aria-hidden="true"><i></i></div>
@@ -84,17 +84,16 @@
             <p class="micro">YOUR CANVAS IS WAITING</p>
             <h3>Choose your first bloom below</h3>
           </div>
-          <div class="bouquet-stems" id="bouquetStems" aria-live="polite"></div>
-          <div class="vase" aria-hidden="true"><div class="vase-neck"></div><div class="vase-body"><span></span></div></div>
+          <svg class="bouquet-artwork" id="bouquetArtwork" viewBox="0 0 720 460" role="img" aria-label="A bouquet arranged in a glass vase" aria-live="polite"></svg>
           <div class="studio-floor"><i></i><i></i><i></i><i></i><i></i></div>
         </div>
         <div class="studio-picker">
           <p class="micro">PICK A BLOOM</p>
           <h3>Choose your flowers. Add up to five stems.</h3>
           <div class="flower-options">
-            <button class="flower-option" data-flower="rose" type="button" aria-pressed="false"><span class="flower-art rose-art"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="roseCard"><stop offset="0" stop-color="#f0d0bd"/><stop offset=".45" stop-color="#cf8799"/><stop offset="1" stop-color="#885064"/></radialGradient></defs><g fill="url(#roseCard)" stroke="#e8b7c1" stroke-width="1.4"><path d="M50 82C20 88 6 65 19 43 27 29 39 31 45 43 38 19 58 8 72 22 87 39 75 66 50 82Z"/><path d="M50 76C28 72 25 54 39 42 47 35 53 44 51 51 55 35 73 39 75 53 77 67 63 78 50 76Z" fill="#c77e93"/><path d="M48 69C42 61 47 49 57 48 67 48 68 58 61 62 71 65 63 75 55 74Z" fill="#a96178"/></g><path d="M51 57c-9-9-2-16 4-11 8-6 13 5 3 10" fill="none" stroke="#f0d7b9" stroke-width="2" stroke-linecap="round"/></svg></span><b>Velvet rose</b><small>Soft & timeless</small><span class="option-action">ADD +</span></button>
-            <button class="flower-option" data-flower="lily" type="button" aria-pressed="false"><span class="flower-art lily-art"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lilyCard" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9e6d9"/><stop offset=".58" stop-color="#c5a6a8"/><stop offset="1" stop-color="#897176"/></linearGradient></defs><g fill="url(#lilyCard)" stroke="#ead2c7" stroke-width="1.25"><path d="M50 57C37 42 39 17 50 7 61 17 63 42 50 57Z"/><path d="M50 57C29 52 14 35 17 20 34 22 49 38 50 57Z"/><path d="M50 57C29 52 14 35 17 20 34 22 49 38 50 57Z" transform="rotate(72 50 50)"/><path d="M50 57C29 52 14 35 17 20 34 22 49 38 50 57Z" transform="rotate(144 50 50)"/><path d="M50 57C29 52 14 35 17 20 34 22 49 38 50 57Z" transform="rotate(216 50 50)"/><path d="M50 57C29 52 14 35 17 20 34 22 49 38 50 57Z" transform="rotate(288 50 50)"/></g><path d="M50 53 50 37M50 53 62 41M50 53 38 41" stroke="#d2ad75" stroke-width="1.6" stroke-linecap="round"/><circle cx="50" cy="54" r="4" fill="#e0bd83"/></svg></span><b>Ivory lily</b><small>Soft & graceful</small><span class="option-action">ADD +</span></button>
-            <button class="flower-option" data-flower="tulip" type="button" aria-pressed="false"><span class="flower-art tulip-art"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tulipCard" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eab7c5"/><stop offset=".52" stop-color="#b56d88"/><stop offset="1" stop-color="#744357"/></linearGradient></defs><path d="M50 88C22 67 24 30 34 13 40 23 46 28 50 29 55 28 62 20 67 13 79 32 78 67 50 88Z" fill="url(#tulipCard)" stroke="#edc1c9" stroke-width="2"/><path d="M50 84V30M50 83C41 61 40 42 42 31" fill="none" stroke="#f2d4d2" stroke-width="1.5"/><path d="M50 83C59 61 60 42 58 31" fill="none" stroke="#9b5a72" stroke-width="1.2"/></svg></span><b>Blush tulip</b><small>A fresh beginning</small><span class="option-action">ADD +</span></button>
+            <button class="flower-option" data-flower="rose" type="button" aria-pressed="false"><span class="flower-art rose-art" data-flower-art="rose" aria-hidden="true"></span><b>Velvet rose</b><small>Soft & timeless</small><span class="option-action">ADD +</span></button>
+            <button class="flower-option" data-flower="lily" type="button" aria-pressed="false"><span class="flower-art lily-art" data-flower-art="lily" aria-hidden="true"></span><b>Ivory lily</b><small>Soft & graceful</small><span class="option-action">ADD +</span></button>
+            <button class="flower-option" data-flower="tulip" type="button" aria-pressed="false"><span class="flower-art tulip-art" data-flower-art="tulip" aria-hidden="true"></span><b>Blush tulip</b><small>A fresh beginning</small><span class="option-action">ADD +</span></button>
 
           </div>
           <p class="picker-foot" id="pickerFoot">Five stems. Three flowers. Made by you.</p>
@@ -228,6 +227,6 @@
       <footer class="site-footer"><a href="#home">FOR NAMYA</a><span>A LITTLE UNIVERSE · MADE WITH CARE</span><a href="#home">BACK TO THE STARS ↑</a></footer>
     </section>
   </main>
-  <script src="script.js?v=20261204-cinematic-04"></script>
+  <script src="script.js?v=2027-masterpiece-01"></script>
 </body>
 </html>
