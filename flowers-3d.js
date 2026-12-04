@@ -147,7 +147,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       flower.position.y=el.classList.contains('hero-flower')?-.05:-.12;
       root.add(flower);
     }
-    targets.push({el,scene,camera,root,kind,type});
+    targets.push({el,scene,camera,root,kind,type,hoverX:0,hoverY:0});
   }
   document.querySelectorAll('.hero-flower').forEach(el=>{
     const type=['rose','lily','tulip'].find(t=>el.classList.contains('flower-'+t))||'rose';
@@ -178,7 +178,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     bow1.position.set(-.15,-1.12,.55);bow1.scale.set(1.25,.7,1);root.add(bow1);
     const bow2=bow1.clone();bow2.position.x=.15;bow2.rotation.z=Math.PI;root.add(bow2);
     const knot=new THREE.Mesh(new THREE.SphereGeometry(.07,16,12),gold);knot.position.set(0,-1.12,.6);root.add(knot);
-    const bouquet={el:bouquetStage,scene,root,camera,kind:'bouquet'};
+    const bouquet={el:bouquetStage,scene,root,camera,kind:'bouquet',hoverX:0,hoverY:0};
     targets.push(bouquet);
     function setBouquet(flowers=[]){
       root.children.slice().forEach(child=>{if(child.userData.dynamic)root.remove(child);});
@@ -211,7 +211,15 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   Object.assign(renderer.domElement.style,{position:'fixed',inset:'0',width:'100vw',height:'100vh',pointerEvents:'none',zIndex:'6'});
   renderer.domElement.setAttribute('aria-hidden','true');
   document.body.appendChild(renderer.domElement);
-  targets.forEach(t=>t.el.classList.add('three-flower-target'));
+  targets.forEach(t=>{
+    t.el.classList.add('three-flower-target');
+    t.el.addEventListener('pointermove',event=>{
+      const rect=t.el.getBoundingClientRect();
+      t.hoverY=((event.clientX-rect.left)/Math.max(1,rect.width)-.5)*.34;
+      t.hoverX=((event.clientY-rect.top)/Math.max(1,rect.height)-.5)*-.22;
+    },{passive:true});
+    t.el.addEventListener('pointerleave',()=>{t.hoverX=0;t.hoverY=0;},{passive:true});
+  });
   if(bouquetSvg)bouquetSvg.classList.add('three-fallback-art');
   renderer.autoClear=false;
   let frame=0;
@@ -237,7 +245,10 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
         t.camera.left=-span*(width/height)/2;t.camera.right=span*(width/height)/2;
         t.camera.top=span/2;t.camera.bottom=-span/2;t.camera.updateProjectionMatrix();
       }
-      if(!reduced&&t.kind==='single')t.root.rotation.y=Math.sin(performance.now()*.00055)*.055;
+      if(!reduced&&t.kind==='single')t.root.rotation.y=Math.sin(performance.now()*.00055)*.035;
+      t.root.rotation.x+=(t.hoverX-t.root.rotation.x)*.08;
+      if(t.kind==='single')t.root.rotation.y+=((t.hoverY+(reduced?0:Math.sin(performance.now()*.00055)*.035))-t.root.rotation.y)*.08;
+      else t.root.rotation.y+=(t.hoverY-t.root.rotation.y)*.08;
       renderer.render(t.scene,t.camera);
     });
     renderer.setScissorTest(false);
