@@ -710,3 +710,76 @@ button,a{-webkit-tap-highlight-color:transparent}
   .studio-canvas{height:360px!important}
   .vase{width:208px!important;height:136px!important;bottom:14px!important}
 }
+
+
+/* 2027 PREMIUM FINISH — vase contains every stem; gift opens into its film */
+.studio-canvas{overflow:hidden!important}
+.bouquet-stems{
+  width:min(90%,330px)!important;
+  max-width:330px!important;
+  height:82%!important;
+  bottom:10%!important;
+}
+.bouquet-stem svg{overflow:hidden!important}
+.vase{
+  z-index:7!important;
+  width:238px!important;
+  height:151px!important;
+  bottom:14px!important;
+}
+.vase-neck{
+  z-index:2!important;
+  background:linear-gradient(90deg,#b99a83,#5d463b 18%,#d4b59c 48%,#624a3d 82%,#b18e77)!important;
+  border:1.5px solid rgba(239,213,194,.72)!important;
+}
+.vase-body{
+  z-index:3!important;
+  background:
+    linear-gradient(90deg,rgba(94,64,49,.98),rgba(177,132,102,.96) 24%,rgba(123,86,66,.98) 52%,rgba(72,49,39,.99) 100%),
+    linear-gradient(180deg,#b38c70,#483126)!important;
+  border:1.5px solid rgba(226,192,166,.76)!important;
+  border-top:2px solid rgba(247,222,201,.82)!important;
+  box-shadow:inset 0 2px 0 rgba(255,238,219,.24),inset 0 -18px 25px rgba(25,15,11,.3),0 15px 30px rgba(0,0,0,.34)!important;
+}
+.vase-body:after{background:linear-gradient(180deg,rgba(255,235,215,.32),rgba(255,235,215,.02))!important}
+.flower-art{filter:drop-shadow(0 7px 10px rgba(0,0,0,.3))!important}
+.flower-option{border-color:rgba(220,184,145,.18)!important}
+.flower-option.is-selected{border-color:rgba(224,185,142,.58)!important}
+.gift-reveal{
+  gap:0!important;
+  justify-content:flex-start!important;
+  padding:34px 28px 26px!important;
+  overflow-y:auto!important;
+  background:radial-gradient(ellipse at 50% 8%,rgba(186,139,87,.2),transparent 45%),linear-gradient(145deg,#29221b,#171512 78%)!important;
+}
+.gift-video-heading{position:relative;z-index:2;margin:4px 0 18px}
+.gift-video-heading .micro{font-size:8px;color:#d5b181}
+.gift-video-heading h3{font:400 clamp(30px,5vw,42px)/1 var(--serif);color:#f1dfcf;margin:10px 0 0}
+.gift-video-frame{
+  position:relative;width:100%;aspect-ratio:4/5;max-height:430px;
+  background:#100e0c;border:1px solid rgba(225,190,145,.28);
+  box-shadow:0 18px 45px rgba(0,0,0,.38);overflow:hidden;
+}
+.gift-video-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#090807}
+.gift-video-fallback{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:13px;padding:20px;text-align:center;background:radial-gradient(ellipse at 50% 45%,rgba(181,134,82,.16),transparent 50%),#100e0c;
+  opacity:0;visibility:hidden;transition:.3s;
+}
+.gift-video-fallback.is-visible{opacity:1;visibility:visible}
+.gift-video-fallback .micro{font:8px var(--mono);letter-spacing:.2em;color:#c6a078}
+.gift-video-fallback b{font:italic 27px var(--serif);font-weight:400;color:#edddce}
+.gift-video-fallback small{font-size:10px;color:#a99786}
+.gift-video-note{font:italic 17px var(--serif)!important;color:#c8b39e!important;margin:18px 0 8px!important}
+.gift-video-signoff{font:8px var(--mono);letter-spacing:.17em;color:#c5a16e;margin:10px 0 2px}
+.gift-card.is-unwrapped .gift-reveal{inset:0;z-index:12}
+@media(max-width:760px){
+  .bouquet-stems{width:min(91%,330px)!important;height:84%!important;bottom:10%!important}
+  .vase{width:218px!important;height:139px!important;bottom:14px!important}
+  .gift-reveal{padding:30px 22px 24px!important}
+  .gift-video-frame{aspect-ratio:3/4;max-height:410px}
+}
+@media(max-width:390px){
+  .vase{width:204px!important;height:132px!important;bottom:13px!important}
+  .gift-video-frame{max-height:360px}
+}
