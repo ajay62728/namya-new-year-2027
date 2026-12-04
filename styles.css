@@ -1531,3 +1531,14 @@ main { position: relative; z-index: 1; }
 .flower-option .flower-art { transform: translateY(0); transition: transform .45s cubic-bezier(.2,.8,.2,1), filter .45s ease; }
 .flower-option:hover .flower-art,.flower-option[aria-pressed="true"] .flower-art { transform: translateY(-7px) scale(1.08); filter: drop-shadow(0 12px 14px rgba(217,139,156,.22)); }
 .hero-flower svg { filter: drop-shadow(0 15px 18px rgba(0,0,0,.32)); }
+
+/* Refined botanical finish: soft petals, no plastic bevels */
+.hero-flower, .hero-flower svg, .flower-art, .flower-art svg { filter: none !important; }
+.hero-flower svg, .flower-art svg { overflow: visible; }
+.flower-art { width: 88px; height: 100px; }
+.flower-option { border-color: rgba(205,184,157,.17); background: linear-gradient(155deg, rgba(255,250,241,.045), rgba(15,25,20,.16)); }
+.flower-option.is-selected { border-color: rgba(205,150,157,.55); background: linear-gradient(155deg, rgba(213,161,164,.10), rgba(255,250,241,.035)); }
+.flower-option > b { color: #e8dfcf; }
+.flower-option > small { color: #aaa397; }
+.flower-option .option-action { color: #c89ba0; letter-spacing: .16em; }
+.hero-flower { filter: none !important; }
