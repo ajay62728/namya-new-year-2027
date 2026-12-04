@@ -92,56 +92,47 @@
   };
   let flowerGradientIndex=0;
   function flowerHead(name,cx,cy,scale=1){
-    const c=palette[name]||palette.rose, id='bloom'+(++flowerGradientIndex);
+    const c=palette[name]||palette.rose, id='petal'+(++flowerGradientIndex);
     const defs='<defs>'+
-      '<radialGradient id="'+id+'Petal" cx="30%" cy="18%" r="85%"><stop stop-color="'+c.light+'"/><stop offset=".42" stop-color="'+c.petal+'"/><stop offset="1" stop-color="'+c.shade+'"/></radialGradient>'+
-      '<radialGradient id="'+id+'Inner" cx="35%" cy="25%"><stop stop-color="#fff1dc"/><stop offset=".58" stop-color="'+c.center+'"/><stop offset="1" stop-color="#8e6747"/></radialGradient>'+
-      '<linearGradient id="'+id+'Rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8ed" stop-opacity=".9"/><stop offset="1" stop-color="'+c.shade+'" stop-opacity=".5"/></linearGradient>'+
-      '<filter id="'+id+'Shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2"/></filter>'+
+      '<linearGradient id="'+id+'A" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c.light+'"/><stop offset=".52" stop-color="'+c.petal+'"/><stop offset="1" stop-color="'+c.shade+'"/></linearGradient>'+
+      '<linearGradient id="'+id+'B" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff8ed"/><stop offset=".55" stop-color="'+c.light+'"/><stop offset="1" stop-color="'+c.petal+'"/></linearGradient>'+
+      '<radialGradient id="'+id+'C" cx="35%" cy="28%"><stop stop-color="#f6dfad"/><stop offset=".7" stop-color="'+c.center+'"/><stop offset="1" stop-color="#9c7048"/></radialGradient>'+
       '</defs>';
     if(name==='tulip'){
-      let petals='';
-      const shapes=[
-        '<path d="M0 28C-13 10-31-8-27-31C-24-49-9-54 0-31C9-54 24-49 27-31C31-8 13 10 0 28Z" fill="url(#'+id+'Petal)" stroke="url(#'+id+'Rim)" stroke-width="1.8"/>',
-        '<path d="M-2 26C-24 11-43-8-36-28C-30-43-14-42-7-20C-3-9-2 9-2 26Z" fill="url(#'+id+'Petal)" opacity=".94" stroke="#fff1e9" stroke-opacity=".65" stroke-width="1.4"/>',
-        '<path d="M2 26C24 11 43-8 36-28C30-43 14-42 7-20C3-9 2 9 2 26Z" fill="url(#'+id+'Petal)" opacity=".94" stroke="#fff1e9" stroke-opacity=".65" stroke-width="1.4"/>'
-      ];
-      petals=shapes[1]+shapes[2]+shapes[0];
       return '<g transform="translate('+cx+' '+cy+') scale('+scale+')">'+defs+
-        '<ellipse cy="8" rx="25" ry="34" fill="#2a171d" opacity=".24" filter="url(#'+id+'Shadow)"/>'+petals+
-        '<path d="M0 22Q-2-2 0-40" fill="none" stroke="#fff8f1" stroke-opacity=".8" stroke-width="2.2" stroke-linecap="round"/>'+
-        '<path d="M-18-25Q-12-38-7-22M18-25Q12-38 7-22" fill="none" stroke="'+c.shade+'" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round"/>'+
-        '<path d="M-8 8Q0 16 8 8" fill="none" stroke="#fff5e9" stroke-opacity=".45" stroke-width="1.5"/>'+
-        '</g>';
+       '<path d="M-2 35C-18 20-35 1-32-20C-30-38-17-46-7-27C-5-42 0-52 5-53C12-48 13-37 12-27C25-45 39-36 38-17C37 3 18 23 2 35Z" fill="url(#'+id+'A)"/>'+
+       '<path d="M-2 30C-8 10-10-12-7-35C-1-43 5-43 10-34C14-10 8 14 2 31Z" fill="url(#'+id+'B)" opacity=".92"/>'+
+       '<path d="M-2 31Q-19 9-24-16M3 30Q22 8 30-15" fill="none" stroke="#fff5ed" stroke-opacity=".48" stroke-width="1.8" stroke-linecap="round"/>'+
+       '<path d="M1 29Q0-5 5-42" fill="none" stroke="#fff9f0" stroke-opacity=".7" stroke-width="1.5" stroke-linecap="round"/>'+
+       '</g>';
     }
     if(name==='lily'){
       let petals='';
       for(let i=0;i<6;i++){
-        const rot=i*60;
-        petals+='<path d="M0 8C-16-7-21-35 0-57C21-35 16-7 0 8Z" transform="rotate('+rot+')" fill="url(#'+id+'Petal)" stroke="url(#'+id+'Rim)" stroke-width="1.5"/>';
-        petals+='<path d="M0 2Q-5-22 0-49" transform="rotate('+rot+')" fill="none" stroke="#fffdf3" stroke-opacity=".78" stroke-width="1.7" stroke-linecap="round"/>';
-        petals+='<path d="M-2-4Q-8-25-3-39" transform="rotate('+rot+')" fill="none" stroke="'+c.shade+'" stroke-opacity=".22" stroke-width="1.1"/>';
+        const r=i*60;
+        petals+='<path d="M0 8C-13-4-19-28 0-55C19-28 13-4 0 8Z" transform="rotate('+r+')" fill="'+(i%2?'url(#'+id+'A)':'url(#'+id+'B)')+'"/>';
+        petals+='<path d="M0 2Q-3-22 0-47" transform="rotate('+r+')" fill="none" stroke="#fffaf0" stroke-opacity=".68" stroke-width="1.3" stroke-linecap="round"/>';
       }
-      return '<g transform="translate('+cx+' '+cy+') scale('+scale+')">'+defs+
-        '<ellipse cy="2" rx="34" ry="33" fill="#30251b" opacity=".2" filter="url(#'+id+'Shadow)"/>'+petals+
-        '<circle r="8.5" fill="url(#'+id+'Inner)"/>'+
-        '<g stroke="#a87e4d" stroke-width="2" stroke-linecap="round"><path d="M0 0L-4-31M2 1L14-28M-2 1L-16-27M3 1L5-35"/><path d="M-4-31l-3-4M14-28l3-4M-16-27l-3-4M5-35l2-4" stroke="#d8b16e" stroke-width="4"/></g>'+
-        '<circle cx="0" cy="-1" r="3.2" fill="#f7e4b5"/>'+
-        '</g>';
+      return '<g transform="translate('+cx+' '+cy+') scale('+scale+')">'+defs+petals+
+       '<circle r="6" fill="url(#'+id+'C)"/>'+
+       '<g stroke="#b18a56" stroke-width="1.8" stroke-linecap="round"><path d="M0 0L-4-29M1 1L12-25M-2 1L-14-24M2 0L5-33"/><path d="M-4-29l-2-4M12-25l3-3M-14-24l-3-3M5-33l2-3" stroke="#e4c184" stroke-width="3.6"/></g>'+
+       '</g>';
     }
-    // Rose: three overlapping petal tiers with curled inner petals and shaded folds.
+    // Rose: soft, overlapping cupped petals with a compact spiral heart.
     let petals='';
-    const tiers=[{n:8,rx:12,ry:24,cy:-20,offset:0},{n:7,rx:10,ry:20,cy:-13,offset:24},{n:5,rx:9,ry:15,cy:-7,offset:48}];
-    tiers.forEach((t,k)=>{for(let i=0;i<t.n;i++){
+    const layers=[
+      {n:7,rx:13,ry:24,cy:-19,offset:0,fill:'A'},
+      {n:6,rx:12,ry:21,cy:-12,offset:28,fill:'B'},
+      {n:5,rx:10,ry:17,cy:-6,offset:54,fill:'A'}
+    ];
+    layers.forEach((t,k)=>{for(let i=0;i<t.n;i++){
       const angle=i*360/t.n+t.offset;
-      petals+='<ellipse cx="0" cy="'+t.cy+'" rx="'+t.rx+'" ry="'+t.ry+'" transform="rotate('+angle+')" fill="url(#'+id+'Petal)" stroke="url(#'+id+'Rim)" stroke-width="1.35"/>';
-      petals+='<path d="M0 '+(t.cy-t.ry+5)+'Q-5 '+t.cy+' 0 '+(t.cy+t.ry-5)+'" transform="rotate('+angle+')" fill="none" stroke="#fff5ec" stroke-opacity="'+(k===0?'.62':'.38')+'" stroke-width="1.25" stroke-linecap="round"/>';
+      petals+='<path d="M0 '+(t.cy+t.ry)+'C-15 '+(t.cy+t.ry-7)+' -15 '+(t.cy-t.ry+5)+' 0 '+(t.cy-t.ry)+'C15 '+(t.cy-t.ry+5)+' 15 '+(t.cy+t.ry-7)+' 0 '+(t.cy+t.ry)+'Z" transform="rotate('+angle+')" fill="url(#'+id+t.fill+')" opacity="'+(k===0?'.94':'.98')+'"/>';
     }});
-    return '<g transform="translate('+cx+' '+cy+') scale('+scale+')">'+defs+
-      '<ellipse cy="5" rx="37" ry="34" fill="#28171d" opacity=".25" filter="url(#'+id+'Shadow)"/>'+petals+
-      '<path d="M-12 4C-25-12-7-34 11-22C28-10 12 8-2 8C-16 8-19-6-10-13C-3-20 7-15 5-8C3-3-3-4-4-8" fill="none" stroke="url(#'+id+'Inner)" stroke-width="8" stroke-linecap="round"/>'+
-      '<path d="M-9 1C-16-9-5-22 7-16" fill="none" stroke="#fff0e5" stroke-opacity=".78" stroke-width="2.2" stroke-linecap="round"/>'+
-      '<circle r="4" fill="url(#'+id+'Inner)"/>'+
+    return '<g transform="translate('+cx+' '+cy+') scale('+scale+')">'+defs+petals+
+      '<path d="M-13 4C-24-9-12-27 2-25C17-24 21-8 10 1C1 9-12 3-10-7C-8-15 3-17 8-10C12-4 6 1 1-2" fill="none" stroke="url(#'+id+'B)" stroke-width="7" stroke-linecap="round"/>'+
+      '<path d="M-7-1C-12-10-2-18 7-13" fill="none" stroke="#fff1e9" stroke-opacity=".75" stroke-width="1.8" stroke-linecap="round"/>'+
+      '<circle r="3" fill="url(#'+id+'C)"/>'+
       '</g>';
   }
   function flowerIcon(name){
