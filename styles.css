@@ -1732,7 +1732,7 @@ main { background: transparent; }
 }
 
 /* Three.js flower studio */
-.bouquet-3d-stage { position:absolute; z-index:4; inset:0; display:block; pointer-events:none; }
+.bouquet-3d-stage { position:absolute; z-index:4; inset:0; display:block; pointer-events:auto; touch-action:pan-y; }
 .bouquet-3d-stage[hidden] { display:none; }
 .three-fallback-art { opacity:0 !important; }
 .three-flower-target { position:relative; }
