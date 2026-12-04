@@ -493,3 +493,136 @@ button,a{-webkit-tap-highlight-color:transparent}
 .gift-card{min-height:680px;padding:22px}.final-section{min-height:650px}
 }
 @media(max-width:390px){.hero{min-height:820px}.studio-canvas{height:350px}.flower-option{min-height:184px}.photo-window{height:300px}}
+
+
+/* BOTANICAL BOUQUET — blossoms fan out; their stems meet inside the vase */
+.studio-canvas{isolation:isolate;overflow:hidden}
+.bouquet-stems{
+  position:absolute!important;
+  z-index:4!important;
+  width:min(88%,360px)!important;
+  max-width:360px;
+  height:84%!important;
+  left:50%!important;
+  bottom:11%!important;
+  transform:translateX(-50%)!important;
+  display:block!important;
+  pointer-events:none;
+}
+.bouquet-stem{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  flex:none!important;
+  opacity:0;
+  clip-path:inset(100% 0 0 0);
+  transform:none!important;
+  animation:botanical-rise 1.05s cubic-bezier(.18,.7,.22,1) calc(var(--stem-index,0)*.12s) forwards!important;
+}
+.bouquet-stem svg{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  overflow:visible!important;
+  filter:drop-shadow(0 7px 8px rgba(0,0,0,.24));
+}
+@keyframes botanical-rise{
+  0%{opacity:0;clip-path:inset(100% 0 0 0)}
+  12%{opacity:1}
+  100%{opacity:1;clip-path:inset(0)}
+}
+.vase{
+  z-index:5!important;
+  width:230px!important;
+  height:146px!important;
+  bottom:20px!important;
+}
+.vase-neck{height:25%!important}
+.vase-body{
+  background:
+    linear-gradient(100deg,rgba(98,72,58,.82),rgba(171,134,111,.29) 42%,rgba(75,54,43,.82)),
+    linear-gradient(180deg,rgba(226,194,165,.11),transparent 48%)!important;
+  border-color:rgba(211,180,160,.62)!important;
+  box-shadow:inset 0 1px 0 rgba(244,221,203,.28),inset 0 -14px 24px rgba(20,15,12,.28),0 16px 32px rgba(0,0,0,.24)!important;
+}
+.vase-body span{border-left-color:rgba(243,222,203,.22)!important}
+.studio-floor{z-index:1!important;opacity:.24}
+.flower-art{width:92px!important;height:92px!important;filter:drop-shadow(0 7px 9px rgba(0,0,0,.28))}
+.flower-art svg{overflow:visible}
+.rose-art svg g{filter:drop-shadow(0 2px 2px rgba(66,35,49,.2))}
+.flower-option{background:linear-gradient(145deg,rgba(43,34,30,.88),rgba(29,24,21,.88))!important}
+.flower-option>b{color:#f0ddd0!important}
+.flower-option>small{color:#bca99c!important}
+.flower-option.is-selected{box-shadow:inset 0 0 0 1px rgba(225,190,145,.12),0 12px 35px rgba(0,0,0,.18)!important}
+.flower-option:disabled{opacity:.8!important}
+.flower-option:disabled .option-action{color:#d6b58e!important}
+
+/* Mobile hero scale and safe space below the fixed navigation */
+.hero{
+  height:auto!important;
+  min-height:920px!important;
+  max-height:none!important;
+  padding:152px 20px 180px!important;
+  overflow:hidden;
+}
+.hero-copy{width:100%;max-width:780px;margin:auto;transform:none}
+.hero h1{
+  font-size:clamp(72px,9.5vw,118px)!important;
+  line-height:.87!important;
+  letter-spacing:-.045em!important;
+}
+.hero h1>span{white-space:nowrap}
+.hero h1 em{font-size:1.12em!important;margin-top:8px}
+.hero-pretitle{margin:44px 0 20px!important}
+.hero-subtitle{margin:38px 0 37px!important}
+.hero-florals{bottom:42px!important}
+@media(max-width:760px){
+  .hero{
+    min-height:900px!important;
+    padding:155px 16px 178px!important;
+  }
+  .hero-copy{padding-top:16px}
+  .hero-overline{font-size:7px;letter-spacing:.16em;gap:8px}
+  .hero-overline i{width:18px}
+  .hero-pretitle{font-size:21px!important;margin:38px 0 18px!important}
+  .hero h1{
+    font-size:clamp(44px,13.2vw,55px)!important;
+    line-height:.91!important;
+    letter-spacing:-.045em!important;
+  }
+  .hero h1>span{white-space:nowrap}
+  .hero h1 em{font-size:1.12em!important}
+  .hero-subtitle{font-size:13px!important;line-height:1.8!important;margin:34px 0 34px!important}
+  .countdown-wrap>.micro{font-size:7px;letter-spacing:.19em}
+  .countdown{max-width:480px;gap:8px}
+  .time-box{height:86px;border-radius:17px}
+  .time-box strong{font-size:32px}
+  .wish-cta{margin-top:32px;padding:14px 21px}
+  .hero-florals{width:min(390px,88vw)!important;bottom:44px!important}
+  .flower-rose{width:88px!important}.flower-lily{width:108px!important}.flower-tulip{width:58px!important}
+  .studio-canvas{height:390px!important}
+  .bouquet-stems{width:min(92%,350px)!important;height:86%!important;bottom:9%!important}
+  .vase{width:210px!important;height:137px!important;bottom:18px!important}
+  .flower-art{width:80px!important;height:80px!important}
+  .flower-options{gap:9px!important}
+  .flower-option{min-height:192px!important;padding:13px 5px!important;border-radius:19px!important}
+  .flower-option>b{font-size:19px!important}
+  .flower-option>small{font-size:9px!important}
+}
+@media(max-width:390px){
+  .hero{min-height:875px!important;padding-top:150px!important}
+  .hero h1{font-size:clamp(43px,12.8vw,50px)!important}
+  .hero-pretitle{font-size:19px!important}
+  .hero-subtitle{font-size:12px!important}
+  .countdown{gap:6px}
+  .time-box{height:78px}
+  .time-box strong{font-size:29px}
+  .studio-canvas{height:360px!important}
+  .bouquet-stems{width:94%!important;bottom:9%!important}
+  .vase{width:194px!important;height:128px!important;bottom:15px!important}
+  .flower-art{width:68px!important;height:68px!important}
+  .flower-option{min-height:178px!important}
+}
