@@ -1014,6 +1014,7 @@ main { position: relative; z-index: 1; }
   box-shadow: 0 19px 55px rgba(38, 54, 39, .07);
 }
 .record-disc {
+  position: relative;
   display: grid;
   width: clamp(128px, 17vw, 198px);
   flex: 0 0 auto;
@@ -1027,11 +1028,15 @@ main { position: relative; z-index: 1; }
 }
 .record-disc:before {
   position: absolute;
+  top: 50%;
+  left: 50%;
   width: 30%;
   aspect-ratio: 1;
   border: 1px solid rgba(244, 224, 184, .38);
   border-radius: 50%;
   content: "";
+  pointer-events: none;
+  transform: translate(-50%, -50%);
 }
 .record-disc.is-playing { animation-play-state: running; }
 .record-label {
