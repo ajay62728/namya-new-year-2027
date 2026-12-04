@@ -309,21 +309,18 @@
     }, { passive: true });
   }
 
-  // Scroll reveal: make every editorial section appear as it enters view.
+  // Keep content visible even if a mobile browser delays IntersectionObserver.
   const revealItems = $$('.reveal');
-  if ('IntersectionObserver' in window) {
-    document.documentElement.classList.add('js-reveal');
+  revealItems.forEach(item => item.classList.add('is-visible'));
+  if ('IntersectionObserver' in window && !reducedMotion) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('is-visible');
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.01, rootMargin: '0px 0px 120px 0px' });
+    }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
     revealItems.forEach(item => revealObserver.observe(item));
-    window.setTimeout(() => revealItems.forEach(item => item.classList.add('is-visible')), 1800);
-  } else {
-    revealItems.forEach(item => item.classList.add('is-visible'));
   }
 
   // Unwrap the last little surprise
