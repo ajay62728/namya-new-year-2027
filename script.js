@@ -95,7 +95,7 @@
           </linearGradient>
           <radialGradient id="heart-${suffix}"><stop stop-color="#f0d0ad"/><stop offset="1" stop-color="${p.centre}"/></radialGradient>
         </defs>
-        <g transform="translate(${x} 57)">
+        <g transform="translate(${x} 57)" filter="drop-shadow(0 3px 4px rgba(36,18,25,.38))">
           <path d="M0 23C-27 25-49 5-43-19-38-39-20-43-9-25-10-49 13-56 29-39 47-20 34 9 0 23Z" fill="url(#${g})" stroke="#e5b6c1" stroke-width="1.7"/>
           <path d="M-2 18C-24 11-31-8-17-24-5-36 7-23 2-9 15-29 31-16 25 1 20 16 7 22-2 18Z" fill="#c98298" stroke="#edc4ca" stroke-width="1.3"/>
           <path d="M-3 13C-12 4-10-12 1-18 11-23 19-11 11-1 20-9 27 1 19 11 13 18 3 19-3 13Z" fill="#9b5d73" stroke="#e7b6bd" stroke-width="1.1"/>
@@ -108,7 +108,7 @@
         <defs><linearGradient id="${g}" x1="0" y1="0" x2=".9" y2="1">
           <stop offset="0" stop-color="#fff0e5"/><stop offset=".55" stop-color="${p.mid}"/><stop offset="1" stop-color="${p.deep}"/>
         </linearGradient></defs>
-        <g transform="translate(${x} 58)" fill="url(#${g})" stroke="#ead2c9" stroke-width="1.5">
+        <g transform="translate(${x} 58)" fill="url(#${g})" stroke="#ead2c9" stroke-width="1.5" filter="drop-shadow(0 3px 4px rgba(35,26,23,.38))">
           <path d="M0 17C-12-1-13-34 0-53 13-34 12-1 0 17Z"/>
           <path d="M0 17C-25 6-39-17-32-40-11-39 3-9 0 17Z" transform="rotate(60)"/>
           <path d="M0 17C-25 6-39-17-32-40-11-39 3-9 0 17Z" transform="rotate(120)"/>
@@ -125,7 +125,7 @@
       <defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stop-color="#f1c6d0"/><stop offset=".55" stop-color="${p.mid}"/><stop offset="1" stop-color="${p.deep}"/>
       </linearGradient></defs>
-      <g transform="translate(${x} 60)">
+      <g transform="translate(${x} 60)" filter="drop-shadow(0 3px 4px rgba(35,20,26,.4))">
         <path d="M0 27C-33 3-32-35-19-49-9-36-4-29 0-28 5-29 11-39 20-49 34-26 34 5 0 27Z" fill="url(#${g})" stroke="#edc4cc" stroke-width="1.8"/>
         <path d="M0 23C-9 4-7-20 0-33 8-17 8 4 0 23Z" fill="#d28ba0" opacity=".8"/>
         <path d="M0 25V-28" stroke="#f3d1d4" stroke-width="1.5"/>
