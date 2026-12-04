@@ -1817,3 +1817,19 @@ body.three-flowers-ready .bouquet-3d-stage { visibility:visible; }
   .flower-art{width:69px!important;height:96px!important}
   .flower-option{min-height:172px!important}
 }
+
+/* Final botanical cleanup: the atlas already includes real stems and leaves. */
+.hero-flower:after{display:none!important}
+.studio-canvas{
+  background:
+    radial-gradient(ellipse at 50% 38%,rgba(203,177,139,.22),transparent 45%),
+    linear-gradient(180deg,#e4e8dc 0%,#dce2d5 66%,#cfd8ca 100%)!important;
+}
+.floral-studio{
+  background:linear-gradient(145deg,#fbfaf5,#f0eee5)!important;
+  border-color:rgba(71,91,70,.18)!important;
+  box-shadow:0 26px 72px rgba(26,49,34,.12),0 2px 8px rgba(26,49,34,.04)!important;
+}
+.studio-picker{
+  background:linear-gradient(180deg,#f7f5ed 0%,#eeeee4 100%)!important;
+}
