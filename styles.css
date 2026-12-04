@@ -1949,3 +1949,56 @@ body.three-flowers-ready .bouquet-3d-stage { visibility:visible; }
   .hero-flower { height: 158px !important; }
   .flower-art { width: 72px !important; height: 96px !important; }
 }
+
+
+/* Sprite-sheet clipping fix: each flower must stay inside its own 96px atlas cell. */
+.hero-flower,
+.flower-art {
+  overflow: hidden !important;
+  isolation: isolate;
+}
+.hero-flower svg,
+.flower-art svg,
+.bouquet-artwork .bouquet-bloom {
+  display: block !important;
+  overflow: hidden !important;
+  clip-path: inset(0) !important;
+}
+.hero-flower svg image,
+.flower-art svg image,
+.bouquet-artwork .bouquet-bloom image {
+  overflow: hidden !important;
+}
+.hero-flower {
+  filter: drop-shadow(0 9px 13px rgba(5,18,12,.23)) !important;
+}
+.flower-art {
+  filter: drop-shadow(0 5px 8px rgba(5,18,12,.18)) !important;
+}
+@media (max-width: 600px) {
+  .hero {
+    min-height: 900px !important;
+    padding-bottom: 285px !important;
+  }
+  .hero-florals {
+    width: min(450px, 94vw) !important;
+    bottom: 58px !important;
+    gap: 5px !important;
+  }
+  .hero-flower {
+    width: 31% !important;
+    height: 158px !important;
+    flex: 0 1 31% !important;
+    transform: none !important;
+    border-radius: 0 !important;
+  }
+  .flower-rose { transform: translateY(7px) rotate(-5deg) !important; }
+  .flower-lily { transform: translateY(-2px) !important; }
+  .flower-tulip { transform: translateY(7px) rotate(5deg) !important; }
+  .scroll-cue { bottom: 13px !important; }
+}
+@media (max-width: 370px) {
+  .hero { padding-bottom: 270px !important; }
+  .hero-florals { bottom: 55px !important; }
+  .hero-flower { height: 145px !important; }
+}
