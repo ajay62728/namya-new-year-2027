@@ -76,27 +76,81 @@
   updateCountdown();
   window.setInterval(updateCountdown, 1000);
 
-  // The Namya flower atelier: three flower types, five stems total. Repeats are intentional.
-  const flowers = {
-    rose: { petal: '#a45f7b', edge: '#e3b5c1', centre: '#e8c49a', leaf: '#84957e', petals: 7 },
-    lily: { petal: '#b6a09e', edge: '#f0d9ca', centre: '#e3c49a', leaf: '#82947d', petals: 6 },
-    tulip: { petal: '#ad687f', edge: '#edc2ca', centre: '#e7c69d', leaf: '#84977d', petals: 3 }
+  // Botanical bouquet: the blossom heads fan out, while all five stems meet inside the vase.
+  const flowerPalette = {
+    rose: { light: '#e1a8b8', mid: '#b86d87', deep: '#75445a', centre: '#dfbd86' },
+    lily: { light: '#f0dfd4', mid: '#c4a9a5', deep: '#8b7375', centre: '#d8b47b' },
+    tulip: { light: '#e6aabd', mid: '#b86f88', deep: '#754356', centre: '#e4c18a' }
   };
   const selected = [];
-  function svgForFlower(name) {
-    const data = flowers[name];
-    if (name === 'tulip') {
-      return '<svg viewBox="0 0 100 245" role="img" aria-label="Blush tulip"><path d="M50 239C45 190 57 123 50 53" stroke="' + data.leaf + '" stroke-width="2.6" fill="none"/><path d="M49 177C18 144 13 169 47 193Q54 188 49 177M52 153C80 121 90 146 55 170" fill="' + data.leaf + '"/><path d="M50 94C18 62 30 16 38 11C43 28 48 34 50 35C54 31 61 22 64 11C77 21 84 65 50 94Z" fill="' + data.petal + '" stroke="' + data.edge + '" stroke-width="2"/><path d="M50 91V37" stroke="' + data.edge + '" stroke-width="1.6"/></svg>';
+
+  function flowerHead(name, x, suffix) {
+    const p = flowerPalette[name];
+    const g = 'petal-' + suffix;
+    if (name === 'rose') {
+      return `
+        <defs>
+          <linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="${p.light}"/><stop offset=".52" stop-color="${p.mid}"/><stop offset="1" stop-color="${p.deep}"/>
+          </linearGradient>
+          <radialGradient id="heart-${suffix}"><stop stop-color="#f0d0ad"/><stop offset="1" stop-color="${p.centre}"/></radialGradient>
+        </defs>
+        <g transform="translate(${x} 57)">
+          <path d="M0 23C-27 25-49 5-43-19-38-39-20-43-9-25-10-49 13-56 29-39 47-20 34 9 0 23Z" fill="url(#${g})" stroke="#e5b6c1" stroke-width="1.7"/>
+          <path d="M-2 18C-24 11-31-8-17-24-5-36 7-23 2-9 15-29 31-16 25 1 20 16 7 22-2 18Z" fill="#c98298" stroke="#edc4ca" stroke-width="1.3"/>
+          <path d="M-3 13C-12 4-10-12 1-18 11-23 19-11 11-1 20-9 27 1 19 11 13 18 3 19-3 13Z" fill="#9b5d73" stroke="#e7b6bd" stroke-width="1.1"/>
+          <path d="M0 5C-7-2-3-11 5-11 12-10 12-2 6 2 14 3 11 13 3 13" fill="none" stroke="#edcba6" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="3" cy="3" r="4.2" fill="url(#heart-${suffix})"/>
+        </g>`;
     }
-    let petals = '';
-    for (let i = 0; i < data.petals; i++) {
-      const angle = 360 / data.petals * i;
-      const rx = name === 'rose' ? 8 : 9;
-      const ry = name === 'rose' ? 22 : 25;
-      petals += '<ellipse cx="50" cy="57" rx="' + rx + '" ry="' + ry + '" transform="rotate(' + angle + ' 50 57)"/>';
+    if (name === 'lily') {
+      return `
+        <defs><linearGradient id="${g}" x1="0" y1="0" x2=".9" y2="1">
+          <stop offset="0" stop-color="#fff0e5"/><stop offset=".55" stop-color="${p.mid}"/><stop offset="1" stop-color="${p.deep}"/>
+        </linearGradient></defs>
+        <g transform="translate(${x} 58)" fill="url(#${g})" stroke="#ead2c9" stroke-width="1.5">
+          <path d="M0 17C-12-1-13-34 0-53 13-34 12-1 0 17Z"/>
+          <path d="M0 17C-25 6-39-17-32-40-11-39 3-9 0 17Z" transform="rotate(60)"/>
+          <path d="M0 17C-25 6-39-17-32-40-11-39 3-9 0 17Z" transform="rotate(120)"/>
+          <path d="M0 17C-12-1-13-34 0-53 13-34 12-1 0 17Z" transform="rotate(180)"/>
+          <path d="M0 17C-25 6-39-17-32-40-11-39 3-9 0 17Z" transform="rotate(240)"/>
+          <path d="M0 17C-25 6-39-17-32-40-11-39 3-9 0 17Z" transform="rotate(300)"/>
+        </g>
+        <g transform="translate(${x} 58)" stroke="#d8b47b" stroke-width="1.4" stroke-linecap="round">
+          <path d="M0 3 0-17M0 3 13-12M0 3-13-12M0 3 16 0M0 3-16 0"/>
+          <circle cy="4" r="4.5" fill="#e4c28c" stroke="none"/>
+        </g>`;
     }
-    return '<svg viewBox="0 0 100 245" role="img" aria-label="' + name + '"><path d="M50 240C43 185 57 127 50 73" stroke="' + data.leaf + '" stroke-width="2.6" fill="none"/><path d="M49 189C19 152 11 180 46 206Q54 199 49 189M51 168C78 137 90 161 56 186" fill="' + data.leaf + '"/><g fill="' + data.petal + '" stroke="' + data.edge + '" stroke-width="1.4">' + petals + '</g><circle cx="50" cy="57" r="9" fill="' + data.centre + '"/></svg>';
+    return `
+      <defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f1c6d0"/><stop offset=".55" stop-color="${p.mid}"/><stop offset="1" stop-color="${p.deep}"/>
+      </linearGradient></defs>
+      <g transform="translate(${x} 60)">
+        <path d="M0 27C-33 3-32-35-19-49-9-36-4-29 0-28 5-29 11-39 20-49 34-26 34 5 0 27Z" fill="url(#${g})" stroke="#edc4cc" stroke-width="1.8"/>
+        <path d="M0 23C-9 4-7-20 0-33 8-17 8 4 0 23Z" fill="#d28ba0" opacity=".8"/>
+        <path d="M0 25V-28" stroke="#f3d1d4" stroke-width="1.5"/>
+      </g>`;
   }
+
+  function svgForFlower(name, index, count) {
+    const positions = {
+      1: [180], 2: [118, 242], 3: [78, 180, 282],
+      4: [52, 136, 224, 308], 5: [38, 110, 180, 250, 322]
+    };
+    const x = (positions[count] || positions[5])[index];
+    const curve = x - 180;
+    const p = flowerPalette[name];
+    const leafX = 180 + curve * .34;
+    const path = `M180 276 C${180 + curve * .12} 221 ${180 + curve * .72} 151 ${x} 83`;
+    return `<svg viewBox="0 0 360 285" role="img" aria-label="${name}">
+      <defs><linearGradient id="stem-${index}" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#536c59"/><stop offset=".5" stop-color="#a2ad87"/><stop offset="1" stop-color="#506852"/></linearGradient></defs>
+      <path d="${path}" fill="none" stroke="url(#stem-${index})" stroke-width="3.1" stroke-linecap="round"/>
+      <path d="M${leafX} 204 C${leafX-29} 184 ${leafX-42} 164 ${leafX-27} 151 C${leafX-8} 153 ${leafX+2} 174 ${leafX} 204Z" fill="#778d76" stroke="#a3ad8d" stroke-width="1"/>
+      <path d="M${leafX+3} 185 C${leafX+5} 161 ${leafX+22} 143 ${leafX+39} 148 C${leafX+43} 169 ${leafX+25} 184 ${leafX+3} 185Z" fill="#82977e" stroke="#a3ad8d" stroke-width="1"/>
+      ${flowerHead(name, x, index)}
+    </svg>`;
+  }
+
   function renderBouquet() {
     const stems = $('#bouquetStems');
     if (!stems) return;
@@ -105,26 +159,24 @@
       const stem = document.createElement('div');
       stem.className = 'bouquet-stem';
       stem.style.setProperty('--stem-index', index);
-      const lean = (index - (selected.length - 1) / 2) * 7;
-      stem.style.transform = 'rotate(' + lean + 'deg)';
-      stem.innerHTML = svgForFlower(name);
+      stem.innerHTML = svgForFlower(name, index, selected.length);
       stems.appendChild(stem);
     });
     $('#canvasEmpty')?.classList.toggle('is-hidden', selected.length > 0);
     const count = $('#flowerCount');
-    if (count) count.textContent = String(selected.length).padStart(2, '0') + ' / 05 STEMS';
+    if (count) count.textContent = String(selected.length).padStart(2, '0') + ' / 05 BLOOMS';
     $$('.flower-option').forEach(button => {
       const amount = selected.filter(name => name === button.dataset.flower).length;
       button.classList.toggle('is-selected', amount > 0);
       button.setAttribute('aria-pressed', String(amount > 0));
       button.disabled = selected.length >= 5;
       const action = $('.option-action', button);
-      if (action) action.textContent = selected.length >= 5 ? 'BOUQUET FULL' : amount ? 'ADD ANOTHER · ' + amount : 'ADD TO VASE +';
+      if (action) action.textContent = selected.length >= 5 ? 'VASE IS FULL' : amount ? 'ADD ANOTHER · ' + amount : 'ADD +';
     });
     const foot = $('#pickerFoot');
     if (foot) {
       const remaining = 5 - selected.length;
-      foot.textContent = remaining === 0 ? 'Your little bouquet is complete.' : remaining + ' of 5 stems left to place';
+      foot.textContent = remaining === 0 ? 'Your bouquet is complete.' : remaining + ' more stem' + (remaining === 1 ? '' : 's') + ' to arrange';
     }
   }
   $$('.flower-option').forEach(button => button.addEventListener('click', () => {
