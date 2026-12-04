@@ -143,20 +143,6 @@
   }
 
   $$('.flower-option').forEach(button=>{
-      const amount=selected.filter(name=>name===button.dataset.flower).length;
-      button.classList.toggle('is-selected',amount>0);
-      button.setAttribute('aria-pressed',String(amount>0));
-      button.disabled=total>=5;
-      const action=$('.option-action',button);
-      if(action)action.textContent=total>=5?'VASE IS FULL':amount?'ADD ANOTHER · '+amount:'ADD +';
-    });
-    const foot=$('#pickerFoot');
-    if(foot)foot.textContent=total===5?'Your little bouquet is complete.':(5-total)+' more bloom'+(5-total===1?'':'s')+' to arrange';
-    const empty=$('#canvasEmpty');
-    if(empty)empty.hidden=total>0;
-  }
-
-  $$('.flower-option').forEach(button=>{
     button.addEventListener('click',()=>{
       if(selected.length>=5)return;
       selected.push(button.dataset.flower);
