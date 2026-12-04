@@ -85,8 +85,8 @@
     4:[{x:278,y:154,a:-17},{x:330,y:126,a:-7},{x:390,y:126,a:7},{x:442,y:154,a:17}],
     5:[{x:266,y:162,a:-19},{x:312,y:132,a:-10},{x:360,y:105,a:0},{x:408,y:132,a:10},{x:454,y:162,a:19}]
   };
-  // Photo-real botanical atlas. One shared source keeps hero, picker and vase consistent.
-  let bloomAtlasHref='';
+  // Photo-real botanical atlas shared by hero, picker cards and the vase.
+  const bloomAtlasHref='assets/namya-floral-atlas.webp';
   const bloomOffsets={rose:0,lily:96,tulip:192};
   function flowerHead(name,cx,cy,scale=1){
     const offset=bloomOffsets[name] ?? 0;
@@ -106,22 +106,7 @@
     });
     renderBouquet();
   }
-  async function loadBotanicalAtlas(){
-    try{
-      const files=['blooms-part1.txt','blooms-part2.txt','blooms-part3.txt'];
-      const chunks=await Promise.all(files.map(async file=>{
-        const response=await fetch('assets/'+file,{cache:'force-cache'});
-        if(!response.ok) throw new Error('Could not load '+file);
-        return (await response.text()).trim();
-      }));
-      const encoded=chunks.join('');
-      if(encoded.length<15000) throw new Error('Botanical asset is incomplete');
-      bloomAtlasHref='data:image/webp;base64,'+encoded;
-      refreshBotanicalArtwork();
-    }catch(error){
-      console.warn('Botanical artwork could not be loaded:',error);
-    }
-  }
+  refreshBotanicalArtwork();
   function renderBouquet(){
     window.dispatchEvent(new CustomEvent('namya:bouquet-change',{detail:{flowers:[...selected]}}));
     const svg=$('#bouquetArtwork');
@@ -164,7 +149,6 @@
     renderBouquet();
   });
   renderBouquet();
-  loadBotanicalAtlas();
 
   // One wish card at a time, like a tiny reveal deck
   const wishes = [
