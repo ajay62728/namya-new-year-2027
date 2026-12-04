@@ -1,0 +1,11 @@
+(() => {
+const $ = s => document.querySelector(s);
+$('#enter').addEventListener('click',()=>$('#opening').classList.add('hide'));
+const target = new Date(2027,0,1,0,0,0,0);
+function tick(){let diff=target-Date.now();if(diff<=0){$('#countLabel').textContent='A FRESH BEGINNING IS HERE';diff=0}const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);$('#days').textContent=String(d).padStart(2,'0');$('#hours').textContent=String(h).padStart(2,'0');$('#minutes').textContent=String(m).padStart(2,'0');$('#seconds').textContent=String(s).padStart(2,'0')}
+tick();setInterval(tick,1000);
+let blooms=[];document.querySelectorAll('[data-flower]').forEach(btn=>btn.addEventListener('click',()=>{if(blooms.length>=5)return;blooms.push(btn.dataset.flower);$('#empty').style.display='none';$('#stems').innerHTML=blooms.map(x=>'<span class="bloom">'+x+'</span>').join('');$('#flowerCount').textContent=String(blooms.length).padStart(2,'0')+' / 05 BLOOMS';$('#flowerHint').textContent=blooms.length===5?'A little bouquet of new beginnings.':'Lovely choice. '+(5-blooms.length)+' more to go.';if(blooms.length===5)$('#flowerHint').textContent='Your bouquet is complete. May the year bloom beautifully.'}));
+$('#resetFlowers').addEventListener('click',()=>{blooms=[];$('#stems').innerHTML='';$('#empty').style.display='grid';$('#flowerCount').textContent='00 / 05 BLOOMS';$('#flowerHint').textContent='Tap a flower to add it to your vase.'});
+document.querySelectorAll('.wish-list button').forEach(btn=>btn.addEventListener('click',()=>{const open=btn.dataset.open==='1';btn.dataset.open=open?'0':'1';btn.querySelector('b').textContent=open?'＋':'✧';btn.style.background=open?'transparent':'#f2e9dd'}));
+$('#release').addEventListener('click',()=>{const value=$('#wishInput').value.trim();if(!value){$('#wishInput').focus();return}$('#wishOutput').textContent='“'+value+'” ✧';for(let i=0;i<18;i++){const s=document.createElement('span');s.className='spark';s.textContent=['✦','✧','·'][i%3];s.style.left=Math.random()*95+'%';s.style.top=(40+Math.random()*45)+'%';$('#fireworks').appendChild(s);setTimeout(()=>s.remove(),1900)}});
+})();
