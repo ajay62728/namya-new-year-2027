@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261204-svg-flowers-11">
+  <link rel="stylesheet" href="styles.css?v=20261207-media-fix-12">
 </head>
 <body>
   <div class="reading-progress" id="readingProgress" aria-hidden="true"><i></i></div>
@@ -143,11 +143,11 @@
           <div class="gift-reveal" id="giftReveal" aria-hidden="true">
             <div class="gift-video-heading"><p class="micro">YOUR LITTLE NEW YEAR GIFT</p><h3>A year of little moments.</h3></div>
             <div class="gift-video-frame">
-              <video id="giftFilm" controls playsinline preload="metadata" poster="assets/namya-film-poster.webp">
-                <source src="assets/namya-new-year-film.mp4" type="video/mp4">
+              <video id="giftFilm" controls playsinline preload="metadata" >
+                <source src="namya-new-year-film.mp4" type="video/mp4">
                 Your browser does not support video.
               </video>
-              <div class="gift-video-fallback" id="giftVideoFallback"><span class="micro">A MEMORY, MADE TO KEEP</span><b>Your film will appear here.</b><small>Add namya-new-year-film.mp4 to the assets folder.</small></div>
+              <div class="gift-video-fallback" id="giftVideoFallback"><span class="micro">A MEMORY, MADE TO KEEP</span><b>Your film will appear here.</b><small>The video file could not be loaded. Please check the uploaded MP4 file.</small></div>
             </div>
             <p class="gift-video-note">A little collection of moments, kept just for you.</p>
             <span class="gift-video-signoff">WITH WARM WISHES · A.</span>
@@ -165,10 +165,10 @@
         <p>A little gallery for the photographs that make you smile.</p>
       </div>
       <div class="photo-gallery">
-        <figure class="photo-frame photo-tall reveal"><div class="photo-window tone-one"><img src="assets/namya-01.webp" alt="A favourite moment" loading="lazy"><div class="photo-placeholder"><span>01</span><b>A LITTLE SUNLIGHT</b><small>YOUR PHOTO GOES HERE</small></div></div><figcaption><span>01 — THE LITTLE THINGS</span><i>Worth keeping</i></figcaption></figure>
-        <figure class="photo-frame photo-offset reveal"><div class="photo-window tone-two"><img src="assets/namya-02.webp" alt="A favourite memory" loading="lazy"><div class="photo-placeholder"><span>02</span><b>SOFT FOCUS</b><small>A MOMENT TO REMEMBER</small></div></div><figcaption><span>02 — A LITTLE LAUGHTER</span><i>In good company</i></figcaption></figure>
-        <figure class="photo-frame reveal"><div class="photo-window tone-three"><img src="assets/namya-03.webp" alt="A moment from the year" loading="lazy"><div class="photo-placeholder"><span>03</span><b>IN FULL COLOUR</b><small>ONE FOR THE ALBUM</small></div></div><figcaption><span>03 — THE DETAILS</span><i>Just because</i></figcaption></figure>
-        <figure class="photo-frame photo-tall photo-offset reveal"><div class="photo-window tone-four"><img src="assets/namya-04.webp" alt="A little piece of time" loading="lazy"><div class="photo-placeholder"><span>04</span><b>STAY A LITTLE</b><small>YOUR FAVOURITE FRAME</small></div></div><figcaption><span>04 — A PLACE IN TIME</span><i>Keep this close</i></figcaption></figure>
+        <figure class="photo-frame photo-tall reveal"><div class="photo-window tone-one"><img src="namya-01.webp.jpg" alt="A favourite moment" loading="lazy"><div class="photo-placeholder"><span>01</span><b>A LITTLE SUNLIGHT</b><small>YOUR PHOTO GOES HERE</small></div></div><figcaption><span>01 — THE LITTLE THINGS</span><i>Worth keeping</i></figcaption></figure>
+        <figure class="photo-frame photo-offset reveal"><div class="photo-window tone-two"><img src="namya-02.webp.jpg" alt="A favourite memory" loading="lazy"><div class="photo-placeholder"><span>02</span><b>SOFT FOCUS</b><small>A MOMENT TO REMEMBER</small></div></div><figcaption><span>02 — A LITTLE LAUGHTER</span><i>In good company</i></figcaption></figure>
+        <figure class="photo-frame reveal"><div class="photo-window tone-three"><img src="namya-03.webp.jpg" alt="A moment from the year" loading="lazy"><div class="photo-placeholder"><span>03</span><b>IN FULL COLOUR</b><small>ONE FOR THE ALBUM</small></div></div><figcaption><span>03 — THE DETAILS</span><i>Just because</i></figcaption></figure>
+        <figure class="photo-frame photo-tall photo-offset reveal"><div class="photo-window tone-four"><img src="namya-04.webp.jpg" alt="A little piece of time" loading="lazy"><div class="photo-placeholder"><span>04</span><b>STAY A LITTLE</b><small>YOUR FAVOURITE FRAME</small></div></div><figcaption><span>04 — A PLACE IN TIME</span><i>Keep this close</i></figcaption></figure>
       </div>
       <p class="gallery-note micro">FOUR FRAMES, WAITING FOR YOUR PHOTOGRAPHS.</p>
     </section>
@@ -181,7 +181,7 @@
           <div class="record-disc" id="recordDisc"><div class="record-label">N<span>·</span>27</div></div>
           <div class="record-details">
             <p class="micro">THE LITTLE SOUNDTRACK</p><h3>Something for the days ahead</h3><small id="audioStatus">YOUR SONG IS WAITING HERE</small>
-            <audio id="newYearSong" preload="none"><source src="assets/namya-new-year-song.mp3" type="audio/mpeg"></audio>
+            <audio id="newYearSong" preload="metadata"><source src="MAP-(1).m4a" type="audio/mp4"></audio>
             <div class="audio-controls"><button id="audioToggle" type="button" aria-label="Play song" disabled>▶</button><div class="audio-track"><i id="audioProgress"></i></div><time id="audioTime">00:00</time></div>
           </div>
         </div>
@@ -231,6 +231,6 @@
       <footer class="site-footer"><a href="#home">FOR NAMYA</a><span>A LITTLE UNIVERSE · MADE WITH CARE</span><a href="#home">BACK TO THE STARS ↑</a></footer>
     </section>
   </main>
-  <script src="script.js?v=20261204-sculpted-3d-12"></script>
+  <script src="script.js?v=20261207-media-fix-12"></script>
 </body>
 </html>
