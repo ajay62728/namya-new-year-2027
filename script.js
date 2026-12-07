@@ -247,14 +247,9 @@
   const letterPlaceholder = $('#letterPlaceholder');
   const caret = $('#typingCaret');
   const signature = $('#letterSignature');
+  if (signature) signature.textContent = '';
   const readAll = $('#readAll');
-  const fullLetter = [
-    "I know we haven't known each other for very long, so I won't pretend I know your whole story. I just wanted to leave you with one small thought as a new year begins.",
-    "It's okay to be careful with people. Trust isn't something anyone should demand from you; it grows slowly, through time and through actions. You never have to ignore your instincts just to make someone else comfortable.",
-    "At the same time, I hope life gives you enough good experiences to remind you that not everyone comes with bad intentions. Some people genuinely wish well, without keeping score or expecting something back.",
-    "This page is simply a New Year wish. No pressure to reply, no expectation, no hidden condition. I hope the next chapter brings you peace, good people, and moments that feel like yours.",
-    "Take care of yourself. I mean that."
-  ].join('\n\n');
+  const fullLetter = "Namya first off it felt really good meeting u, don't think I do all this for everyone, idk just randomly felt like it so yeah all this was for u. And the song I added in here, listen to it carefully, it's specially for u!! And yeah not everyone is bad, u can trust ppl, some ppl r genuinely good. Anyway goodbye, don't really have much else to say, goodbye that's it for all this. Also ur eyes r actually really pretty, had a good time, u were sweet..";
   let letterIndex = 0;
   let typingTimeout = null;
   let letterHasOpened = false;
