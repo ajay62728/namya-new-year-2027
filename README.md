@@ -5,12 +5,13 @@ A mobile-friendly New Year 2027 page, built as a fresh implementation inspired b
 ## Publish
 This is a static site. In GitHub, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then Save.
 
-## Add media later
-Add these files in `assets/`:
-- `namya-01.webp` through `namya-04.webp` (photo keepsakes)
-- `namya-new-year-film.mp4` (video)
-- `namya-new-year-song.mp3` (song)
+## Media files
 
-The current gallery and video area are intentional placeholders. The audio player becomes usable after the MP3 is added.
+The page loads the media files already uploaded in the repository root:
+- `namya-01.webp.jpg` through `namya-04.webp.jpg` — photo gallery
+- `namya-new-year-film.mp4` — video gift (tap **Unwrap** to reveal and play)
+- `MAP-(1).m4a` — soundtrack (tap the play button)
 
-The letter is intentionally low-pressure: it does not ask for trust, a reply, or anything in return.
+Keep these filenames unchanged unless you also update the matching paths in `index.html`.
+
+The soundtrack starts only after the visitor taps Play; browsers block unsolicited audio autoplay.
