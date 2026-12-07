@@ -1773,3 +1773,22 @@ body.three-flowers-ready .bouquet-3d-stage { visibility:visible; }
 @keyframes bouquet-message { to{transform:translateY(0) scale(1)} }
 @keyframes bouquet-spark { 0%{opacity:0;transform:translate(0,18px) scale(.55) rotate(-25deg)} 25%{opacity:.9} 100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.05) rotate(25deg)} }
 @media(prefers-reduced-motion:reduce){.bouquet-celebration.is-celebrating,.is-celebrating .celebration-message,.celebration-particles span{animation:none!important}.bouquet-celebration.is-celebrating{opacity:1}.celebration-message{transform:none}}
+
+
+/* Media polish: the uploaded film is square, so avoid empty letterbox bands. */
+.gift-video-frame {
+  aspect-ratio: 1 / 1;
+  max-height: none;
+}
+.gift-video-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+@media (max-width: 600px) {
+  .gift-video-frame {
+    aspect-ratio: 1 / 1;
+    max-height: none;
+  }
+}
